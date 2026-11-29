@@ -1,1 +1,28 @@
-# App-interne-DP
+# App-interne-DP — Premier Shift
+
+App interne de formation des nouveaux employés (magasins de Chris).
+En ligne : https://dp-interne.netlify.app/
+
+## Contenu du dépôt
+
+- `index.html` : toute l'app (HTML, CSS et JS dans un seul fichier, sans build).
+- `videos/` : les vidéos de formation, en vertical (.mp4).
+
+## Ajouter ou changer une vidéo
+
+1. Déposer le fichier `.mp4` dans `videos/`.
+2. Dans `index.html`, bloc `CONTENU`, renseigner `video.url` (ou `videos:[...]` pour plusieurs vidéos dans un même module) avec le chemin, par exemple `videos/ma-video.mp4`.
+3. Pousser sur `main` : Netlify remet le site en ligne tout seul.
+
+## Vidéos en ligne
+
+| Module | Fichier | Durée |
+|---|---|---|
+| Livreur › Avant de partir (1/3) — La borne de départ | `videos/livreur-depart-1-borne.mp4` | 29 s |
+| Livreur › Avant de partir (2/3) — Vérifier la commande | `videos/livreur-depart-2-commande.mp4` | 46 s |
+| Livreur › Avant de partir (3/3) — Le sac et le départ | `videos/livreur-depart-3-sac.mp4` | 36 s |
+
+## À ne pas faire
+
+- Ne pas changer l'adresse du site : les QR codes imprimés sur les postes pointent vers elle.
+- Ne pas renommer un fichier vidéo sans changer son chemin dans `index.html`.

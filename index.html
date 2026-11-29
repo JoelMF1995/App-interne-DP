@@ -1,0 +1,2241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Premier Shift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+/* Style « L'appli » : fond blanc, carte bleue « Reprendre », lignes grises arrondies, onglets en bas.
+   COULEURS : valeurs approchées du bleu et du rouge Domino's. Remplace --blue et --red par les codes officiels si tu les as. */
+:root{
+  --blue:#0068A5; --blue-deep:#004F80; --blue-soft:#E6F1F8;
+  --red:#E31837; --red-deep:#B5102C; --red-soft:#FDECEF;
+  --bg:#FFFFFF; --soft:#F2F6F9; --soft-2:#E8EEF3; --ink:#10202E; --muted:#5B6B79; --faint:#8796A3; --line:#E3E9EE; --box:#B9C6D1;
+  --on:#FFFFFF; --on-dim:rgba(255,255,255,.82); --on-track:rgba(255,255,255,.25);
+  --todo-bg:#FFE680; --todo-fg:#3A2E00;
+  --shadow:rgba(16,32,46,.18);
+  --scrim:rgba(10,24,38,.62); --story-bg:#000000; --story-fg:#FFFFFF; --story-dim:rgba(255,255,255,.8); --story-track:rgba(255,255,255,.3); --story-shade:rgba(0,0,0,.55);
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+body.blue-top::before{background:var(--blue)}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+svg{display:block}
+
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:4px calc(110px + env(safe-area-inset-bottom,0px))}
+
+/* En-tête accueil */
+.hometop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px 0}
+.brandbox{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{height:34px;width:auto}
+.wordmark{font-weight:800;color:var(--blue);font-size:17px;letter-spacing:-.01em}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:16px;text-decoration:none;flex:none}
+.avatar svg{width:20px;height:20px}
+.hi{font-size:clamp(28px,8vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin:22px 0 4px;text-wrap:balance}
+.sub{margin:0 0 18px;color:var(--muted)}
+
+.hero{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:center;background:var(--blue);color:var(--on);border-radius:24px;padding:18px}
+.ring{position:relative;width:80px;height:80px}
+.ring>svg{width:80px;height:80px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.ring b svg{width:30px;height:30px}
+.hero small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--on-dim)}
+.hero strong{display:block;font-size:18px;line-height:1.25;margin:3px 0 12px;font-weight:700}
+.hero strong:last-child{margin-bottom:0}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--red);color:var(--on);border-radius:99px;padding:10px 18px;font-family:inherit;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .12s,background .15s}
+.pill:hover{background:var(--red-deep)}
+.pill:active{transform:scale(.97)}
+.pill svg{width:17px;height:17px}
+.pill:disabled{background:var(--line);color:var(--faint);cursor:not-allowed;transform:none}
+.pill-out{background:var(--bg);color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.pill-out:hover{background:var(--blue-soft)}
+.pill-block{display:flex;width:100%;min-height:54px;font-size:16.5px}
+
+.h2{font-size:16px;font-weight:800;margin:28px 0 10px;letter-spacing:-.005em}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:12px;text-decoration:none;color:inherit;transition:background .15s,transform .12s}
+.row:hover{background:var(--soft-2)}
+.row:active{transform:scale(.985)}
+.ic,.num{width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--blue);display:grid;place-items:center;flex:none}
+.ic svg{width:23px;height:23px}
+.ic.done,.num.done{background:var(--blue);color:var(--on)}
+.num{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.num svg{width:20px;height:20px}
+.row-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:16px;line-height:1.25}
+.row-s{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.mini{display:flex;align-items:center;gap:8px;margin-top:7px}
+.bar{flex:1;display:block;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--blue);border-radius:inherit;transition:width .35s ease}
+.count{font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chev{color:var(--faint)}
+.chev svg{width:18px;height:18px}
+.chip{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;line-height:1.5}
+.chip-ok{background:var(--blue);color:var(--on)}
+.chip-me{background:var(--red-soft);color:var(--red-deep)}
+
+.note{margin-top:32px;padding:14px 16px;border:1.5px dashed var(--line);border-radius:16px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+.note p{margin:0}
+.note strong{color:var(--ink)}
+.note code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink);background:var(--soft);padding:1px 5px;border-radius:5px;word-break:break-all}
+mark.todo{background:var(--todo-bg);color:var(--todo-fg);padding:0 .25em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+/* Onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(2,1fr);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tab{display:grid;justify-items:center;gap:3px;padding:9px 4px 10px;font-size:11.5px;font-weight:700;color:var(--faint);text-decoration:none}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--red)}
+
+/* Barre du haut des pages */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.back{display:inline-flex;align-items:center;gap:2px;color:var(--blue);font-weight:700;text-decoration:none;padding:8px 8px 8px 0;margin-left:-6px}
+.back svg{width:22px;height:22px}
+.top-r{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Page poste */
+.phead{padding-block:20px 0}
+.ic-lg{width:60px;height:60px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.ic-lg svg{width:32px;height:32px}
+.phead h1,.page-h{font-size:clamp(28px,8vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:14px 0 6px;text-wrap:balance}
+.lede{margin:0 0 16px;color:var(--muted);max-width:40ch}
+.pprog{display:flex;align-items:center;gap:12px}
+.pprog .bar{height:8px}
+.mine{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mine .pill{padding:8px 16px;font-size:14.5px}
+
+.sec{margin-top:32px;scroll-margin-top:72px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-h{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0}
+.sec-s{font-size:14px;color:var(--muted);margin:2px 0 12px}
+
+.checks{list-style:none;margin:0;padding:2px 14px;background:var(--soft);border-radius:18px}
+.checks li+li{border-top:1px solid var(--line)}
+.check{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:start;padding-block:12px;cursor:pointer;font-size:15.5px}
+.check input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--box);border-radius:8px;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.check input::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--on);border-bottom:2.5px solid var(--on);transform:translateY(-2px) rotate(-45deg) scale(0);transition:transform .15s}
+.check input:checked{background:var(--blue);border-color:var(--blue)}
+.check input:checked::after{transform:translateY(-2px) rotate(-45deg) scale(1)}
+.check input:checked+span{color:var(--muted)}
+
+.vcard{border:1px solid var(--line);border-radius:20px;padding:4px 16px 18px}
+.vcard .checks{background:none;padding:0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0 4px}
+.field{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.field input{font:inherit;font-size:16.5px;font-weight:400;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:12px 14px;width:100%;min-width:0}
+.field input:focus{border-color:var(--blue);background:var(--bg);outline:none}
+.vhint{font-size:13.5px;color:var(--muted);margin:10px 0 14px;min-height:1.2em}
+
+.vdone{background:var(--blue);color:var(--on);border-radius:22px;padding:24px 18px 16px;display:grid;justify-items:center;text-align:center;gap:6px}
+.vbadge{width:64px;height:64px;border-radius:50%;background:var(--on);color:var(--blue);display:grid;place-items:center}
+.vbadge svg{width:34px;height:34px}
+.vbadge.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.vdone h3{margin:8px 0 0;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.vdone p{margin:0;color:var(--on-dim);max-width:34ch}
+.link{background:none;border:0;padding:6px 0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link.danger{color:var(--red-deep);font-weight:700}
+.vdone .link{color:var(--on);margin-top:4px}
+
+/* Module */
+.segs{display:flex;gap:4px;margin-top:16px}
+.segs span{flex:1;height:5px;border-radius:99px;background:var(--line)}
+.segs .d{background:var(--blue)}
+.segs .c{background:var(--red)}
+.mhead small{display:block;margin-top:14px;font-size:13px;font-weight:700;color:var(--muted)}
+.mhead h1{font-size:clamp(28px,8vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:4px 0 0;text-wrap:balance}
+.video{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;margin-top:18px;padding:14px;background:var(--soft);border-radius:20px}
+.vframe{aspect-ratio:9/16;max-width:100%;border-radius:12px;background:var(--blue);color:var(--on);display:grid;place-items:center}
+.vframe svg{width:22px;height:22px}
+.vlabel{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin:0 0 4px}
+.vtext{margin:0;font-size:15px}
+.vlink{display:inline-block;margin-top:8px;font-weight:700;color:var(--blue)}
+.block{margin-top:26px}
+.block h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:0 0 12px}
+.points{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.points li{position:relative;padding-left:22px}
+.points li::before{content:"";position:absolute;left:3px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.warn{background:var(--red-soft);border-radius:18px;padding:16px}
+.warn .points li::before{content:"✕";width:auto;height:auto;background:none;border-radius:0;top:0;left:1px;color:var(--red);font-weight:800;font-size:14px}
+.ifs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ifs li{display:grid;gap:3px;padding:13px 14px;background:var(--soft);border-radius:16px}
+.ifs strong{font-weight:700}
+.ifs span::before{content:"→ ";color:var(--red);font-weight:800}
+.mnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;font-weight:700;font-size:14.5px}
+.mnav a{color:var(--blue);text-decoration:none;padding:8px 0}
+
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.actionbar-in{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:14px}
+.actionbar .pill{flex:1;min-height:54px;font-size:16.5px}
+.done-note{flex:none;display:flex;align-items:center;gap:6px;margin:0;color:var(--blue);font-weight:700;font-size:15px}
+.done-note svg{width:18px;height:18px}
+
+/* Écran de bienvenue (premier lancement) */
+.w-top{background:var(--blue);color:var(--on)}
+.w-top-in{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 52px}
+.w-top .wordmark{color:var(--on)}
+.w-top h1{font-size:clamp(36px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:40px 0 10px;text-wrap:balance}
+.w-top p{margin:0;color:var(--on-dim);font-size:17px;max-width:32ch}
+.w-card{position:relative;max-width:560px;margin:-24px auto 0;background:var(--bg);border-radius:24px 24px 0 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:26px 40px}
+.w-perks{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:12px}
+.w-perks li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-weight:600}
+.w-perks .ic{width:40px;height:40px;background:var(--blue-soft)}
+.w-perks .ic svg{width:21px;height:21px}
+.w-label{display:block;font-weight:800;font-size:17px;margin-bottom:8px;color:var(--ink)}
+.w-card .field input{font-size:18px;padding:14px 16px}
+.w-actions{display:grid;gap:6px;margin-top:16px;justify-items:center}
+
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--on);font-size:14px;font-weight:600;padding:10px 18px;border-radius:99px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 20px -8px var(--shadow)}
+
+/* Revoir un process */
+.searchbar{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:0 14px;min-height:50px;color:var(--faint);text-decoration:none;font-weight:600;margin-bottom:14px}
+.searchbar svg{width:20px;height:20px;color:var(--blue)}
+.search{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:0 10px 0 14px;min-height:54px}
+.search:focus-within{background:var(--bg);box-shadow:inset 0 0 0 2px var(--blue)}
+.search>svg{width:21px;height:21px;color:var(--blue);flex:none}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);padding:14px 0;outline:none;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:var(--line);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.clear svg{width:14px;height:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.qchip{border:0;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:14px;font-weight:700;padding:7px 13px;border-radius:99px;cursor:pointer}
+.qchip:hover{background:var(--soft-2)}
+.res-count{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.res-p{font-weight:700;color:var(--blue-deep)}
+mark.hit{background:var(--blue-soft);color:var(--blue-deep);border-radius:3px;padding:0 2px}
+.empty{margin-top:20px;padding:18px;border-radius:18px;background:var(--soft);color:var(--muted);text-align:center;font-size:15px}
+.empty b{color:var(--ink)}
+.lib{display:grid;gap:8px}
+.lib-p{background:var(--soft);border-radius:18px;overflow:hidden}
+.lib-p summary{list-style:none;display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:12px;cursor:pointer}
+.lib-p summary::-webkit-details-marker{display:none}
+.lib-p summary .ic{background:var(--bg)}
+.lib-p .chev svg{transition:transform .2s}
+.lib-p[open] summary .chev svg{transform:rotate(90deg)}
+.lib-p .list{padding:0 8px 8px;gap:6px}
+.lib-p .row{background:var(--bg)}
+.lib-p .row:hover{background:var(--blue-soft)}
+.lib-p .row .num{background:var(--soft)}
+
+/* Écran de choix au premier lancement */
+.choices{display:grid;gap:12px}
+.choice{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;text-decoration:none;color:inherit}
+a.choice:hover{border-color:var(--blue)}
+.choice-main{border:2px solid var(--red)}
+.choice-head{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center}
+.choice-head .ic{background:var(--blue-soft)}
+.choice-main .choice-head .ic{background:var(--red);color:var(--on)}
+.choice b{display:block;font-size:17px;font-weight:800;line-height:1.2}
+.choice small{display:block;font-size:14px;color:var(--muted)}
+
+/* Check-list « Revoir » terminée */
+.live-done{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px;border-radius:14px;background:var(--blue);color:var(--on);font-weight:800}
+.live-done svg{width:18px;height:18px}
+
+/* Consultation rapide : listes légères et fiche épurée */
+.lh{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:26px 0 4px}
+.lines{border-top:1px solid var(--line)}
+.line{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.line:active{background:var(--soft)}
+.line-ic{width:32px;height:32px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.line-ic svg{width:17px;height:17px}
+.line-tx{flex:1;min-width:0}
+.line-tx b{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.line-tx small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--muted);margin-top:1px}
+.line .chev{color:var(--faint);flex:none}
+.line .chev svg{width:16px;height:16px}
+.more{display:inline-block;margin-top:12px;padding:6px 0;font-weight:700;font-size:15px;color:var(--blue);text-decoration:none}
+.fhead{padding-block:18px 0}
+.fhead small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.fhead h1{font-size:clamp(26px,7.5vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:2px 0 14px;text-wrap:balance}
+.vbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;background:var(--blue);color:var(--on);font-weight:700;font-size:15.5px;text-decoration:none}
+.vbtn svg{width:16px;height:16px}
+.vbtn.off{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--box)}
+.fsec{margin-top:24px}
+.fsec-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:2px}
+.fsec-h h2,.fsec>h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.fsec-h h2{margin:0}
+.fsec>h2{margin:0 0 8px}
+.lcount{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;padding:3px 0}
+.lcount svg{width:15px;height:15px}
+.lcount.all{color:var(--on);background:var(--blue);padding:3px 10px;border-radius:99px}
+.tasks{list-style:none;margin:0;padding:0}
+.tasks li+li{border-top:1px solid var(--line)}
+.tasks .check{padding-block:13px;font-size:16px}
+#lreset{margin-top:4px}
+.donts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.donts li{position:relative;padding-left:22px;font-size:15.5px}
+.donts li::before{content:"✕";position:absolute;left:2px;top:0;color:var(--red);font-weight:800;font-size:14px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;font-weight:700;font-size:15.5px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .chev{color:var(--faint);flex:none}
+.faq summary .chev svg{width:16px;height:16px;transition:transform .2s}
+.faq details[open] summary .chev svg{transform:rotate(90deg)}
+.faq p{margin:0 2px 12px;font-size:15.5px}
+
+/* Réponse directe dans la recherche */
+.answers{border-top:1px solid var(--line);margin-top:14px}
+.ans{display:block;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.ans:active{background:var(--soft)}
+.ans-h{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--blue);min-width:0}
+.ans-h b{font-weight:800}
+.ans-p{color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ans-h .chev{margin-left:auto;color:var(--faint);flex:none}
+.ans-h .chev svg{width:15px;height:15px}
+.ans-l{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px}
+.ans-l li{position:relative;padding-left:18px;font-size:16px;line-height:1.4}
+.ans-l li::before{content:"";position:absolute;left:4px;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.ans-l li.e::before{content:"✕";width:auto;height:auto;background:none;border-radius:0;top:0;left:2px;color:var(--red);font-weight:800;font-size:13px}
+.ans-l li.s::before{background:var(--red)}
+/* Tout le poste sur une page */
+.acc{border-top:1px solid var(--line)}
+.acc-i{border-bottom:1px solid var(--line)}
+.acc-i summary{list-style:none;display:flex;align-items:center;gap:10px;padding:15px 2px;cursor:pointer}
+.acc-i summary::-webkit-details-marker{display:none}
+.acc-t{flex:1;min-width:0;font-weight:700;font-size:16.5px;line-height:1.3}
+.acc-i summary .chev{color:var(--faint);flex:none}
+.acc-i summary .chev svg{width:16px;height:16px;transition:transform .2s}
+.acc-i[open] summary .chev svg{transform:rotate(90deg)}
+.acc-b{padding:2px 0 18px}
+.acc-b .fsec{margin-top:14px}
+.lreset{margin-top:4px}
+.sis{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sis li{font-size:15.5px;line-height:1.4}
+.sis b{font-weight:700}
+
+/* Recherche : propositions et correction */
+.sugg{margin-top:12px}
+.fixed{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.fixed b{color:var(--ink)}
+/* Boutons vidéo */
+button.vbtn{border:0;font:inherit;font-weight:700;font-size:15.5px;width:100%;cursor:pointer}
+button.video{border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+button.video .vlabel,button.video .vtext{display:block}
+.acc-i,[data-live]{scroll-margin-top:64px}
+/* Photo par étape */
+.tasks li{display:flex;align-items:flex-start;gap:10px}
+.tasks li .check{flex:1;min-width:0}
+.points li{display:flex;align-items:flex-start;gap:10px}
+.points li>span{flex:1;min-width:0}
+.thumb{flex:none;width:48px;height:48px;margin-top:6px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--soft);color:var(--faint);display:grid;place-items:center;cursor:pointer}
+.points .thumb{margin-top:0}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb.empty{background:transparent;border:1.5px dashed var(--box)}
+.thumb svg{width:20px;height:20px}
+.lb{position:fixed;inset:0;z-index:65;background:var(--scrim);display:grid;place-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+.lb-card{width:100%;max-width:420px;background:var(--bg);border-radius:22px;padding:12px 12px 14px;display:grid;gap:12px}
+.lb-media img{display:block;width:100%;max-height:65vh;object-fit:contain;border-radius:14px;background:var(--soft)}
+.lb-ph{aspect-ratio:4/3;max-width:100%;border:2px dashed var(--box);border-radius:14px;display:grid;place-items:center;align-content:center;gap:8px;color:var(--muted);font-weight:700}
+.lb-ph svg{width:34px;height:34px}
+.lb-a{margin:0 4px;font-size:16px;font-weight:600}
+/* Vidéos plein écran façon story */
+.story{position:fixed;inset:0;z-index:70;background:var(--story-bg);color:var(--story-fg);touch-action:none;user-select:none;-webkit-user-select:none}
+.story-frame{position:relative;height:100%;width:100%;max-width:56.25vh;margin:0 auto;overflow:hidden}
+.story-media{position:absolute;inset:0;display:grid;place-items:center}
+.story-media video{width:100%;height:100%;object-fit:cover;background:var(--story-bg)}
+.story-ph{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;padding:110px 28px 130px;text-align:center;background:linear-gradient(160deg,var(--blue),var(--blue-deep))}
+.story-ph-ic{width:72px;height:72px;border-radius:50%;background:var(--story-track);display:grid;place-items:center;padding-left:4px}
+.story-ph-ic svg{width:30px;height:30px}
+.story-ph-k{margin:6px 0 0;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--story-dim)}
+.story-ph-t{margin:0;font-size:20px;font-weight:700;line-height:1.35;max-width:26ch;text-wrap:balance}
+.story-top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,env(safe-area-inset-right,0px)) 28px max(12px,env(safe-area-inset-left,0px));background:linear-gradient(var(--story-shade),transparent)}
+.story-bars{display:flex;gap:4px}
+.story-bars span{flex:1;height:3px;border-radius:2px;background:var(--story-track);overflow:hidden}
+.story-bars i{display:block;height:100%;width:0;background:var(--story-fg)}
+.story-head{display:flex;align-items:center;gap:10px;margin-top:12px}
+.story-tx{flex:1;min-width:0}
+.story-t{display:block;font-size:16px;font-weight:800;line-height:1.2}
+.story-s{display:block;font-size:12.5px;color:var(--story-dim);margin-top:2px}
+.story-btn{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--story-track);color:var(--story-fg);display:grid;place-items:center;cursor:pointer}
+.story-btn svg{width:20px;height:20px}
+.story-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:32px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--story-shade))}
+.story-up{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;background:var(--story-fg);color:var(--ink);font:inherit;font-weight:800;font-size:15.5px;padding:12px 22px;cursor:pointer}
+.story-up svg{width:18px;height:18px}
+.story-snd{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+
+/* Questionnaire de fin de module */
+.quiz{scroll-margin-top:64px}
+.qq{margin-top:18px}
+.qq-t{margin:0 0 10px;font-weight:700;font-size:16.5px;line-height:1.35}
+.qq-t span{color:var(--blue)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--blue);color:var(--on)}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red-deep)}
+.opt.wrong span{text-decoration:line-through}
+.opt svg{width:18px;height:18px;flex:none}
+.qq-fb{margin:8px 0 0;font-weight:700;font-size:14.5px}
+.qq-fb.ok{color:var(--blue)}
+.qq-fb.ko{color:var(--red-deep)}
+.quiz .live-done{margin-top:18px}
+/* « J'ai compris » en fin de modules */
+.compris{margin-top:14px;scroll-margin-top:64px}
+.done-line{display:flex;align-items:center;gap:8px;margin:0;padding:12px 14px;border-radius:14px;background:var(--blue-soft);color:var(--blue-deep);font-weight:700}
+.done-line svg{width:18px;height:18px;flex:none}
+/* Plusieurs postes */
+.h2-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-link{font-size:14.5px;font-weight:700;color:var(--blue);text-decoration:none;padding:4px 0}
+.pick{display:grid;gap:8px;margin-bottom:18px}
+.pick-i{display:grid;grid-template-columns:44px minmax(0,1fr) 26px;gap:12px;align-items:center;background:var(--soft);border:2px solid transparent;border-radius:18px;padding:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.pick-i:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.pick-i b{display:block;font-weight:700;font-size:16px;line-height:1.25}
+.pick-i small{display:block;font-size:13.5px;color:var(--muted)}
+.pick-i input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--box);border-radius:8px;background:var(--bg);display:grid;place-items:center;cursor:pointer}
+.pick-i input::after{content:"";width:12px;height:7px;border-left:2.5px solid var(--on);border-bottom:2.5px solid var(--on);transform:translateY(-2px) rotate(-45deg) scale(0);transition:transform .15s}
+.pick-i input:checked{background:var(--blue);border-color:var(--blue)}
+.pick-i input:checked::after{transform:translateY(-2px) rotate(-45deg) scale(1)}
+/* Barre de recherche toujours visible */
+.search-sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;background:var(--bg);padding-block:8px}
+.search-sticky.under-top{top:calc(env(safe-area-inset-top,0px) + 55px)}
+
+/* Parcours en étapes */
+.stepper{list-style:none;margin:22px 0 0;padding:0}
+.stp{position:relative;padding-bottom:6px}
+.stp:not(:last-child)::before{content:"";position:absolute;left:17px;top:46px;bottom:-6px;width:2px;background:var(--line)}
+.stp.done:not(:last-child)::before{background:var(--blue)}
+.stp-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;text-decoration:none;color:inherit}
+a.stp-row:active{background:var(--soft);border-radius:12px}
+.stp-n{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--soft);color:var(--faint);font-variant-numeric:tabular-nums}
+.stp-n svg{width:18px;height:18px}
+.stp.done .stp-n{background:var(--blue);color:var(--on)}
+.stp.cur .stp-n{background:var(--red);color:var(--on);box-shadow:0 0 0 4px var(--red-soft)}
+.stp.open .stp-n{background:var(--blue-soft);color:var(--blue)}
+.stp-tx{min-width:0}
+.stp-t{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.stp.cur .stp-t{font-size:17px}
+.stp-s{display:block;font-size:13.5px;color:var(--muted);margin-top:1px}
+.stp.locked .stp-t,.stp.locked .stp-s{color:var(--faint)}
+.stp .chev{color:var(--faint)}
+.stp .chev svg{width:16px;height:16px}
+.stp-go{padding:4px 0 14px 48px}
+.stp-go .pill{min-height:46px;padding:10px 22px}
+.row-add .ic{background:var(--blue);color:var(--on)}
+.row-edit{background:var(--bg);border:1.5px dashed var(--box)}
+.row-edit:hover{background:var(--soft)}
+.row-edit .ic{background:var(--blue-soft)}
+.row-edit .row-t{color:var(--blue)}
+/* Une question par écran */
+.qtext{font-size:clamp(22px,6.4vw,26px);font-weight:800;letter-spacing:-.015em;line-height:1.22;margin:22px 0 22px;text-wrap:balance}
+.qbig{gap:10px}
+.qbig .opt{padding:17px 16px;font-size:16.5px;border-radius:18px}
+.mhead{padding-top:22px}
+.mhead h1{margin-top:0}
+
+/* Module en cartes */
+.cv{display:flex;flex-direction:column;max-width:560px;margin:0 auto;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 14px}
+@supports (height:100dvh){.cv{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+.cv-top{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:48px}
+.cv-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--soft);text-decoration:none}
+.cv-x svg{width:20px;height:20px}
+.cv-t{font-weight:700;font-size:15px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cv-n{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.cv-segs{display:flex;gap:4px;margin:8px 0 14px}
+.cv-segs i{flex:1;height:4px;border-radius:99px;background:var(--line)}
+.cv-segs i.d{background:var(--blue)}
+.cv-segs i.c{background:var(--red)}
+.cv-zone{flex:1;display:flex;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cv-zone.is-q{cursor:default}
+.cv-card{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--soft);border-radius:26px;padding:24px 20px;animation:cvin .22s ease both}
+.cv-card.q{justify-content:flex-start;background:transparent;border-radius:0;padding:6px 0 0;gap:14px}
+@keyframes cvin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.cv-k{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.cv-k-red{color:var(--red)}
+.cv-big{margin:0;font-size:clamp(22px,6.6vw,28px);font-weight:800;letter-spacing:-.02em;line-height:1.22;text-wrap:balance}
+.cv-vid{width:100%;max-height:46vh;aspect-ratio:4/5;border:0;border-radius:20px;background:linear-gradient(160deg,var(--blue),var(--blue-deep));color:var(--on);display:grid;place-items:center;cursor:pointer}
+.cv-vid span{width:72px;height:72px;border-radius:50%;background:var(--on-track);display:grid;place-items:center;padding-left:4px}
+.cv-vid svg{width:28px;height:28px}
+.cv-film{margin:0;font-size:15.5px;color:var(--muted)}
+.cv-film b{color:var(--ink)}
+.cv-photo{width:100%;max-height:36vh;aspect-ratio:4/3;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--bg);display:grid;place-items:center;align-content:center;gap:8px;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.cv-photo.empty{border:2px dashed var(--box);padding:12px;text-align:center}
+.cv-photo svg{width:30px;height:30px}
+.cv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cv-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cv-list li{font-size:19px;font-weight:700;line-height:1.3}
+.cv-list.ev li{position:relative;padding-left:28px}
+.cv-list.ev li::before{content:"✕";position:absolute;left:2px;top:1px;color:var(--red);font-weight:800;font-size:17px}
+.cv-list.si li{display:grid;gap:4px;padding:14px;border-radius:16px;background:var(--bg)}
+.cv-list.si span{font-weight:600;font-size:17px;color:var(--ink)}
+.cv-list.si span::before{content:"→ ";color:var(--red);font-weight:800}
+.cv-foot{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cv-back{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cv-back svg{width:22px;height:22px}
+.cv-back:disabled{opacity:.35;cursor:default}
+.cv-foot .pill{flex:1;min-height:54px;font-size:16.5px}
+.cv-hint{flex:1;text-align:center;font-size:14.5px;font-weight:700;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.cv-card{animation:none}}
+
+/* Postes de travail et QR codes */
+.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st-tile{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--soft);border-radius:16px;padding:10px;text-decoration:none;color:inherit;transition:background .15s}
+.st-tile:hover{background:var(--soft-2)}
+.st-tile .ic{width:40px;height:40px}
+.st-tile .ic svg{width:21px;height:21px}
+.st-tile b{display:block;font-size:14.5px;line-height:1.2}
+.st-tile small{display:block;font-size:12.5px;color:var(--muted)}
+.st-card{margin-top:18px;background:var(--soft);border-radius:22px;padding:12px 12px 14px}
+.st-vid{position:relative;display:grid;place-items:center;aspect-ratio:16/9;max-width:100%;border-radius:16px;background:var(--blue);color:var(--on);text-decoration:none}
+.st-lab{position:absolute;left:14px;top:12px;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--on-dim)}
+.st-play{width:64px;height:64px;border-radius:50%;background:var(--on);color:var(--blue);display:grid;place-items:center;padding-left:4px;transition:transform .12s}
+.st-play svg{width:26px;height:26px}
+a.st-vid:active .st-play{transform:scale(.94)}
+.st-card h2{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:14px 4px 2px}
+.st-card p{margin:0 4px 12px;font-size:14.5px;color:var(--muted)}
+.st-card .pill{width:100%}
+.qr-warn{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--todo-bg);color:var(--todo-fg);font-size:14px;font-weight:600}
+.qr-print{margin-top:14px}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:20px}
+.qr-card{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;padding:14px 10px;border:1.5px dashed var(--box);border-radius:18px;break-inside:avoid}
+.qr-head{display:flex;align-items:center;justify-content:center;gap:8px;justify-self:stretch}
+.qr-head .ic{width:32px;height:32px;background:var(--blue-soft)}
+.qr-head .ic svg{width:18px;height:18px}
+.qr-head b{font-size:14.5px;line-height:1.2;text-align:left}
+.qr-img{width:100%;max-width:140px;aspect-ratio:1/1}
+.qr-img svg{width:100%;height:100%;display:block}
+.qr-hint{margin:0;font-size:12.5px;font-weight:700}
+.qr-url{font-size:10px;color:var(--faint);word-break:break-all}
+.qr-off{font-size:12px;color:var(--muted)}
+@media print{
+  body::before,.top,.tabs,.no-print,.page-h,.lede,.toast{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .qr-grid{grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="story" class="story" hidden role="dialog" aria-modal="true" aria-label="Vidéo">
+  <div class="story-frame">
+    <div class="story-media"></div>
+    <div class="story-top">
+      <div class="story-bars"></div>
+      <div class="story-head"><div class="story-tx"><b class="story-t"></b><small class="story-s"></small></div><button class="story-btn" data-st-act="close" aria-label="Fermer"></button></div>
+    </div>
+    <div class="story-foot">
+      <button class="story-up" data-st-act="up"></button>
+      <button class="story-btn story-snd" data-st-act="sound" aria-label="Son" hidden></button>
+    </div>
+  </div>
+</div>
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo"><div class="lb-card"><div class="lb-media"></div><p class="lb-a"></p><button class="pill pill-block" data-close>Fermer</button></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+/* ====== CONTENU — à modifier ici ======
+   [[texte]] = passage surligné, à compléter par Chris.
+   video.url : chemin d'un fichier vidéo vertical .mp4 déposé avec l'app (ex. "videos/four.mp4") → lecture plein écran.
+   videos : (facultatif) plusieurs vidéos pour un même module, jouées à la suite en plein écran. video garde la durée totale.
+               Un lien YouTube ou Drive marche aussi, mais s'ouvre à part.
+   photos : numéro de l'étape (en partant de 0) → a = ce qu'il faut photographier, src = chemin de la photo (ex. "photos/four-1.jpg").
+   quiz : 2 ou 3 questions par module. ok = la bonne réponse, ko = deux mauvaises réponses (l'ordre est mélangé tout seul).
+   LOGO : déposer le logo officiel sous le nom logo.png à côté de ce fichier. */
+const DATA = [
+{
+  id:"bienvenue", nom:"Bienvenue", accroche:"Règles, hygiène, sécurité",
+  desc:"Les bases que tout le monde doit connaître chez Domino's, quel que soit ton poste. Commence par ici.",
+  jour1:[
+    "Tu arrives 10 minutes avant le début de ton shift.",
+    "Tu portes la tenue Domino's complète : [[polo ou t-shirt, casquette]], pantalon long, chaussures fermées antidérapantes, cheveux attachés.",
+    "Tu as remis tes documents : pièce d'identité, [[contrat signé, numéro de compte…]].",
+    "Tu as reçu ton [[code de pointage ou badge]].",
+    "On t'a fait visiter : vestiaire, toilettes, sortie de secours, extincteurs, trousse de secours.",
+    "Tu as le numéro du manager dans ton téléphone.",
+    "Tu connais ton planning de la semaine."
+  ],
+  modules:[
+    { titre:"Comment on travaille",
+      video:{film:"Chris se présente et explique ce qu'il attend de l'équipe.", duree:"45 s", url:""},
+      retenir:[
+        "[[3]] magasins, même formation partout",
+        "Pizza bien faite, chaude, à l'heure",
+        "Rush : midi, soir, week-end, soirs de match [[à confirmer]]",
+        "Un doute ? Demande au manager"
+      ],
+      si:[
+        ["Tu ne sais pas qui demander", "Le manager de shift, nom sur le planning [[ou au tableau]]"]
+      ],
+      quiz:[
+        {q:"Tu as un doute sur une tâche. Tu fais quoi ?", ok:"Je demande au manager", ko:["Je fais comme je pense", "J'attends que ça passe"]},
+        {q:"Notre promesse au client, c'est…", ok:"Une pizza bien faite, chaude, à l'heure", ko:["La pizza la moins chère du quartier", "Livrer vite, peu importe la qualité"]},
+        {q:"Pendant le service, ton contact pour une question, c'est…", ok:"Le manager de shift", ko:["Le livreur le plus ancien", "Le premier collègue venu"]}
+      ]
+    },
+    { titre:"Hygiène",
+      video:{film:"Un lavage de mains complet au lavabo du magasin, du début à la fin.", duree:"40 s", url:""},
+      retenir:[
+        "Mains lavées 30 s, à chaque retour au poste",
+        "Pas de bijoux, ongles courts sans vernis",
+        "Coupure : pansement [[bleu]] + gant",
+        "Produit ouvert : étiquette avec la date",
+        "Frigos entre 0 et 4 °C"
+      ],
+      photos:{
+        0:{a:"Lavabo avec savon et essuie-mains", src:""},
+        2:{a:"Doigt avec pansement bleu et gant par-dessus", src:""}
+      },
+      eviter:[
+        "Manger ou boire sur la ligne",
+        "Venir travailler malade"
+      ],
+      quiz:[
+        {q:"Combien de temps dure un bon lavage de mains ?", ok:"30 secondes", ko:["5 secondes", "Le temps de rincer"]},
+        {q:"Tu te coupes légèrement. Tu fais quoi ?", ok:"Pansement + gant par-dessus", ko:["Je continue sans rien", "Je mets juste un gant"]},
+        {q:"À quelle température doivent être les frigos ?", ok:"Entre 0 et 4 °C", ko:["Entre 5 et 10 °C", "En dessous de 15 °C"]}
+      ]
+    },
+    { titre:"Sécurité au travail",
+      video:{film:"Le tour du magasin : extincteurs, sortie de secours, trousse de secours, zone du four.", duree:"60 s", url:""},
+      retenir:[
+        "Four : toujours [[gants ou pelle]]",
+        "Sol mouillé : panneau jaune, puis essuyer",
+        "Couteaux posés à plat, jamais dans l'évier",
+        "Charge lourde : plier les jambes ou demander de l'aide"
+      ],
+      photos:{
+        1:{a:"Panneau jaune « sol glissant » posé", src:""}
+      },
+      si:[
+        ["Quelqu'un est blessé", "Prévenir le manager. Urgence : 112"],
+        ["Le feu prend", "Sortir par la sortie de secours, sans ses affaires"]
+      ],
+      quiz:[
+        {q:"Le sol est mouillé. Première chose à faire ?", ok:"Poser le panneau jaune", ko:["Laisser sécher", "Prévenir les collègues à l'oral"]},
+        {q:"Où poser un couteau après usage ?", ok:"À plat, jamais dans l'évier", ko:["Au fond de l'évier", "Debout dans un bac"]},
+        {q:"Quelqu'un est gravement blessé. Quel numéro ?", ok:"112", ko:["101", "Le numéro du magasin"]}
+      ]
+    },
+    { titre:"Les règles de l'équipe",
+      video:{film:"Le manager explique le pointage, les pauses, le repas et le téléphone.", duree:"45 s", url:""},
+      retenir:[
+        "Retard ou absence : appeler [[le manager]] [[2 h]] avant",
+        "Pointer à l'arrivée et au départ",
+        "Téléphone au vestiaire [[sauf livreurs]]",
+        "Repas du personnel : [[règle à préciser]]",
+        "Poli avec tout le monde"
+      ],
+      eviter:[
+        "Offrir une pizza ou une réduction sans accord du manager"
+      ],
+      quiz:[
+        {q:"Tu vas être en retard. Tu fais quoi ?", ok:"J'appelle le manager à l'avance", ko:["J'envoie un message sans attendre de réponse", "J'arrive sans prévenir"]},
+        {q:"Où va ton téléphone pendant le service ?", ok:"Au vestiaire", ko:["Dans ma poche", "Sur le plan de travail"]},
+        {q:"Un ami te demande une pizza offerte. Tu…", ok:"Refuses sans l'accord du manager", ko:["La lui offres", "Lui fais une réduction"]}
+      ]
+    }
+  ],
+  validation:[
+    "Te laver les mains correctement devant ton manager.",
+    "Montrer où sont l'extincteur, la sortie de secours et la trousse de secours.",
+    "Expliquer ce que tu fais si tu es en retard ou malade."
+  ]
+},
+{
+  id:"livreur", nom:"Livreur", accroche:"Livrer chaud, à l'heure, en sécurité",
+  desc:"Tu emmènes la commande chez le client, chaude et complète, et tu reviens en sécurité.",
+  jour1:[
+    "Tu as montré ton permis valide au manager ([[AM pour le scooter, B pour la voiture]]).",
+    "Ton équipement est prêt : casque attaché, [[veste ou gilet]] bien visible, gants s'il fait froid.",
+    "Tu as vérifié le véhicule : freins, phares, pneus, [[essence ou batterie]].",
+    "Ton sac isotherme est propre et ferme bien.",
+    "Tu as [[le terminal de paiement et le fond de caisse]] et tu sais t'en servir.",
+    "Tu as fait au moins une tournée accompagné."
+  ],
+  modules:[
+    { titre:"Avant de partir",
+      video:{film:"3 vidéos : la borne de départ, vérifier la commande, le sac et le départ.", duree:"1 min 51", url:"videos/livreur-depart-1-borne.mp4"},
+      videos:[
+        {titre:"La borne de départ", film:"Sur la borne : choisir ses commandes et son nom, vérifier l'itinéraire, « Sortir » puis « Terminer ».", duree:"29 s", url:"videos/livreur-depart-1-borne.mp4"},
+        {titre:"Vérifier la commande", film:"Adresse et GPS, pizzas et extras, huiles piquantes et flyer, payé ou pas.", duree:"46 s", url:"videos/livreur-depart-2-commande.mp4"},
+        {titre:"Le sac et le départ", film:"Pizzas et ticket dans le sac isotherme, boisson et cookie à part, puis « Départ ! ».", duree:"36 s", url:"videos/livreur-depart-3-sac.mp4"}
+      ],
+      retenir:[
+        "Borne : touche tes commandes, puis ton nom",
+        "Vérifie l'itinéraire, puis appuie sur « Sortir »",
+        "Synthèse : lis les remarques en rouge, puis « Terminer »",
+        "Lis l'adresse et la note. Rue inconnue : GPS",
+        "Ouvre les boîtes : pizzas et extras = ticket",
+        "Huiles piquantes sur le côté des boîtes + un flyer à chaque commande",
+        "« Payé » en haut du ticket ? Sinon, appelle le client",
+        "Pizzas dans le sac isotherme, ticket dans la pochette transparente",
+        "Boisson et cookie à part : sac bandoulière ou sur le sac",
+        "Crie « Départ ! » et pars"
+      ],
+      photos:{
+        7:{a:"Sac isotherme fermé, ticket dans la pochette transparente", src:""}
+      },
+      si:[
+        ["Pas payé", "Appeler le client : Bancontact ou cash ?"],
+        ["Il paie en Bancontact", "Prendre le terminal avec soi"],
+        ["Il paie en cash, pas le montant exact", "Le manager donne la monnaie avant de partir"],
+        ["Une boîte manque", "Ne pas partir, prévenir la cuisine"]
+      ],
+      quiz:[
+        {q:"Sur la borne, après « Sortir », tu…", ok:"Lis la synthèse et touches « Terminer »", ko:["Pars tout de suite", "Éteins l'écran"]},
+        {q:"La commande n'est pas payée. Tu…", ok:"Appelles le client : Bancontact ou cash ?", ko:["Pars et demandes à la porte", "Laisses le manager s'en occuper"]},
+        {q:"Où vont la boisson et le cookie ?", ok:"À part : sac bandoulière ou sur le sac", ko:["Dans le sac isotherme avec les pizzas", "Dans une boîte à pizza"]}
+      ]
+    },
+    { titre:"Sur la route",
+      video:{film:"Départ en scooter : casque attaché, téléphone sur le support, départ calme.", duree:"30 s", url:""},
+      retenir:[
+        "Casque attaché",
+        "Téléphone sur le support, jamais en main",
+        "Zone 30 presque partout à Bruxelles",
+        "Pluie ou nuit : plus doucement"
+      ],
+      photos:{
+        1:{a:"Téléphone fixé sur le support du scooter", src:""}
+      },
+      si:[
+        ["Accident", "Se mettre en sécurité, 112 si blessé, puis le magasin"],
+        ["Perdu", "S'arrêter et appeler le magasin"]
+      ],
+      quiz:[
+        {q:"Où doit être ton téléphone quand tu roules ?", ok:"Sur le support", ko:["Dans ma main pour le GPS", "Coincé dans le casque"]},
+        {q:"Quelle vitesse dans la plupart des rues de Bruxelles ?", ok:"30 km/h", ko:["50 km/h", "70 km/h"]},
+        {q:"Tu es perdu. Tu fais quoi ?", ok:"Je m'arrête et j'appelle le magasin", ko:["J'appelle en roulant", "Je tourne jusqu'à trouver"]}
+      ]
+    },
+    { titre:"Chez le client",
+      video:{film:"Une livraison à la porte du début à la fin, avec un collègue qui joue le client.", duree:"45 s", url:""},
+      retenir:[
+        "Bonjour + nom du client",
+        "Vérifier la commande avec lui",
+        "Encaisser, compter la monnaie devant lui",
+        "Rester à la porte"
+      ],
+      eviter:[
+        "Demander ou commenter un pourboire"
+      ],
+      si:[
+        ["Client absent ou ne répond pas", "Appeler, attendre [[5 min]], puis appeler le magasin"],
+        ["Commande avec alcool", "Vérifier l'âge : 16 ans, 18 pour les spiritueux"],
+        ["Client mécontent", "Rester calme, le magasin le rappellera"]
+      ],
+      quiz:[
+        {q:"La commande contient de l'alcool et le client a l'air très jeune. Tu…", ok:"Vérifies son âge", ko:["Donnes quand même", "Laisses la commande devant la porte"]},
+        {q:"Le client ne répond pas. Tu…", ok:"L'appelles, attends, puis appelles le magasin", ko:["Laisses la commande devant la porte", "Repars tout de suite"]},
+        {q:"Le client t'invite à entrer. Tu…", ok:"Restes à la porte", ko:["Entres poser la commande", "Entres si c'est rapide"]}
+      ]
+    },
+    { titre:"Argent et retour au magasin",
+      video:{film:"Retour de tournée : dépôt de l'argent et comptage avec le manager.", duree:"30 s", url:""},
+      retenir:[
+        "Max [[50 €]] sur soi",
+        "Ne jamais sortir l'argent dans la rue",
+        "Au retour : argent compté avec le manager",
+        "Entre deux livraisons : plier des boîtes, nettoyer"
+      ],
+      si:[
+        ["Menace pour l'argent", "Tout donner. Puis 112 et le magasin"]
+      ],
+      quiz:[
+        {q:"Quelqu'un te menace pour prendre l'argent. Tu…", ok:"Donnes tout, ta sécurité passe avant", ko:["Résistes", "Pars en scooter avec l'argent"]},
+        {q:"Au retour, que fais-tu de l'argent ?", ok:"Je le compte avec le manager", ko:["Je le garde jusqu'à la fin du shift", "Je le laisse dans le scooter"]},
+        {q:"Entre deux livraisons, tu…", ok:"Plies des boîtes ou nettoies", ko:["Attends sur ton téléphone", "Prends une pause"]}
+      ]
+    }
+  ],
+  validation:[
+    "Faire une tournée complète avec le manager.",
+    "Vérifier une commande au départ devant lui.",
+    "Encaisser et rendre la monnaie sans erreur."
+  ]
+},
+{
+  id:"preparation", nom:"Préparation", accroche:"Pâte, garniture, four, découpe",
+  desc:"Tu prépares les pizzas sur la ligne : pâte, sauce, fromage, garniture, cuisson, découpe et boîte.",
+  jour1:[
+    "Mains lavées, cheveux attachés, [[casquette ou filet]].",
+    "On t'a montré ton poste : ligne de préparation, frigos, four, découpe.",
+    "Tu sais où sont les fiches recettes et les portions ([[emplacement]]).",
+    "Tu sais lire [[l'écran des commandes ou le ticket]].",
+    "Tu as fait 5 pizzas sous le regard d'un collègue."
+  ],
+  modules:[
+    { titre:"La ligne de préparation",
+      video:{film:"Le tour de la ligne : chaque bac, sa place, comment on le remplit.", duree:"45 s", url:""},
+      retenir:[
+        "Chaque bac à sa place",
+        "Ancien devant, nouveau derrière",
+        "Remplir avant le rush",
+        "Essuyer au fur et à mesure"
+      ],
+      photos:{
+        0:{a:"La ligne vue de dessus, chaque bac à sa place", src:""}
+      },
+      quiz:[
+        {q:"Tu remplis un bac. Où va le produit le plus récent ?", ok:"Derrière, l'ancien reste devant", ko:["Devant", "Mélangé avec l'ancien"]},
+        {q:"Quand remplir les bacs ?", ok:"Avant le rush", ko:["Pendant le rush", "Quand ils sont vides"]},
+        {q:"Peut-on changer l'ordre des bacs ?", ok:"Non, chaque bac a sa place", ko:["Oui, comme je préfère", "Oui, pendant le rush"]}
+      ]
+    },
+    { titre:"Faire une pizza",
+      video:{film:"Une pizza du début à la fin à vitesse normale, puis la même au ralenti.", duree:"60 s", url:""},
+      retenir:[
+        "Lire le ticket : taille, pâte, suppléments, « sans »",
+        "Étaler à la bonne taille [[méthode maison]]",
+        "Sauce en spirale, [[1 cm]] de bord",
+        "Fromage, puis garniture jusqu'au bord",
+        "Portions de la fiche [[grammages]]"
+      ],
+      photos:{
+        1:{a:"Pâte étalée à la bonne taille", src:""},
+        2:{a:"Sauce en spirale, bord libre", src:""},
+        3:{a:"Garniture répartie jusqu'au bord", src:""}
+      },
+      eviter:[
+        "Mettre « un peu plus » pour faire plaisir"
+      ],
+      quiz:[
+        {q:"Que fais-tu en premier ?", ok:"Je lis le ticket", ko:["J'étale la pâte", "Je mets la sauce"]},
+        {q:"Comment mettre la sauce ?", ok:"En spirale, en laissant le bord libre", ko:["En croix", "Jusqu'au bord"]},
+        {q:"Un client sympa : tu mets un peu plus de garniture ?", ok:"Non, je respecte les portions", ko:["Oui, pour faire plaisir", "Oui, si personne ne regarde"]}
+      ]
+    },
+    { titre:"Four, découpe, boîte",
+      video:{film:"Sortie du four, contrôle, découpe et mise en boîte.", duree:"45 s", url:""},
+      retenir:[
+        "Contrôle : bords dorés, fromage fondu",
+        "[[8]] parts, roulette bien droite",
+        "Bonne boîte + ticket collé",
+        "Pizza ratée : on la refait, on prévient"
+      ],
+      photos:{
+        0:{a:"Pizza bien cuite : bords dorés, fromage fondu", src:""},
+        1:{a:"Pizza coupée en 8 parts égales", src:""}
+      },
+      si:[
+        ["Brûlure", "Eau froide 10 à 20 min, puis le manager"]
+      ],
+      quiz:[
+        {q:"Une pizza sort du four brûlée. Tu…", ok:"La refais et préviens", ko:["L'envoies quand même", "Grattes le brûlé"]},
+        {q:"Une pizza bien cuite, c'est…", ok:"Bords dorés, fromage fondu", ko:["Bords blancs, fromage ferme", "Bords noirs, bien croustillants"]},
+        {q:"Tu te brûles. Tu…", ok:"Mets de l'eau froide 10 à 20 min, puis préviens", ko:["Mets de la glace directement dessus", "Continues, ça passera"]}
+      ]
+    },
+    { titre:"Allergènes et demandes spéciales",
+      video:{film:"Préparer une pizza « sans » : gants changés, ustensiles propres.", duree:"40 s", url:""},
+      retenir:[
+        "« Sans » : gants changés, ustensiles propres",
+        "Allergie : prévenir le manager avant",
+        "Un doute : la fiche, jamais « je pense »"
+      ],
+      quiz:[
+        {q:"Une commande est « sans » un ingrédient. Tu…", ok:"Changes de gants, ustensiles propres", ko:["Retires l'ingrédient à la main après", "Ne fais rien de spécial"]},
+        {q:"Un ticket signale une allergie. Tu…", ok:"Préviens le manager avant de préparer", ko:["Prépares normalement", "Préviens après la cuisson"]},
+        {q:"Tu n'es pas sûr d'un allergène. Tu…", ok:"Regardes la fiche", ko:["Réponds « je pense que non »", "Devines"]}
+      ]
+    },
+    { titre:"Nettoyage",
+      video:{film:"Le nettoyage de la ligne en fin de service, étape par étape.", duree:"45 s", url:""},
+      retenir:[
+        "Plan de travail essuyé entre les rushs",
+        "Fin de service : bacs couverts et étiquetés",
+        "Frigos fermés",
+        "Liste de fermeture [[affichée en cuisine]]"
+      ],
+      photos:{
+        3:{a:"Liste de fermeture affichée en cuisine", src:""}
+      },
+      quiz:[
+        {q:"Pendant le service, le plan de travail est…", ok:"Essuyé entre les rushs", ko:["Nettoyé seulement le soir", "Nettoyé une fois par semaine"]},
+        {q:"En fin de service, les bacs sont…", ok:"Couverts et étiquetés", ko:["Laissés ouverts pour demain", "Vidés à la poubelle"]}
+      ]
+    }
+  ],
+  validation:[
+    "Faire 3 pizzas différentes sans aide.",
+    "Montrer la règle « premier entré, premier sorti » sur la ligne.",
+    "Préparer une commande « sans » un ingrédient."
+  ]
+},
+{
+  id:"comptoir", nom:"Comptoir & téléphone", accroche:"Accueil, commandes, caisse",
+  desc:"Tu es la première personne que le client voit ou entend. Tu prends les commandes et tu encaisses.",
+  jour1:[
+    "On t'a ouvert ta session de caisse ([[code personnel]]).",
+    "Tu as lu le menu et les promos du moment.",
+    "Tu sais utiliser le terminal de paiement.",
+    "Tu sais où est la fiche allergènes.",
+    "Tu as pris 3 commandes à côté d'un collègue."
+  ],
+  modules:[
+    { titre:"Accueillir",
+      video:{film:"Un client entre pendant le rush : contact visuel et bonjour, même en étant occupé.", duree:"30 s", url:""},
+      retenir:[
+        "Bonjour en moins de 5 secondes",
+        "Regarder le client, sourire",
+        "En néerlandais : « Goedendag! Wat mag het zijn? »",
+        "Merci et au revoir à chaque client"
+      ],
+      quiz:[
+        {q:"Un client entre pendant le rush. Tu dis bonjour…", ok:"En moins de 5 secondes", ko:["Quand j'ai fini ce que je fais", "Seulement s'il me parle"]},
+        {q:"« Bonjour » en néerlandais ?", ok:"Goedendag", ko:["Guten Tag", "Good morning"]},
+        {q:"Quand un client part, tu…", ok:"Dis merci et au revoir", ko:["Ne dis rien", "Passes au suivant sans le regarder"]}
+      ]
+    },
+    { titre:"Prendre une commande",
+      video:{film:"Un appel complet au téléphone, de « Bonjour » à « À tout de suite ».", duree:"60 s", url:""},
+      retenir:[
+        "« Bonjour, Domino's [[magasin]], [[ton prénom]] »",
+        "À emporter ou en livraison ?",
+        "Adresse complète + téléphone",
+        "Relire la commande au client",
+        "Proposer boisson, dessert ou promo"
+      ],
+      eviter:[
+        "Promettre un délai trop court"
+      ],
+      quiz:[
+        {q:"Juste avant de valider une commande, tu…", ok:"La relis au client", ko:["Annonces seulement le prix", "Demandes s'il est pressé"]},
+        {q:"Pour une livraison, tu demandes…", ok:"L'adresse complète + le téléphone", ko:["Juste la rue", "Juste le nom"]},
+        {q:"Le manager annonce 40 minutes d'attente. Tu dis au client…", ok:"40 minutes", ko:["20 minutes pour lui faire plaisir", "« Ça va aller vite »"]}
+      ]
+    },
+    { titre:"Caisse et paiement",
+      video:{film:"Un encaissement en liquide : compter la monnaie devant le client.", duree:"30 s", url:""},
+      retenir:[
+        "Compter la monnaie à voix haute",
+        "Vérifier les billets de 50 € et plus",
+        "Tiroir fermé après chaque paiement",
+        "Erreur de caisse : prévenir le manager"
+      ],
+      eviter:[
+        "Rembourser ou annuler sans le manager"
+      ],
+      quiz:[
+        {q:"Comment rendre la monnaie ?", ok:"En comptant à voix haute", ko:["En silence, pour aller vite", "Directement dans le sac"]},
+        {q:"Un client veut être remboursé. Qui s'en occupe ?", ok:"Le manager", ko:["Moi, directement", "Le livreur"]},
+        {q:"Tu as fait une erreur de caisse. Tu…", ok:"Préviens tout de suite le manager", ko:["Corriges plus tard", "Ne dis rien"]}
+      ]
+    },
+    { titre:"Client mécontent",
+      video:{film:"Jeu de rôle : un client se plaint d'une pizza froide.", duree:"60 s", url:""},
+      retenir:[
+        "Écouter jusqu'au bout",
+        "S'excuser, sans chercher de coupable",
+        "Proposer : [[geste autorisé]]",
+        "Au-delà : appeler le manager"
+      ],
+      si:[
+        ["Client agressif", "Ne pas répondre, reculer, appeler le manager"]
+      ],
+      quiz:[
+        {q:"Un client se plaint. D'abord, tu…", ok:"L'écoutes jusqu'au bout", ko:["Expliques que ce n'est pas ta faute", "Le coupes pour proposer une solution"]},
+        {q:"Le client devient agressif. Tu…", ok:"Ne réponds pas, recules, appelles le manager", ko:["Réponds sur le même ton", "Lui demandes de partir"]}
+      ]
+    },
+    { titre:"Allergènes",
+      video:{film:"Où est la fiche allergènes et comment la lire avec un client.", duree:"30 s", url:""},
+      retenir:[
+        "Montrer la fiche allergènes [[emplacement]]",
+        "Ne jamais deviner",
+        "Allergie grave : la noter + prévenir la cuisine"
+      ],
+      photos:{
+        0:{a:"Où se trouve la fiche allergènes", src:""}
+      },
+      quiz:[
+        {q:"Un client demande s'il y a des fruits à coque. Tu…", ok:"Lui montres la fiche allergènes", ko:["Réponds « je pense que non »", "Dis non pour aller vite"]},
+        {q:"Un client signale une allergie grave. Tu…", ok:"La notes et préviens la cuisine", ko:["Ne fais rien de spécial", "Le dis seulement au livreur"]}
+      ]
+    }
+  ],
+  validation:[
+    "Prendre une commande complète au téléphone devant le manager.",
+    "Encaisser en liquide sans erreur.",
+    "Répondre à une question sur les allergènes avec la fiche."
+  ]
+},
+{
+  id:"manager", nom:"Manager", accroche:"Ouverture, rush, stocks, fermeture",
+  desc:"Tu fais tourner le magasin pendant ton shift : l'équipe, les clients, l'argent et la sécurité.",
+  jour1:[
+    "Tu as reçu les clés et le code alarme ([[remis en main propre]]).",
+    "Tu as lu les procédures d'ouverture et de fermeture.",
+    "Tu as les numéros utiles : Chris, [[technicien four, alarme, propriétaire]].",
+    "Tu as accès au planning et à [[l'outil de commande fournisseur]].",
+    "Tu as fait une ouverture et une fermeture avec Chris ou un manager."
+  ],
+  modules:[
+    { titre:"Ouvrir le magasin",
+      video:{film:"Une ouverture complète en accéléré : alarme, four, températures, caisse.", duree:"60 s", url:""},
+      retenir:[
+        "Arriver [[45 min]] avant",
+        "Alarme coupée, tour du magasin",
+        "Four allumé [[temps de chauffe]]",
+        "Températures des frigos notées",
+        "Pâte, stocks, fond de caisse, briefing"
+      ],
+      photos:{
+        3:{a:"Registre des températures rempli", src:""}
+      },
+      quiz:[
+        {q:"Que notes-tu dans le registre à l'ouverture ?", ok:"Les températures des frigos", ko:["Le chiffre d'hier", "Les horaires de l'équipe"]},
+        {q:"Première chose en arrivant ?", ok:"Couper l'alarme et faire le tour", ko:["Ouvrir la porte aux clients", "Lancer les commandes"]}
+      ]
+    },
+    { titre:"Pendant le shift",
+      video:{film:"Le manager répartit les postes avant le rush du soir.", duree:"45 s", url:""},
+      retenir:[
+        "Chacun à son meilleur poste pour le rush",
+        "Surveiller attente et livraisons",
+        "Pauses avant ou après le rush",
+        "Plaintes et remboursements : le manager",
+        "Un nouveau : en doublure"
+      ],
+      quiz:[
+        {q:"Quand l'équipe prend-elle ses pauses ?", ok:"Avant ou après le rush", ko:["Pendant le rush", "Quand chacun veut"]},
+        {q:"Un nouveau arrive. Tu le mets…", ok:"En doublure avec quelqu'un de solide", ko:["Seul sur le poste le plus calme", "En caisse directement"]},
+        {q:"Qui gère les plaintes et les remboursements ?", ok:"Le manager", ko:["Le comptoir", "Le livreur"]}
+      ]
+    },
+    { titre:"Stocks et commandes",
+      video:{film:"Un inventaire rapide de la chambre froide.", duree:"45 s", url:""},
+      retenir:[
+        "Ancien devant, partout",
+        "Noter chaque perte",
+        "Commande fournisseur : [[jour et heure limite]]",
+        "Sortir la pâte : [[règle maison]]"
+      ],
+      quiz:[
+        {q:"Une pizza a été refaite. Tu…", ok:"La notes dans les pertes", ko:["Ne fais rien, ça arrive", "La gardes pour la revendre"]},
+        {q:"Dans la chambre froide, le produit le plus ancien va…", ok:"Devant", ko:["Derrière", "N'importe où"]}
+      ]
+    },
+    { titre:"Fermer le magasin",
+      video:{film:"Une fermeture complète : nettoyage, caisse, four, alarme.", duree:"60 s", url:""},
+      retenir:[
+        "Nettoyage de chaque poste vérifié",
+        "Four éteint, frigos fermés",
+        "Caisse comptée, rapport rempli",
+        "Poubelles sorties, lumières éteintes",
+        "Alarme activée, portes vérifiées"
+      ],
+      photos:{
+        4:{a:"Boîtier d'alarme activé", src:""}
+      },
+      quiz:[
+        {q:"À la fermeture, qui vérifie toutes les portes ?", ok:"Le dernier qui sort", ko:["Le premier qui part", "Personne, l'alarme suffit"]},
+        {q:"À la fermeture, la caisse est…", ok:"Comptée, avec le rapport rempli", ko:["Comptée le lendemain", "Laissée telle quelle"]},
+        {q:"Dernière étape avant de partir ?", ok:"Activer l'alarme", ko:["Éteindre la musique", "Ouvrir les frigos"]}
+      ]
+    },
+    { titre:"Former un nouveau",
+      video:{film:"Chris explique sa méthode : montrer, faire ensemble, laisser faire.", duree:"45 s", url:""},
+      retenir:[
+        "Envoyer le lien de l'app avant son 1er jour",
+        "Montrer, faire ensemble, laisser faire",
+        "Féliciter, corriger calmement",
+        "Valider son poste dans l'app"
+      ],
+      quiz:[
+        {q:"La méthode pour former un nouveau ?", ok:"Montrer, faire ensemble, laisser faire", ko:["Lui donner l'app et le laisser seul", "Le laisser regarder toute la journée"]},
+        {q:"Quand le nouveau est prêt, tu…", ok:"Valides son poste dans l'app avec lui", ko:["Le dis seulement à l'oral", "Attends un mois"]}
+      ]
+    }
+  ],
+  validation:[
+    "Faire une ouverture complète devant Chris.",
+    "Faire une fermeture complète devant Chris.",
+    "Gérer un rush du début à la fin."
+  ]
+}
+];
+
+/* ====== Mots-clés pour « Revoir » (en plus du titre et du contenu de chaque fiche) ====== */
+const MOTS = {
+  "bienvenue.0":"équipe rush horaires promesse question manager",
+  "bienvenue.1":"mains lavage bijoux ongles pansement coupure étiquette date frigo température malade",
+  "bienvenue.2":"brûlure feu incendie blessé accident urgence sol mouillé couteau extincteur secours",
+  "bienvenue.3":"retard absence absent malade pointage pointer pause repas téléphone gsm politesse",
+  "livreur.0":"départ commande vérifier sac adresse paiement borne dispatch itinéraire sortir terminer synthèse ticket gps extras huile piquante flyer bancontact terminal cash monnaie boisson canette cookie isotherme pochette",
+  "livreur.1":"scooter vélo voiture casque accident perdu pluie nuit route",
+  "livreur.2":"livraison porte client absent alcool âge pourboire monnaie",
+  "livreur.3":"argent cash liquide caisse retour vol agression menace",
+  "preparation.0":"bacs remplir ligne garniture fifo",
+  "preparation.1":"pâte sauce fromage garniture portions recette étaler",
+  "preparation.2":"four cuisson découpe couper boîte brûlure ratée",
+  "preparation.3":"allergie allergène sans gluten gants",
+  "preparation.4":"nettoyer nettoyage propre fermeture fin service",
+  "comptoir.0":"accueil bonjour néerlandais client",
+  "comptoir.1":"commande téléphone appel livraison adresse script promo",
+  "comptoir.2":"caisse paiement liquide cash monnaie billet remboursement annulation terminal",
+  "comptoir.3":"plainte réclamation agressif froid geste mécontent",
+  "comptoir.4":"allergie allergène fiche gluten",
+  "manager.0":"ouverture ouvrir matin alarme four températures caisse briefing",
+  "manager.1":"rush postes pauses équipe doublure",
+  "manager.2":"stock inventaire commande fournisseur pâte pertes",
+  "manager.3":"fermeture fermer soir alarme caisse nettoyage poubelles",
+  "manager.4":"formation nouveau former"
+};
+/* Mots fréquents proposés dès les premières lettres */
+const POPULAR = ["Fermeture","Ouverture","Allergènes","Caisse","Four","Brûlure","Retard","Malade","Hygiène","Client mécontent","Livraison","Alcool","Argent","Nettoyage","Frigos","Stock","Pâte","Portions","Découpe","Accident","Feu","Pause","Pointage","Remboursement","Téléphone","Adresse","Scooter","Casque","Alarme","Températures","Pourboire","Monnaie","Billet","Sauce","Fromage","Garniture","Boîte","Commande","Pansement","Bijoux","Lavage des mains"];
+/* Mots du terrain → mots des fiches (écrits sans accents) */
+const SYN = {
+  cash:"argent liquide", fric:"argent", thune:"argent", tune:"argent", especes:"liquide",
+  gsm:"telephone", portable:"telephone", tel:"telephone", phone:"telephone",
+  frigo:"frigos", frigidaire:"frigos", congelateur:"froid",
+  cle:"alarme", cles:"alarme", clef:"alarme",
+  boss:"manager", chef:"manager", responsable:"manager", patron:"manager",
+  bobo:"blesse", saigne:"coupure",
+  tip:"pourboire", tips:"pourboire",
+  nl:"neerlandais", flamand:"neerlandais",
+  allergique:"allergie",
+  moto:"scooter", velo:"scooter",
+  plainte:"mecontent", reclamation:"mecontent", enerve:"mecontent", rale:"mecontent",
+  rembourser:"remboursement", annuler:"annulation",
+  nettoyer:"nettoyage", laver:"lavage",
+  incendie:"feu", fumee:"feu",
+  vol:"menace", agression:"menace", braquage:"menace",
+  carton:"boites", topping:"garniture", toppings:"garniture", garnir:"garniture"
+};
+/* « Maintenant » : la fiche utile selon l'heure et le poste */
+const MOMENTS = [
+  {de:6, a:11, nom:"Ouverture", f:{manager:"manager.0", preparation:"preparation.0", comptoir:"comptoir.2", livreur:"livreur.1"}, std:["manager.0","bienvenue.1"]},
+  {de:11, a:14.5, nom:"Rush du midi", f:{manager:"manager.1", preparation:"preparation.1", comptoir:"comptoir.1", livreur:"livreur.0"}, std:["comptoir.1","preparation.1"]},
+  {de:14.5, a:17.5, nom:"Entre deux rushs", f:{manager:"manager.2", preparation:"preparation.4", comptoir:"comptoir.4", livreur:"livreur.3"}, std:["preparation.0","manager.2"]},
+  {de:17.5, a:21.5, nom:"Rush du soir", f:{manager:"manager.1", preparation:"preparation.1", comptoir:"comptoir.1", livreur:"livreur.2"}, std:["comptoir.1","preparation.1"]},
+  {de:21.5, a:30, nom:"Fermeture", f:{manager:"manager.3", preparation:"preparation.4", comptoir:"comptoir.2", livreur:"livreur.3"}, std:["manager.3","preparation.4"]}
+];
+const LIVE_TTL = 12 * 3600 * 1000; /* la check-list « Revoir » se remet à zéro après 12 h (shift suivant) */
+
+/* ====== Postes de travail en magasin : un QR code par poste, qui ouvre ses vidéos et check-lists ======
+   À adapter au magasin : nom du poste et fiches liées ("poste.numéro du module", en partant de 0). */
+const STATIONS = [
+  {id:"ligne", nom:"Ligne de préparation", ic:"preparation", fiches:["preparation.1","preparation.0","preparation.3"]},
+  {id:"four", nom:"Four & découpe", ic:"flame", fiches:["preparation.2"]},
+  {id:"caisse", nom:"Comptoir & caisse", ic:"register", fiches:["comptoir.0","comptoir.2","comptoir.3","comptoir.4"]},
+  {id:"telephone", nom:"Téléphone", ic:"comptoir", fiches:["comptoir.1"]},
+  {id:"depart", nom:"Départ livreurs", ic:"livreur", fiches:["livreur.0","livreur.1","livreur.2","livreur.3"]},
+  {id:"lavabo", nom:"Lavabo", ic:"drop", fiches:["bienvenue.1"]},
+  {id:"plonge", nom:"Plonge & nettoyage", ic:"sparkle", fiches:["preparation.4"]},
+  {id:"froid", nom:"Chambre froide", ic:"snow", fiches:["manager.2"]},
+  {id:"bureau", nom:"Bureau manager", ic:"manager", fiches:["manager.0","manager.3"]}
+];
+
+/* ====== Icônes ====== */
+const sv = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  bienvenue: sv('<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5.5h4V20"/>'),
+  livreur: sv('<circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7"/><path d="M14.5 6H17l2.2 8.6"/><path d="M4 13.5h7.5l3-4.5"/><path d="M4 13.5V10h4"/>'),
+  preparation: sv('<path d="M12 21L3.5 6.2a15 15 0 0 1 17 0z"/><path d="M5.6 9.6a11.5 11.5 0 0 1 12.8 0"/><circle cx="10.5" cy="12" r="1"/><circle cx="13.6" cy="14.6" r="1"/>'),
+  comptoir: sv('<path d="M5 4h3.5l1.8 4.6-2.2 1.4a11 11 0 0 0 5.9 5.9l1.4-2.2 4.6 1.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+  manager: sv('<circle cx="8" cy="15" r="4.2"/><path d="M11 12l9-9"/><path d="M16.5 6.5l3 3"/><path d="M14.2 8.8l2 2"/>'),
+  cap: sv('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.2V16c3.3 2.6 8.7 2.6 12 0v-4.8"/><path d="M22 9v5.5"/>'),
+  search: sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'),
+  badge: sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/>'),
+  arrow: sv('<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>'),
+  chev: sv('<path d="M9 5l7 7-7 7"/>'),
+  back: sv('<path d="M15 5l-7 7 7 7"/>'),
+  tick: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  x: sv('<path d="M6 6l12 12"/><path d="M18 6L6 18"/>'),
+  person: sv('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
+  flame: sv('<path d="M12 21c4 0 7-2.7 7-6.6 0-3.1-2-5.4-3.6-7.1-.3 1.9-1.3 3.2-2.6 3.7.4-2.9-.9-5.9-3.3-8-.3 3.4-1.9 5.3-3.4 7C4.9 11.4 5 13 5 14.4 5 18.3 8 21 12 21z"/>'),
+  register: sv('<rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V5h10v6"/><path d="M10 8h4"/><path d="M7 15h2M11 15h2M15 15h2"/>'),
+  drop: sv('<path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/>'),
+  sparkle: sv('<path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
+  snow: sv('<path d="M12 2v20"/><path d="M4.9 6.5l14.2 11"/><path d="M19.1 6.5L4.9 17.5"/><path d="M9.5 3.5L12 5l2.5-1.5"/><path d="M9.5 20.5L12 19l2.5 1.5"/>'),
+  qr: sv('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M20 14v1"/><path d="M14 20h1"/><path d="M17 17h4v4h-4z"/>'),
+  camera: sv('<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.3" r="3.4"/>'),
+  sound: sv('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/>'),
+  mute: sv('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/>'),
+  plus: sv('<path d="M12 5v14"/><path d="M5 12h14"/>'),
+  up: sv('<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>'),
+  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
+};
+
+/* ====== État (progression perso, sur ce téléphone) ====== */
+const KEY = "premier-shift-v1";
+const byId = Object.fromEntries(DATA.map(p => [p.id, p]));
+const fresh = () => ({c:{}, m:{}, qz:{}, seen:{}, ok:{}, vc:{}, v:{}, live:{}, name:"", skip:false, postes:[], mode:"", recent:[], qrBase:""});
+let S = load();
+function load(){
+  const d = fresh();
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const o = Object.assign(d, JSON.parse(raw));
+      if(!Array.isArray(o.postes)) o.postes = [];
+      if(o.poste && !o.postes.length) o.postes = [o.poste]; /* ancienne version : un seul poste */
+      delete o.poste;
+      return o;
+    }
+  }catch(e){}
+  return d;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => s.replace(/ ([:;?!»])/g, " $1").replace(/« /g, "« ").replace(/\[\[(.+?)\]\]/g, '<mark class="todo">$1</mark>');
+const clean = s => s.replace(/\[\[|\]\]/g, "");
+const pnom = p => p.id === "bienvenue" ? "Pour tout le monde" : p.nom;
+const isMine = pid => S.postes.includes(pid);
+const myPostes = () => DATA.filter(p => p.id !== "bienvenue" && isMine(p.id));
+
+/* Les étapes d'un parcours, dans l'ordre : modules → J'ai compris → premier jour → validation du manager.
+   Une seule étape est « en cours ». Le premier jour reste ouvert à tout moment (il se fait sur place). */
+function stepList(p){
+  const st = [];
+  p.modules.forEach((m, i) => {
+    const done = !!S.m[p.id + "." + i];
+    st.push({kind:"mod", i, title:m.titre, done, href:`#${p.id}-m${i+1}`, sub: done ? "Validé" : `${m.videos ? m.videos.length + " vidéos ·" : "Vidéo"} ${m.video.duree} · ${m.quiz.length} questions`});
+  });
+  st.push({kind:"ok", title:"J'ai compris", done:!!S.ok[p.id], sub: S.ok[p.id] ? "Confirmé" : "Tu confirmes que le poste est clair"});
+  const j = p.jour1.filter((_, k) => S.c[p.id + "." + k]).length;
+  st.push({kind:"j1", title:"Premier jour", j, done: j === p.jour1.length, href:`#${p.id}-jour1`, sub: j === p.jour1.length ? "Fait" : `Sur place, avec ton manager · ${j}/${p.jour1.length}`});
+  const v = S.v[p.id];
+  st.push({kind:"val", title:"Validation du manager", done:!!v, href:`#${p.id}-valid`, sub: v ? `Validé le ${esc(v.date)} par ${esc(v.par)}` : "Ton manager vérifie avec toi"});
+  const cur = st.findIndex(x => !x.done);
+  st.forEach((x, k) => { x.state = x.done ? "done" : k === cur ? "cur" : (x.kind === "j1" ? "open" : "locked"); });
+  return st;
+}
+function stats(p){
+  const st = stepList(p), done = st.filter(x => x.done).length;
+  return {done, total: st.length, pct: Math.round(done / st.length * 100), v: S.v[p.id] ? 1 : 0};
+}
+/* Le parcours à mettre en avant dans la carte « Prochaine étape » */
+function focus(){
+  const list = [byId.bienvenue, ...myPostes()].filter(p => !S.v[p.id]);
+  if(!list.length) return S.postes.length ? null : "choose";
+  const cur = p => stepList(p).find(x => x.state === "cur");
+  return list.find(p => ["mod", "ok"].includes(cur(p).kind)) || list.find(p => cur(p).kind === "j1") || list[0];
+}
+function nextStep(p){
+  const st = stepList(p), k = st.findIndex(x => x.state === "cur"), x = st[k];
+  return {title:x.title, href: x.kind === "ok" ? "#" + p.id : x.href, k: k + 1, total: st.length};
+}
+
+/* ====== Recherche « Revoir » ====== */
+const nchar = c => (c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().charAt(0) || c);
+const norm = s => Array.from(s, nchar).join("").replace(/[^a-z0-9œæ]/g, " ");
+const STOP = new Set("le la les de des du un une et en au aux je me on comment faire fait faut dois doit quoi quand ou est ce cette ces pour par sur avec dans que qui il elle tu te mon ma mes ton ta tes se sa son".split(" "));
+const INDEX = [];
+DATA.forEach(p => p.modules.forEach((m, i) => {
+  const items = [
+    ...m.retenir.map(t => ({k:"r", t:clean(t)})),
+    ...(m.eviter || []).map(t => ({k:"e", t:clean(t)})),
+    ...(m.si || []).map(([a,b]) => ({k:"s", q:clean(a), a:clean(b), t:clean(a) + " " + clean(b)}))
+  ];
+  INDEX.push({p, i, m, items, nTitle:norm(m.titre), nTags:norm(MOTS[p.id+"."+i] || ""), nItems:items.map(x => norm(x.t))});
+}));
+
+/* Vocabulaire des fiches, pour corriger les fautes de frappe */
+const DISPLAY = new Map();
+const addWords = s => clean(s).split(/[^0-9A-Za-zÀ-ÖØ-öø-ÿœŒæÆ]+/).forEach(w => {
+  const n = norm(w).trim();
+  if(n.length >= 3 && !DISPLAY.has(n)) DISPLAY.set(n, w.toLowerCase());
+});
+POPULAR.forEach(addWords);
+DATA.forEach(p => p.modules.forEach((m, i) => {
+  addWords(m.titre); m.retenir.forEach(addWords); (m.eviter || []).forEach(addWords);
+  (m.si || []).forEach(([a,b]) => { addWords(a); addWords(b); }); addWords(MOTS[p.id+"."+i] || "");
+}));
+STATIONS.forEach(st => addWords(st.nom));
+const VOCAB = [...DISPLAY.keys()];
+function dist(a, b){
+  const m = a.length, n = b.length;
+  if(!m) return n; if(!n) return m;
+  let pp = null, p = Array.from({length:n + 1}, (_, j) => j);
+  for(let i = 1; i <= m; i++){
+    const c = [i];
+    for(let j = 1; j <= n; j++){
+      let v = Math.min(p[j] + 1, c[j-1] + 1, p[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if(pp && i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) v = Math.min(v, pp[j-2] + 1);
+      c.push(v);
+    }
+    pp = p; p = c;
+  }
+  return p[n];
+}
+function closest(w){
+  const max = w.length >= 7 ? 2 : 1;
+  let best = null, bd = 99;
+  for(const v of VOCAB){
+    if(v.length < w.length - max) continue;
+    let d = dist(w, v);
+    if(v.length > w.length) d = Math.min(d, dist(w, v.slice(0, w.length)));
+    if(d < bd || (d === bd && best && v.length < best.length)){ bd = d; best = v; }
+  }
+  return bd <= max ? best : null;
+}
+/* Mots tapés → mots cherchés (synonymes du terrain + correction des fautes) */
+function expandQuery(q){
+  const raw = norm(q).split(" ").filter(w => w.length >= 2 && !STOP.has(w));
+  const words = [], fixed = [];
+  raw.forEach(w => {
+    if(SYN[w]){ words.push(...SYN[w].split(" ")); return; }
+    if(w.length < 4 || VOCAB.some(v => v.startsWith(w))){ words.push(w); return; }
+    const c = closest(w);
+    if(c){ words.push(c); fixed.push(DISPLAY.get(c)); } else words.push(w);
+  });
+  return {words, fixed};
+}
+/* Propositions dès les premières lettres */
+function suggest(q){
+  if(!q || /\s$/.test(q)) return [];
+  const lw = norm(q).trim().split(" ").pop();
+  if(!lw) return [];
+  return POPULAR.filter(t => { const n = norm(t); return n.startsWith(lw) && n !== lw; }).slice(0, 4);
+}
+
+function findAt(t, st){
+  let i = t.indexOf(st);
+  while(i >= 0){ if(i === 0 || t[i-1] === " ") return i; i = t.indexOf(st, i + 1); }
+  return -1;
+}
+function search(words){
+  if(!words.length) return [];
+  const stems = [...new Set(words.map(w => w.length > 5 ? w.slice(0, 5) : w))];
+  const out = [];
+  for(const it of INDEX){
+    let score = 0, hits = 0, tHit = false;
+    const lines = [], extra = [];
+    for(const st of stems){
+      let s = 0;
+      const inTitle = findAt(it.nTitle, st) >= 0;
+      if(inTitle){ s += 6; tHit = true; }
+      if(findAt(it.nTags, st) >= 0) s += 4;
+      let found = false;
+      it.nItems.forEach((n, k) => {
+        if(findAt(n, st) >= 0){
+          found = true;
+          if(!lines.includes(k)) lines.push(k);
+          if(!inTitle && !extra.includes(k)) extra.push(k); /* ligne trouvée grâce à un mot absent du titre */
+        }
+      });
+      if(found) s += 1;
+      if(s){ hits++; score += s; }
+    }
+    if(hits) out.push({it, score, hits, tHit, lines, extra, stems});
+  }
+  /* Si des fiches correspondent par leur titre ou leurs mots-clés, on écarte celles qui ne citent le mot qu'en passant */
+  const best = out.reduce((mx, r) => Math.max(mx, r.score), 0);
+  const kept = best >= 4 ? out.filter(r => r.score >= 2) : out;
+  return kept.sort((a,b) => b.hits - a.hits || b.score - a.score).slice(0, 6);
+}
+/* Surligne les mots cherchés dans un texte */
+function hl(t, stems){
+  const n = norm(t), on = new Array(t.length).fill(false);
+  stems.forEach(st => {
+    let i = n.indexOf(st);
+    while(i >= 0){
+      if(i === 0 || n[i-1] === " "){ let e = i; while(e < n.length && n[e] !== " ") e++; for(let k = i; k < e; k++) on[k] = true; }
+      i = n.indexOf(st, i + 1);
+    }
+  });
+  let out = "", open = false;
+  for(let k = 0; k < t.length; k++){
+    if(on[k] !== open){ out += open ? "</mark>" : '<mark class="hit">'; open = on[k]; }
+    out += esc(t[k]);
+  }
+  return out + (open ? "</mark>" : "");
+}
+function ansItem(x, stems){
+  if(x.k === "s") return `<li class="s"><b>${hl(x.q, stems)}</b> → ${hl(x.a, stems)}</li>`;
+  return `<li class="${x.k}">${hl(x.t, stems)}</li>`;
+}
+/* Un résultat = la réponse elle-même. Le titre de la fiche n'est qu'une étiquette. */
+function resultHtml(r, idx){
+  const {p, i, m, items} = r.it;
+  const steps = items.filter(x => x.k === "r");
+  /* Ligne précise si elle existe, sinon les étapes de la fiche */
+  const pick = r.extra.length ? r.extra : (r.tHit ? [] : r.lines);
+  const lis = pick.length
+    ? pick.slice(0, idx === 0 ? 4 : 2).map(k => items[k])
+    : steps.slice(0, idx === 0 ? 5 : 3);
+  return `<a class="ans" href="#${p.id}-m${i+1}" data-from="revoir">
+    <span class="ans-h"><b>${m.titre}</b><span class="ans-p">· ${esc(pnom(p))}</span><span class="chev">${I.chev}</span></span>
+    <ul class="ans-l">${lis.map(x => ansItem(x, r.stems)).join("")}</ul>
+  </a>`;
+}
+
+const app = document.getElementById("app");
+
+/* ====== Morceaux communs ====== */
+function tabs(on){
+  return `<nav class="tabs" aria-label="Navigation"><div class="tabs-in">
+    <a class="tab${on === "home" ? " on" : ""}" href="#formation">${I.cap}Formation</a>
+    <a class="tab${on === "revoir" ? " on" : ""}" href="#revoir">${I.search}Revoir</a>
+  </div></nav>`;
+}
+function topbar(href, label, right){
+  return `<div class="top"><div class="top-in"><a class="back" href="${href}">${I.back}${label}</a><span class="top-r">${right || ""}</span></div></div>`;
+}
+function rowHtml(p, showMine){
+  const s = stats(p), v = S.v[p.id];
+  const chip = v ? '<span class="chip chip-ok">Validé</span>' : (showMine && isMine(p.id) ? '<span class="chip chip-me">Mon poste</span>' : "");
+  const second = (s.done > 0 && !v)
+    ? `<span class="mini"><span class="bar"><span style="width:${s.pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>`
+    : `<span class="row-s">${p.accroche}</span>`;
+  return `<a class="row" href="#${p.id}"><span class="ic${v ? " done" : ""}">${v ? I.tick : I[p.id]}</span><span><span class="row-t">${p.nom}${chip}</span>${second}</span><span class="chev">${I.chev}</span></a>`;
+}
+function brand(){ return `<span class="brandbox"><img class="logo" src="logo.png" alt="Domino's" onerror="this.remove()"><span class="wordmark">Premier Shift</span></span>`; }
+
+/* ====== Premier lancement : deux usages ====== */
+function renderWelcome(){
+  document.body.classList.add("blue-top");
+  app.innerHTML = `<header class="w-top"><div class="w-top-in">
+      ${brand()}
+      <h1>Bienvenue chez Domino's.</h1>
+      <p>Qu'est-ce que tu veux faire ?</p>
+    </div></header>
+    <main class="w-card"><div class="choices">
+      <div class="choice choice-main">
+        <div class="choice-head"><span class="ic">${I.cap}</span><span><b>Je suis nouveau</b><small>Je commence ma formation</small></span></div>
+        <label class="field" for="f-welcome"><span>Ton prénom</span><input type="text" id="f-welcome" autocomplete="given-name" placeholder="Ex. Sami"></label>
+        <button class="pill pill-block" data-act="start">Commencer ma formation ${I.arrow}</button>
+      </div>
+      <a class="choice" href="#revoir">
+        <div class="choice-head"><span class="ic">${I.search}</span><span><b>Je travaille déjà ici</b><small>Je veux revoir un process</small></span><span class="chev">${I.chev}</span></div>
+      </a>
+    </div></main>`;
+}
+
+/* ====== Formation : accueil ====== */
+function renderHome(){
+  const f = focus();
+  const anyDone = DATA.some(p => stats(p).done > 0);
+  let pct, small, strong, btn = "", inner;
+  if(f === "choose"){
+    pct = 100; inner = I.tick; small = "Bienvenue validé"; strong = "Choisis tes postes pour continuer";
+    btn = `<a class="pill" href="#postes">Choisir ${I.arrow}</a>`;
+  } else if(f === null){
+    pct = 100; inner = I.tick; small = "Formation"; strong = "Tout est validé. Bravo !";
+  } else {
+    const s = stats(f), n = nextStep(f);
+    pct = s.pct; inner = pct + "%"; small = `${f.nom} · étape ${n.k} sur ${n.total}`; strong = n.title;
+    btn = `<a class="pill" href="${n.href}">${s.done ? "Continuer" : "Commencer"} ${I.arrow}</a>`;
+  }
+  const C = 213.6;
+  const sub = f === null ? "Ta formation est validée." : (anyDone ? "On continue ta formation ?" : "Prêt pour ton premier shift ?");
+  const mine = myPostes();
+  app.innerHTML = `<main class="wrap">
+    <div class="hometop">${brand()}<a class="avatar" href="#profil" aria-label="Mon profil">${S.name ? esc(S.name.charAt(0).toUpperCase()) : I.person}</a></div>
+    <h1 class="hi">Salut${S.name ? " " + esc(S.name) : ""}&nbsp;!</h1>
+    <p class="sub">${sub}</p>
+    <div class="hero">
+      <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--on-track)" stroke-width="8"/>${pct > 0 ? `<circle cx="40" cy="40" r="34" fill="none" stroke="var(--on)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C}"/>` : ""}</svg><b>${inner}</b></div>
+      <div><small>${small}</small><strong>${strong}</strong>${btn}</div>
+    </div>
+    <h2 class="h2">Ton parcours</h2>
+    <div class="list">
+      ${[...(S.v.bienvenue ? [] : [byId.bienvenue]), ...mine].map(p => rowHtml(p)).join("")}
+      ${mine.length
+        ? `<a class="row row-edit" href="#postes"><span class="ic">${I.plus}</span><span><span class="row-t">Ajouter ou retirer un poste</span></span><span class="chev">${I.chev}</span></a>`
+        : `<a class="row row-add" href="#postes"><span class="ic">${I.plus}</span><span><span class="row-t">Choisir mes postes</span><span class="row-s">Livreur, préparation, comptoir, manager</span></span><span class="chev">${I.chev}</span></a>`}
+    </div>
+  </main>${tabs("home")}`;
+}
+
+/* ====== Choix des postes (plusieurs possibles) ====== */
+function renderPostes(){
+  app.innerHTML = topbar("#formation", "Formation") + `<main class="wrap">
+    <h1 class="page-h">Ajouter ou retirer un poste</h1>
+    <p class="lede">Coche les postes où tu travailles. Décoche ceux que tu ne fais plus.</p>
+    <div class="pick">${DATA.filter(p => p.id !== "bienvenue").map(p => `<label class="pick-i" for="pk-${p.id}">
+      <span class="ic">${I[p.id]}</span>
+      <span><b>${p.nom}</b><small>${p.accroche}</small></span>
+      <input type="checkbox" id="pk-${p.id}" data-pick="${p.id}"${isMine(p.id) ? " checked" : ""}>
+    </label>`).join("")}</div>
+    <button class="pill pill-block" data-act="pick-done">C'est bon</button>
+  </main>${tabs("home")}`;
+}
+
+/* ====== Poste : la liste des étapes, une seule en cours ====== */
+function stepHtml(p, x, k){
+  const inner = `<span class="stp-n">${x.done ? I.tick : k + 1}</span><span class="stp-tx"><span class="stp-t">${x.title}</span><span class="stp-s">${x.sub}</span></span>`;
+  if(x.state === "cur"){
+    const label = x.kind === "j1" ? (x.j ? "Continuer" : "Commencer") : x.kind === "val" ? "Ouvrir" : "Commencer";
+    const go = x.kind === "ok"
+      ? `<button class="pill" data-act="compris" data-p="${p.id}">J'ai compris</button>`
+      : `<a class="pill" href="${x.href}">${label} ${I.arrow}</a>`;
+    return `<li class="stp cur"><div class="stp-row">${inner}</div><div class="stp-go">${go}</div></li>`;
+  }
+  if(x.state === "locked" || x.kind === "ok") return `<li class="stp ${x.state}"><div class="stp-row">${inner}</div></li>`;
+  return `<li class="stp ${x.state}"><a class="stp-row" href="${x.href}">${inner}<span class="chev">${I.chev}</span></a></li>`;
+}
+function renderPoste(p){
+  const st = stepList(p), s = stats(p), isB = p.id === "bienvenue";
+  app.innerHTML = topbar("#formation", "Formation", `${s.done} / ${s.total}`) + `<main class="wrap">
+    <header class="phead">
+      <span class="ic-lg">${I[p.id]}</span>
+      <h1>${p.nom}</h1>
+      <p class="lede">${p.desc}</p>
+      ${!isB && !isMine(p.id) ? `<div class="mine"><button class="pill pill-out" data-act="mine" data-p="${p.id}">Ajouter à mes postes</button></div>` : ""}
+    </header>
+    <ol class="stepper">${st.map((x, k) => stepHtml(p, x, k)).join("")}</ol>
+    ${!isB && isMine(p.id) ? `<button class="link" data-act="unmine" data-p="${p.id}" style="margin-top:22px">Retirer ce poste de mes postes</button>` : ""}
+  </main>${tabs("home")}`;
+}
+
+/* ====== Premier jour : la check-list sur place ====== */
+function renderJour1(p){
+  const j = p.jour1.filter((_, k) => S.c[p.id + "." + k]).length;
+  app.innerHTML = topbar("#" + p.id, esc(p.nom), `${j}/${p.jour1.length}`) + `<main class="wrap">
+    <header class="fhead"><small>${esc(p.nom)}</small><h1>Premier jour</h1></header>
+    <p class="lede">À faire sur place, avec ton manager. Coche au fur et à mesure.</p>
+    <ul class="tasks" id="j1list">${p.jour1.map((t, i) => `<li><label class="check" for="j-${p.id}-${i}"><input type="checkbox" id="j-${p.id}-${i}" data-k="c" data-key="${p.id}.${i}"${S.c[p.id + "." + i] ? " checked" : ""}><span>${md(t)}</span></label></li>`).join("")}</ul>
+  </main>${tabs("home")}`;
+}
+
+/* ====== Validation du manager ====== */
+function renderValid(p){
+  app.innerHTML = topbar("#" + p.id, esc(p.nom), "") + `<main class="wrap">
+    <header class="fhead"><small>${esc(p.nom)}</small><h1>Validation du manager</h1></header>
+    <p class="lede">Ton manager vérifie ces points avec toi, puis valide.</p>
+    <div id="vbox">${validBlock(p, false)}</div>
+  </main>${tabs("home")}`;
+  updatePoste(p);
+}
+function validBlock(p, animate){
+  const v = S.v[p.id];
+  if(v){
+    return `<div class="vdone">
+      <span class="vbadge${animate ? " pop" : ""}">${I.tick}</span>
+      <h3>Validé le ${esc(v.date)}</h3>
+      <p><strong>${esc(v.prenom)}</strong> peut travailler seul au poste ${esc(p.nom)}. Validé par ${esc(v.par)}.</p>
+      <button class="link" data-act="unvalidate" data-p="${p.id}">Annuler la validation</button>
+    </div>`;
+  }
+  return `<div class="vcard">
+    <ul class="checks">${p.validation.map((t,i) => `<li><label class="check" for="v-${p.id}-${i}"><input type="checkbox" id="v-${p.id}-${i}" data-k="vc" data-key="${p.id}.${i}"${S.vc[p.id+"."+i] ? " checked" : ""}><span>${md(t)}</span></label></li>`).join("")}</ul>
+    <div class="fields">
+      <label class="field" for="f-prenom-${p.id}"><span>Ton prénom</span><input type="text" id="f-prenom-${p.id}" autocomplete="given-name" value="${esc(S.name || "")}"></label>
+      <label class="field" for="f-par-${p.id}"><span>Validé par</span><input type="text" id="f-par-${p.id}" placeholder="Prénom du manager"></label>
+    </div>
+    <p class="vhint" id="vhint"></p>
+    <button class="pill pill-block" id="vbtn" data-act="validate" data-p="${p.id}" disabled>Valider le poste</button>
+  </div>`;
+}
+function updatePoste(p){
+  const j = p.jour1.filter((_, k) => S.c[p.id + "." + k]).length;
+  const tr = document.querySelector(".top-r"); if(tr && document.getElementById("j1list")) tr.textContent = `${j}/${p.jour1.length}`;
+  const btn = document.getElementById("vbtn");
+  if(btn){
+    const checks = p.validation.every((_,i) => S.vc[p.id+"."+i]);
+    const prenom = document.getElementById("f-prenom-"+p.id).value.trim();
+    const par = document.getElementById("f-par-"+p.id).value.trim();
+    btn.disabled = !(checks && prenom && par);
+    document.getElementById("vhint").textContent = btn.disabled ? `Coche les ${p.validation.length} points et écris les deux prénoms.` : "";
+  }
+}
+
+/* ====== Check-list « Revoir » ====== */
+function liveState(key){
+  const L = S.live[key];
+  return (L && Date.now() - L.t < LIVE_TTL) ? L : {t: Date.now(), d: {}};
+}
+function countHtml(done, all){ return done === all ? `${I.tick}Tout est fait` : `${done}/${all}`; }
+function updateLive(key){
+  const box = document.querySelector(`[data-live="${key}"]`); if(!box) return;
+  const all = box.querySelectorAll("input").length, done = box.querySelectorAll("input:checked").length;
+  document.querySelectorAll(`[data-count="${key}"]`).forEach(c => {
+    c.innerHTML = (!done && c.dataset.zero) ? c.dataset.zero : countHtml(done, all);
+    c.classList.toggle("all", done === all);
+  });
+  const r = document.querySelector(`[data-reset="${key}"]`); if(r) r.hidden = done === 0;
+}
+function videoBtn(v, key, n){
+  return `<button class="vbtn${v.url ? "" : " off"}" data-act="story" data-keys="${key}">${I.play}${v.url ? (n > 1 ? `Regarder les ${n} vidéos` : "Regarder la vidéo") : "Vidéo à filmer"} · ${v.duree}</button>`;
+}
+function addRecent(key){ S.recent = [key, ...(S.recent || []).filter(x => x !== key)].slice(0, 5); save(); }
+/* Contenu d'une fiche : vidéo, check-list, à éviter, et si */
+function ficheBody(p, i, m, key, withHead){
+  const L = liveState(key);
+  const total = m.retenir.length, cnt = m.retenir.filter((_,k) => L.d[k]).length;
+  return `${videoBtn(m.video, key, m.videos ? m.videos.length : 1)}
+    <section class="fsec" data-live="${key}">
+      ${withHead ? `<div class="fsec-h"><h2>À faire</h2><span class="lcount${cnt === total ? " all" : ""}" data-count="${key}">${countHtml(cnt, total)}</span></div>` : ""}
+      <ul class="tasks">${m.retenir.map((t,k) => `<li><label class="check" for="l-${p.id}-${i}-${k}"><input type="checkbox" id="l-${p.id}-${i}-${k}" data-k="live" data-key="${key}" data-idx="${k}"${L.d[k] ? " checked" : ""}><span>${md(t)}</span></label>${thumb(m, k)}</li>`).join("")}</ul>
+      <button class="link lreset" data-reset="${key}" data-act="live-reset" data-key="${key}"${cnt ? "" : " hidden"}>Recommencer</button>
+    </section>
+    ${m.eviter ? `<section class="fsec"><h2>À éviter</h2><ul class="donts">${m.eviter.map(t => `<li>${md(t)}</li>`).join("")}</ul></section>` : ""}
+    ${m.si ? `<section class="fsec"><h2>Et si…</h2><ul class="sis">${m.si.map(([a,b]) => `<li><b>${md(a)}</b> → ${md(b)}</li>`).join("")}</ul></section>` : ""}`;
+}
+
+/* ====== Questions après la vidéo ====== */
+function hash(s){ let h = 2166136261; for(const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+/* Ordre des réponses mélangé, mais toujours le même pour une question */
+function quizOpts(key, n){
+  const z = fiche(key).m.quiz[n];
+  return [z.ok, ...z.ko].map(t => ({t, ok: t === z.ok, h: hash(key + "|" + n + "|" + t)})).sort((a,b) => a.h - b.h);
+}
+const wrongTries = {}; /* mauvaises réponses déjà tentées (pour cette session) */
+const quizOk = (key, n) => !!(S.qz[key] && S.qz[key][n] === true);
+const quizDone = key => fiche(key).m.quiz.every((_, n) => quizOk(key, n));
+/* Une vidéo filmée doit être regardée jusqu'au bout avant les questions */
+const quizLocked = key => isFile(fiche(key).m.video.url) && !S.seen[key] && !S.m[key];
+
+/* ====== Module (formation) en cartes : une idée par écran ======
+   vidéo → un point à retenir par carte → à éviter → et si → les questions.
+   On touche la carte (ou « Continuer ») pour avancer, le côté gauche pour revenir. */
+const cardPos = {};
+function moduleCards(m){
+  const cards = [{t:"video"}];
+  m.retenir.forEach((_, k) => cards.push({t:"pt", k}));
+  if(m.eviter) cards.push({t:"ev"});
+  if(m.si) cards.push({t:"si"});
+  m.quiz.forEach((_, n) => cards.push({t:"q", n}));
+  return cards;
+}
+const firstQuestion = m => moduleCards(m).findIndex(c => c.t === "q");
+function cardBody(p, i, m, card, key){
+  const v = m.video, nPts = m.retenir.length;
+  if(card.t === "video") return `
+    <span class="cv-k">${m.videos ? m.videos.length + " vidéos" : "Vidéo"} · ${v.duree}</span>
+    <button class="cv-vid" data-act="story" data-keys="${key}" aria-label="Regarder la vidéo"><span>${I.play}</span></button>
+    <p class="cv-film">${v.url ? (m.videos ? `Touche pour regarder les ${m.videos.length} vidéos à la suite, en plein écran.` : "Touche la vidéo pour la regarder en plein écran.") : `<b>Vidéo à filmer :</b> ${md(v.film)}`}</p>`;
+  if(card.t === "pt"){
+    const ph = m.photos && m.photos[card.k];
+    const photo = !ph ? "" : `<button class="cv-photo${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
+    return `<span class="cv-k">À retenir · ${card.k + 1}/${nPts}</span>${photo}<p class="cv-big">${md(m.retenir[card.k])}</p>`;
+  }
+  if(card.t === "ev") return `<span class="cv-k cv-k-red">À éviter</span><ul class="cv-list ev">${m.eviter.map(t => `<li>${md(t)}</li>`).join("")}</ul>`;
+  if(card.t === "si") return `<span class="cv-k">Et si…</span><ul class="cv-list si">${m.si.map(([a, b]) => `<li><b>${md(a)}</b><span>${md(b)}</span></li>`).join("")}</ul>`;
+  /* Question */
+  const n = card.n, z = m.quiz[n];
+  if(quizLocked(key)) return `<span class="cv-k">Questions</span><p class="cv-big">Regarde la vidéo jusqu'au bout pour débloquer les questions.</p><button class="pill pill-out" data-act="story" data-keys="${key}">${I.play}Regarder la vidéo</button>`;
+  const ok = quizOk(key, n), wrong = wrongTries[key + "|" + n] || [];
+  const opts = quizOpts(key, n).map((o, k) => {
+    let cls = "opt";
+    if(ok && o.ok) cls += " right"; else if(wrong.includes(k)) cls += " wrong";
+    return `<button class="${cls}" data-act="answer" data-key="${key}" data-n="${n}" data-i="${k}"${ok || wrong.includes(k) ? " disabled" : ""}><span>${esc(o.t)}</span>${ok && o.ok ? I.tick : ""}</button>`;
+  }).join("");
+  const fb = ok ? `<p class="qq-fb ok">Bonne réponse</p>` : (wrong.length ? `<p class="qq-fb ko">Pas tout à fait. Réessaie.</p>` : "");
+  return `<span class="cv-k">Question ${n + 1}/${m.quiz.length}</span><p class="cv-big">${md(esc(z.q))}</p><div class="opts qbig">${opts}</div>${fb}`;
+}
+function renderModule(p, i, consult, st, startAt){
+  if(consult) return renderFiche(p, i, st);
+  const m = p.modules[i], key = p.id + "." + i, cards = moduleCards(m), done = !!S.m[key];
+  let c = startAt != null ? startAt : (cardPos[key] || 0);
+  c = Math.max(0, Math.min(c, cards.length - 1));
+  cardPos[key] = c;
+  const card = cards[c], isQ = card.t === "q", last = c === cards.length - 1;
+  const answered = isQ && (quizOk(key, card.n) || quizLocked(key));
+  const segs = cards.map((_, k) => `<i class="${k < c ? "d" : k === c ? "c" : ""}"></i>`).join("");
+  const back = `<button class="cv-back" data-act="card-prev" aria-label="Carte précédente"${c === 0 ? " disabled" : ""}>${I.back}</button>`;
+  let foot;
+  if(isQ && !quizOk(key, card.n)) foot = back + `<span class="cv-hint">${quizLocked(key) ? "Regarde d'abord la vidéo" : "Choisis une réponse"}</span>`;
+  else if(last) foot = back + `<a class="pill" href="#${p.id}">${done ? "Terminer" : "Retour au poste"} ${I.arrow}</a>`;
+  else foot = back + `<button class="pill" data-act="card-next">${cards[c + 1].t === "q" && !isQ ? "Passer aux questions" : "Continuer"} ${I.arrow}</button>`;
+  app.innerHTML = `<div class="cv">
+    <div class="cv-top"><a class="cv-x" href="#${p.id}" aria-label="Fermer le module">${I.x}</a><span class="cv-t">${esc(m.titre)}</span><span class="cv-n">${c + 1}/${cards.length}</span></div>
+    <div class="cv-segs" aria-hidden="true">${segs}</div>
+    <div class="cv-zone${isQ ? " is-q" : ""}" id="cvzone" data-p="${p.id}" data-i="${i}" data-q="${isQ && !answered ? 1 : 0}">
+      <div class="cv-card${isQ ? " q" : ""}">${cardBody(p, i, m, card, key)}</div>
+    </div>
+    <div class="cv-foot">${foot}</div>
+  </div>`;
+}
+function moveCard(delta){
+  const z = document.getElementById("cvzone"); if(!z) return;
+  const p = byId[z.dataset.p], i = +z.dataset.i, key = p.id + "." + i;
+  const total = moduleCards(p.modules[i]).length, c = (cardPos[key] || 0) + delta;
+  if(delta > 0 && z.dataset.q === "1") return; /* une question attend sa réponse */
+  if(c < 0) return;
+  if(c >= total){ location.hash = p.id; return; }
+  cardPos[key] = c;
+  renderModule(p, i);
+  window.scrollTo(0, 0);
+}
+
+/* ====== Fiche rapide (revoir) : titre, vidéo, check-list ====== */
+function renderFiche(p, i, st){
+  const m = p.modules[i], key = p.id + "." + i;
+  addRecent(key);
+  const back = (st && st.fiches.length > 1) ? ["#qr-" + st.id, st.nom] : ["#revoir", "Revoir"];
+  app.innerHTML = topbar(back[0], esc(back[1]), "") + `<main class="wrap">
+    <header class="fhead"><small>${esc(st ? st.nom : pnom(p))}</small><h1>${m.titre}</h1></header>
+    ${ficheBody(p, i, m, key, true)}
+  </main>${tabs("revoir")}`;
+}
+
+/* ====== Revoir un process ====== */
+let lastQuery = "";
+function searchBox(){
+  return `<div class="search" role="search">${I.search}<input type="search" id="q" placeholder="Four, allergènes, caisse…" autocomplete="off" enterkeyhint="search" aria-label="Chercher un process" value="${esc(lastQuery)}"><button class="clear" data-act="clear" aria-label="Effacer la recherche"${lastQuery ? "" : " hidden"}>${I.x}</button></div>`;
+}
+function renderRevoir(){
+  app.innerHTML = `<main class="wrap">
+    <h1 class="page-h" style="margin-top:22px;margin-bottom:6px">Revoir un process</h1>
+    <div class="search-sticky">${searchBox()}</div>
+    <div id="results" data-view="home"></div>
+  </main>${tabs("revoir")}`;
+  renderResults();
+}
+function lineFiche(p, i, sub, st){
+  return `<a class="line" href="#${p.id}-m${i+1}" data-from="revoir"${st ? ` data-st="${st}"` : ""}><span class="line-ic">${I[p.id]}</span><span class="line-tx"><b>${p.modules[i].titre}</b>${sub ? `<small>${sub}</small>` : ""}</span><span class="chev">${I.chev}</span></a>`;
+}
+function moment(){
+  const d = new Date();
+  let h = d.getHours() + d.getMinutes() / 60;
+  if(h < 6) h += 24;
+  return MOMENTS.find(x => h >= x.de && h < x.a) || MOMENTS[0];
+}
+/* Les postes : ceux choisis en formation, sinon celui des fiches consultées le plus souvent */
+function guessPostes(){
+  if(S.postes.length) return S.postes;
+  const c = {};
+  (S.recent || []).forEach(k => { const pid = k.split(".")[0]; if(pid !== "bienvenue") c[pid] = (c[pid] || 0) + 1; });
+  const top = Object.keys(c).sort((a,b) => c[b] - c[a])[0];
+  return top ? [top] : [];
+}
+function nowSuggestions(){
+  const mo = moment(), keys = [];
+  guessPostes().forEach(po => { const k = mo.f[po]; if(k && keys.length < 2 && !keys.includes(k)) keys.push(k); });
+  mo.std.forEach(k => { if(keys.length < 2 && !keys.includes(k)) keys.push(k); });
+  return {mo, keys};
+}
+function renderResults(){
+  const box = document.getElementById("results"); if(!box) return;
+  const q = lastQuery.trim();
+  if(!q){
+    if(box.dataset.view === "all"){
+      box.innerHTML = DATA.map(p => `<h2 class="lh">${esc(pnom(p))}</h2><div class="lines">${p.modules.map((m, i) => `<a class="line" href="#${p.id}-m${i+1}" data-from="revoir"><span class="line-tx"><b>${m.titre}</b></span><span class="chev">${I.chev}</span></a>`).join("")}</div>`).join("");
+      return;
+    }
+    const {mo, keys} = nowSuggestions();
+    const recent = (S.recent || []).filter(k => !keys.includes(k)).map(k => { const [pid, i] = k.split("."); const p = byId[pid]; return p && p.modules[+i] ? {p, i:+i} : null; }).filter(Boolean).slice(0, 3);
+    box.innerHTML = `<h2 class="lh">Maintenant · ${mo.nom}</h2>
+      <div class="lines">${keys.map(fiche).map(({p, i}) => lineFiche(p, i, esc(pnom(p)))).join("")}</div>
+      ${recent.length ? `<h2 class="lh">Récent</h2><div class="lines">${recent.map(({p, i}) => lineFiche(p, i, esc(pnom(p)))).join("")}</div>` : ""}
+      <h2 class="lh">Par poste de travail</h2>
+      <div class="lines">${STATIONS.map(st => `<a class="line" href="#qr-${st.id}"><span class="line-ic">${I[st.ic]}</span><span class="line-tx"><b>${st.nom}</b></span><span class="chev">${I.chev}</span></a>`).join("")}</div>
+      <a class="more" href="#fiches">Voir toutes les fiches (${INDEX.length})</a>`;
+    return;
+  }
+  const {words, fixed} = expandQuery(lastQuery);
+  const res = search(words), sg = suggest(lastQuery);
+  const chips = sg.length ? `<div class="chips sugg">${sg.map(w => `<button class="qchip" data-act="sugg" data-q="${esc(w)}">${esc(w)}</button>`).join("")}</div>` : "";
+  let body;
+  if(!words.length) body = "";
+  else if(res.length) body = `${fixed.length ? `<p class="fixed">Résultats pour <b>${esc(fixed.join(", "))}</b></p>` : ""}<div class="answers">${res.map(resultHtml).join("")}</div>`;
+  else body = `<div class="empty"><b>Rien trouvé pour « ${esc(q)} ».</b><br>Essaie un autre mot, ou demande à ton manager.</div>`;
+  box.innerHTML = chips + body;
+}
+/* Toutes les fiches, avec la barre de recherche toujours visible en haut */
+function renderAll(){
+  app.innerHTML = topbar("#revoir", "Revoir", "") + `<main class="wrap">
+    <h1 class="page-h" style="margin-bottom:6px">Toutes les fiches</h1>
+    <div class="search-sticky under-top">${searchBox()}</div>
+    <div id="results" data-view="all"></div>
+  </main>${tabs("revoir")}`;
+  renderResults();
+}
+
+/* ====== Postes de travail (QR codes en magasin) ====== */
+const fiche = k => { const [pid, i] = k.split("."); return {p: byId[pid], i: +i, m: byId[pid].modules[+i]}; };
+/* Toutes les fiches du poste sur une seule page, repliées : on ouvre celle qu'il faut */
+function renderStation(st){
+  const list = st.fiches.map(fiche);
+  if(list.length === 1) return renderFiche(list[0].p, list[0].i, st);
+  const filmed = list.some(({m}) => m.video.url);
+  app.innerHTML = topbar("#revoir", "Revoir", "") + `<main class="wrap">
+    <header class="fhead"><small>Poste de travail</small><h1>${st.nom}</h1></header>
+    <button class="vbtn${filmed ? "" : " off"}" data-act="story" data-keys="${st.fiches.join(",")}">${I.play}${filmed ? "Voir les vidéos du poste" : "Vidéos à filmer"} · ${list.length}</button>
+    <div class="acc" style="margin-top:16px">${list.map(({p, i, m}) => {
+      const key = p.id + "." + i, L = liveState(key), total = m.retenir.length, cnt = m.retenir.filter((_,k) => L.d[k]).length;
+      return `<details class="acc-i" name="poste" data-acc="${key}">
+        <summary><span class="acc-t">${m.titre}</span><span class="lcount${cnt === total ? " all" : ""}" data-count="${key}" data-zero="${total} étapes">${cnt ? countHtml(cnt, total) : total + " étapes"}</span><span class="chev">${I.chev}</span></summary>
+        <div class="acc-b" data-recent="${key}">${ficheBody(p, i, m, key, false)}</div>
+      </details>`;
+    }).join("")}</div>
+  </main>${tabs("revoir")}`;
+}
+const inFrame = (() => { try { return window.self !== window.top; } catch(e){ return true; } })();
+const EXAMPLE_BASE = "https://premier-shift.netlify.app/";
+function qrBase(){
+  if(S.qrBase) return S.qrBase;
+  const here = location.href.split("#")[0];
+  return (!inFrame && /^https?:/.test(here)) ? here : EXAMPLE_BASE;
+}
+function qrSvg(url){
+  if(typeof qrcode === "undefined") return `<span class="qr-off">QR code indisponible sans connexion</span>`;
+  const q = qrcode(0, "M"); q.addData(url); q.make();
+  return q.createSvgTag({cellSize: 4, margin: 0, scalable: true});
+}
+function qrCards(){
+  const base = qrBase();
+  return STATIONS.map(st => {
+    const url = base + "#qr-" + st.id;
+    return `<div class="qr-card">
+      <div class="qr-head"><span class="ic">${I[st.ic]}</span><b>${st.nom}</b></div>
+      <div class="qr-img">${qrSvg(url)}</div>
+      <p class="qr-hint">Scanne pour voir la vidéo du poste</p>
+      <small class="qr-url">${esc(url)}</small>
+    </div>`;
+  }).join("");
+}
+function renderQR(){
+  app.innerHTML = topbar("#profil", "Profil") + `<main class="wrap">
+    <h1 class="page-h">QR codes des postes</h1>
+    <p class="lede">Imprime cette page et colle chaque QR code sur son poste de travail. En le scannant, l'employé arrive directement sur la vidéo et la check-list du poste.</p>
+    <div class="no-print">
+      <label class="field" for="f-base"><span>Adresse de l'app</span><input type="url" id="f-base" inputmode="url" autocomplete="off" value="${esc(qrBase())}"></label>
+      <p class="qr-warn" id="qrwarn"${qrBase() === EXAMPLE_BASE ? "" : " hidden"}>Adresse d'exemple. Remplace-la par la vraie adresse de l'app avant d'imprimer.</p>
+      <button class="pill pill-block qr-print" data-act="print">Imprimer les QR codes</button>
+    </div>
+    <div class="qr-grid" id="qrgrid">${qrCards()}</div>
+  </main>${tabs("home")}`;
+}
+
+/* ====== Profil (prénom, postes, outils des managers) ====== */
+function renderProfil(){
+  const mine = myPostes();
+  app.innerHTML = topbar("#formation", "Formation", "") + `<main class="wrap">
+    <h1 class="page-h">Mon profil</h1>
+    <label class="field" for="f-name"><span>Ton prénom</span><input type="text" id="f-name" autocomplete="given-name" value="${esc(S.name || "")}" placeholder="Ton prénom"></label>
+    <h2 class="h2">Mes postes</h2>
+    <div class="list"><a class="row" href="#postes"><span class="ic">${I.cap}</span><span><span class="row-t">${mine.length ? mine.map(p => p.nom).join(", ") : "Aucun poste choisi"}</span><span class="row-s">Ajouter ou retirer un poste</span></span><span class="chev">${I.chev}</span></a></div>
+    <h2 class="h2">Pour les managers</h2>
+    <div class="list"><a class="row" href="#qr"><span class="ic">${I.qr}</span><span><span class="row-t">QR codes des postes</span><span class="row-s">À imprimer et coller sur chaque poste de travail</span></span><span class="chev">${I.chev}</span></a></div>
+    <aside class="note">
+      <p><strong>Version 1 à relire.</strong> Les passages <mark class="todo">surlignés</mark> sont à compléter par Chris avant de donner l'app à l'équipe.</p>
+      <p>Lien direct vers un poste : ajoute <code>#livreur</code>, <code>#preparation</code>, <code>#comptoir</code> ou <code>#manager</code> à la fin du lien. Vers la recherche : <code>#revoir</code>.</p>
+    </aside>
+    <div id="reset" style="margin-top:18px">${resetIdle()}</div>
+  </main>${tabs("home")}`;
+}
+function resetIdle(){ return `<button class="link" data-act="reset-ask">Effacer ma progression sur ce téléphone</button>`; }
+
+/* ====== Vidéos plein écran façon story ======
+   Touche à droite : vidéo suivante. À gauche : précédente. Appui long : pause.
+   Glisser vers le haut : check-list. Vers le bas : fermer. */
+const PH_MS = 5000; /* durée d'affichage d'une vidéo pas encore filmée */
+const isFile = u => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u || "");
+const ST = {list:[], idx:0, after:null, muted:true, raf:0, t0:0, acc:0, paused:false, video:null, timed:false};
+const storyEl = document.getElementById("story");
+storyEl.querySelector('[data-st-act="close"]').innerHTML = I.x;
+storyEl.querySelector('[data-st-act="up"]').innerHTML = I.up + "Check-list";
+function openStory(keys, start, after, gesture){
+  ST.list = keys.flatMap(k => { const f = fiche(k); return f.m.videos ? f.m.videos.map((v, n) => Object.assign({}, f, {v, part:n, parts:f.m.videos.length})) : [Object.assign({}, f, {v:f.m.video})]; });
+  ST.idx = start || 0; ST.after = after || null; ST.muted = !gesture;
+  storyEl.querySelector(".story-bars").innerHTML = ST.list.map(() => "<span><i></i></span>").join("");
+  storyEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  playCurrent();
+}
+function stopMedia(){
+  cancelAnimationFrame(ST.raf);
+  if(ST.video){ ST.video.pause(); ST.video.removeAttribute("src"); ST.video.load(); ST.video = null; }
+}
+function setBars(cur){
+  storyEl.querySelectorAll(".story-bars i").forEach((b, k) => { b.style.width = (k < ST.idx ? 100 : k > ST.idx ? 0 : cur * 100) + "%"; });
+}
+function playCurrent(){
+  stopMedia();
+  const e = ST.list[ST.idx], {p, m} = e, v = e.v || m.video;
+  storyEl.querySelector(".story-t").textContent = m.titre;
+  storyEl.querySelector(".story-s").textContent = e.parts ? `${e.part + 1}/${e.parts} · ${v.titre}` : `${pnom(p)}${ST.list.length > 1 ? ` · ${ST.idx + 1}/${ST.list.length}` : ""}`;
+  const media = storyEl.querySelector(".story-media"), snd = storyEl.querySelector(".story-snd");
+  ST.paused = false; ST.acc = 0; ST.timed = false; setBars(0);
+  if(isFile(v.url)){
+    media.innerHTML = `<video playsinline preload="auto"></video>`;
+    const vid = ST.video = media.firstElementChild;
+    vid.src = v.url; vid.muted = ST.muted;
+    vid.addEventListener("timeupdate", () => { if(vid.duration) setBars(vid.currentTime / vid.duration); });
+    vid.addEventListener("ended", () => { markSeen(); nextStory(); });
+    vid.play().catch(() => { vid.muted = ST.muted = true; snd.innerHTML = I.mute; vid.play().catch(() => {}); });
+    snd.hidden = false; snd.innerHTML = ST.muted ? I.mute : I.sound;
+    return;
+  }
+  snd.hidden = true;
+  media.innerHTML = `<div class="story-ph">
+    <span class="story-ph-ic">${I.play}</span>
+    <p class="story-ph-k">${v.url ? "Vidéo" : "Vidéo à filmer"} · ${v.duree}</p>
+    <p class="story-ph-t">${md(v.film)}</p>
+    ${v.url ? `<a class="pill" href="${esc(v.url)}" target="_blank" rel="noopener">Ouvrir la vidéo</a>` : ""}
+  </div>`;
+  if(v.url) return; /* lien externe : pas d'avance automatique */
+  ST.timed = true; ST.t0 = performance.now();
+  const tick = now => {
+    if(!ST.paused){
+      const k = (ST.acc + now - ST.t0) / PH_MS;
+      setBars(Math.min(k, 1));
+      if(k >= 1){ markSeen(); nextStory(); return; }
+    }
+    ST.raf = requestAnimationFrame(tick);
+  };
+  ST.raf = requestAnimationFrame(tick);
+}
+function pauseStory(on){
+  if(on === ST.paused) return;
+  ST.paused = on;
+  if(ST.video){ on ? ST.video.pause() : ST.video.play().catch(() => {}); return; }
+  if(!ST.timed) return;
+  const now = performance.now();
+  if(on) ST.acc += now - ST.t0; else ST.t0 = now;
+}
+function markSeen(){
+  const f = ST.list[ST.idx]; if(!f) return;
+  if(f.parts && f.part < f.parts - 1) return; /* module en plusieurs vidéos : vu à la fin de la dernière */
+  const key = f.p.id + "." + f.i;
+  if(!S.seen[key]){ S.seen[key] = true; save(); }
+  if(location.hash === `#${f.p.id}-m${f.i + 1}`) route();
+}
+function nextStory(){ if(ST.idx < ST.list.length - 1){ ST.idx++; playCurrent(); } else closeStory(true); }
+function prevStory(){ if(ST.idx > 0) ST.idx--; playCurrent(); }
+function closeStory(toList){
+  stopMedia();
+  storyEl.hidden = true;
+  document.body.style.overflow = "";
+  const f = ST.list[ST.idx];
+  if(toList && ST.after && f) ST.after(f);
+}
+/* Après la vidéo : ouvrir la check-list correspondante */
+function afterStory(f){
+  const key = f.p.id + "." + f.i;
+  const d = document.querySelector(`[data-acc="${key}"]`);
+  if(d){ d.open = true; addRecent(key); d.scrollIntoView({block:"start"}); return; }
+  const t = document.querySelector(`[data-live="${key}"]`);
+  if(t) t.scrollIntoView({block:"start"});
+}
+let gs = null;
+storyEl.addEventListener("pointerdown", e => {
+  if(e.target.closest("button, a")) return;
+  gs = {x:e.clientX, y:e.clientY, t:performance.now()};
+  pauseStory(true);
+});
+storyEl.addEventListener("pointerup", e => {
+  if(!gs) return;
+  const dx = e.clientX - gs.x, dy = e.clientY - gs.y, dt = performance.now() - gs.t;
+  gs = null;
+  pauseStory(false);
+  if(Math.abs(dy) > Math.abs(dx) && dy < -60) return closeStory(true);
+  if(Math.abs(dy) > Math.abs(dx) && dy > 80) return closeStory(false);
+  if(dt < 350 && Math.abs(dx) < 15 && Math.abs(dy) < 15){
+    const r = storyEl.querySelector(".story-frame").getBoundingClientRect();
+    (e.clientX - r.left < r.width * 0.33) ? prevStory() : nextStory();
+  }
+});
+storyEl.addEventListener("pointercancel", () => { gs = null; pauseStory(false); });
+storyEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-st-act]"); if(!b) return;
+  const a = b.dataset.stAct;
+  if(a === "close") closeStory(false);
+  if(a === "up") closeStory(true);
+  if(a === "sound"){ ST.muted = !ST.muted; if(ST.video) ST.video.muted = ST.muted; b.innerHTML = ST.muted ? I.mute : I.sound; }
+});
+
+/* ====== Photo d'une étape en grand ====== */
+const lbEl = document.getElementById("lb");
+function openPhoto(src, a){
+  lbEl.querySelector(".lb-media").innerHTML = src
+    ? `<img src="${esc(src)}" alt="${esc(a)}">`
+    : `<div class="lb-ph">${I.camera}<span>Photo à prendre</span></div>`;
+  lbEl.querySelector(".lb-a").textContent = a;
+  lbEl.hidden = false;
+}
+lbEl.addEventListener("click", e => { if(e.target === lbEl || e.target.closest("[data-close]")) lbEl.hidden = true; });
+document.addEventListener("keydown", e => {
+  if(!lbEl.hidden && e.key === "Escape"){ lbEl.hidden = true; return; }
+  if(storyEl.hidden) return;
+  if(e.key === "Escape") closeStory(false);
+  if(e.key === "ArrowRight") nextStory();
+  if(e.key === "ArrowLeft") prevStory();
+});
+function thumb(m, k){
+  const ph = m.photos && m.photos[k];
+  if(!ph) return "";
+  return `<button class="thumb${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}" aria-label="Photo : ${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="" loading="lazy">` : I.camera}</button>`;
+}
+
+/* ====== Navigation ====== */
+let pendingScroll = null, ctxRevoir = false, ctxStation = null, firstRoute = true;
+function route(){
+  document.body.classList.remove("blue-top");
+  const h = decodeURIComponent(location.hash.slice(1));
+  const mm = h.match(/^([a-z]+)-m(\d+)(-q)?$/);
+  if(mm && byId[mm[1]] && byId[mm[1]].modules[+mm[2]-1]){
+    const p = byId[mm[1]], i = +mm[2] - 1;
+    if(mm[3]) return renderModule(p, i, false, null, firstQuestion(p.modules[i]));
+    return renderModule(p, i, ctxRevoir, ctxRevoir && ctxStation ? STATIONS.find(x => x.id === ctxStation) : null);
+  }
+  ctxRevoir = false;
+  const sm = h.match(/^([a-z]+)-(jour1|valid)$/);
+  if(sm && byId[sm[1]]) return sm[2] === "jour1" ? renderJour1(byId[sm[1]]) : renderValid(byId[sm[1]]);
+  const isNew = !S.name && !S.skip;
+  const qm = h.match(/^qr-([a-z]+)$/);
+  if(qm){
+    const st = STATIONS.find(x => x.id === qm[1]);
+    if(st){
+      if(!S.mode) S.mode = "revoir";
+      if(!S.name) S.skip = true;
+      save();
+      renderStation(st);
+      if(firstRoute) openStory(st.fiches, 0, afterStory, false);
+      return;
+    }
+  }
+  if(h === "qr") return renderQR();
+  if(h === "fiches") return renderAll();
+  if(h === "revoir"){
+    if(!S.mode) S.mode = "revoir";
+    if(!S.name) S.skip = true;
+    save();
+    return renderRevoir();
+  }
+  if(h === "formation"){
+    if(isNew) return renderWelcome();
+    if(!S.mode){ S.mode = "formation"; save(); }
+    return renderHome();
+  }
+  if(h === "postes") return renderPostes();
+  if(h === "profil" || h === "validation" || h === "progres") return renderProfil();
+  if(byId[h]){
+    /* Lien direct envoyé par le manager (#livreur…) : le poste est ajouté à « mes postes » */
+    if(firstRoute && h !== "bienvenue" && !isMine(h)){ S.postes = DATA.map(x => x.id).filter(id => id === h || isMine(id)); save(); }
+    return renderPoste(byId[h]);
+  }
+  if(isNew) return renderWelcome();
+  return S.mode === "revoir" ? renderRevoir() : renderHome();
+}
+function afterNav(){
+  if(pendingScroll){
+    const el = document.getElementById(pendingScroll);
+    pendingScroll = null;
+    if(el){ el.scrollIntoView({block:"start"}); return; }
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", () => { route(); afterNav(); });
+
+let toastT;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
+/* ====== Interactions ====== */
+app.addEventListener("change", e => {
+  const el = e.target;
+  if(el.matches("input[data-pick]")){
+    const chosen = new Set(S.postes);
+    if(el.checked) chosen.add(el.dataset.pick); else chosen.delete(el.dataset.pick);
+    S.postes = DATA.map(p => p.id).filter(id => chosen.has(id));
+    save();
+    return;
+  }
+  if(!el.matches("input[type=checkbox][data-k]")) return;
+  const k = el.dataset.k, key = el.dataset.key;
+  if(k === "live"){
+    const L = liveState(key);
+    if(el.checked) L.d[el.dataset.idx] = 1; else delete L.d[el.dataset.idx];
+    L.t = Date.now(); S.live[key] = L; save();
+    updateLive(key);
+    return;
+  }
+  const bucket = S[k];
+  if(el.checked) bucket[key] = true; else delete bucket[key];
+  save();
+  const p = byId[key.split(".")[0]];
+  updatePoste(p);
+  if(k === "c" && el.checked && p.jour1.every((_, x) => S.c[p.id + "." + x])){
+    toast("Premier jour terminé");
+    const here = location.hash;
+    setTimeout(() => { if(location.hash === here) location.hash = p.id; }, 900);
+  }
+});
+app.addEventListener("input", e => {
+  const el = e.target;
+  if(el.id === "q"){
+    lastQuery = el.value;
+    const c = app.querySelector(".clear"); if(c) c.hidden = !el.value;
+    renderResults();
+    return;
+  }
+  if(el.id === "f-name"){ S.name = el.value.trim(); save(); return; }
+  if(el.id === "f-base"){
+    S.qrBase = el.value.trim(); save();
+    document.getElementById("qrgrid").innerHTML = qrCards();
+    document.getElementById("qrwarn").hidden = qrBase() !== EXAMPLE_BASE;
+    return;
+  }
+  if(el.matches("input[id^='f-prenom-'], input[id^='f-par-']")){
+    const pid = el.id.replace(/^f-(prenom|par)-/, "");
+    if(byId[pid]) updatePoste(byId[pid]);
+  }
+});
+app.addEventListener("keydown", e => {
+  if(e.key !== "Enter") return;
+  if(e.target.id === "f-welcome"){ e.preventDefault(); app.querySelector('[data-act="start"]').click(); }
+  if(e.target.id === "q"){ e.preventDefault(); e.target.blur(); }
+});
+app.addEventListener("click", e => {
+  const a = e.target.closest("a[href^='#']");
+  if(a){
+    ctxRevoir = a.dataset.from === "revoir";
+    ctxStation = a.dataset.st || null;
+    /* L'onglet choisi (ou le choix du premier écran) devient l'écran d'ouverture de l'app */
+    if(a.classList.contains("tab") || a.classList.contains("choice")){
+      const h = a.getAttribute("href");
+      if(h === "#revoir" || h === "#formation"){ S.mode = h.slice(1); save(); }
+    }
+    if(a.dataset.scroll){
+      pendingScroll = a.dataset.scroll;
+      if(a.getAttribute("href") === location.hash){ e.preventDefault(); afterNav(); }
+    }
+    return;
+  }
+  /* Module en cartes : toucher la carte fait avancer, le tiers gauche fait revenir */
+  const zone = e.target.closest("#cvzone");
+  if(zone && !e.target.closest("button, a")){
+    const r = zone.getBoundingClientRect();
+    moveCard(e.clientX - r.left < r.width * 0.3 ? -1 : 1);
+    return;
+  }
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const act = b.dataset.act;
+  if(act === "start"){
+    S.name = document.getElementById("f-welcome").value.trim();
+    S.skip = true; S.mode = "formation"; save();
+    route(); window.scrollTo(0, 0);
+  }
+  if(act === "quick" || act === "clear"){
+    lastQuery = act === "quick" ? b.dataset.q : "";
+    const q = document.getElementById("q");
+    q.value = lastQuery;
+    const c = app.querySelector(".clear"); if(c) c.hidden = !lastQuery;
+    renderResults();
+    if(act === "clear") q.focus();
+  }
+  if(act === "print"){ window.print(); }
+  if(act === "story"){ openStory(b.dataset.keys.split(","), 0, afterStory, true); }
+  if(act === "photo"){ openPhoto(b.dataset.src, b.dataset.a); }
+  if(act === "sugg"){
+    lastQuery = lastQuery.replace(/\S*$/, b.dataset.q);
+    const q = document.getElementById("q"); q.value = lastQuery;
+    const c = app.querySelector(".clear"); if(c) c.hidden = !lastQuery;
+    renderResults();
+  }
+  if(act === "live-reset"){
+    delete S.live[b.dataset.key]; save();
+    document.querySelectorAll(`[data-live="${b.dataset.key}"] input`).forEach(x => { x.checked = false; });
+    updateLive(b.dataset.key);
+  }
+  if(act === "mine" || act === "unmine"){
+    const p = byId[b.dataset.p];
+    S.postes = act === "mine" ? DATA.map(x => x.id).filter(id => id === p.id || isMine(id)) : S.postes.filter(id => id !== p.id);
+    save();
+    renderPoste(p);
+    toast(act === "mine" ? `${p.nom} ajouté à tes postes` : `${p.nom} retiré de tes postes`);
+  }
+  if(act === "pick-done"){
+    const n = S.postes.length;
+    toast(n ? `${n} poste${n > 1 ? "s" : ""} choisi${n > 1 ? "s" : ""}` : "Aucun poste choisi");
+    location.hash = "formation";
+  }
+  if(act === "answer"){
+    const key = b.dataset.key, n = +b.dataset.n, i = +b.dataset.i;
+    if(quizOk(key, n)) return;
+    const [pid, mi] = key.split("."), p = byId[pid], idx = +mi;
+    const o = quizOpts(key, n)[i];
+    if(!o.ok){
+      const w = key + "|" + n; wrongTries[w] = [...(wrongTries[w] || []), i];
+      renderModule(p, idx);
+      return;
+    }
+    S.qz[key] = Object.assign({}, S.qz[key], {[n]: true});
+    const justDone = !S.m[key] && quizDone(key);
+    if(justDone) S.m[key] = true;
+    save();
+    renderModule(p, idx);
+    const here = location.hash;
+    setTimeout(() => {
+      if(location.hash !== here) return;
+      if(quizDone(key)){
+        /* Module validé : retour automatique à la liste des étapes */
+        const all = p.modules.every((_, k) => S.m[pid + "." + k]);
+        toast(all ? "Tous les modules sont validés" : "Module validé");
+        location.hash = pid;
+      } else moveCard(1);
+    }, 700);
+  }
+  if(act === "card-next") moveCard(1);
+  if(act === "card-prev") moveCard(-1);
+  if(act === "compris"){
+    /* Poste compris : retour automatique à l'accueil Formation */
+    const p = byId[b.dataset.p];
+    S.ok[p.id] = true; save();
+    toast(`${p.nom} : c'est compris`);
+    location.hash = "formation";
+  }
+  if(act === "validate"){
+    const p = byId[b.dataset.p];
+    S.v[p.id] = {
+      prenom: document.getElementById("f-prenom-"+p.id).value.trim(),
+      par: document.getElementById("f-par-"+p.id).value.trim(),
+      date: new Date().toLocaleDateString("fr-BE", {day:"2-digit", month:"2-digit", year:"numeric"})
+    };
+    if(!S.name) S.name = S.v[p.id].prenom;
+    save();
+    document.getElementById("vbox").innerHTML = validBlock(p, true);
+    toast(`${p.nom} validé`);
+    const here = location.hash;
+    setTimeout(() => { if(location.hash === here) location.hash = p.id; }, 1500);
+  }
+  if(act === "unvalidate"){
+    const p = byId[b.dataset.p];
+    delete S.v[p.id]; save();
+    document.getElementById("vbox").innerHTML = validBlock(p, false);
+    updatePoste(p);
+  }
+  if(act === "reset-ask"){
+    document.getElementById("reset").innerHTML = `<span style="color:var(--muted);font-size:14px">Tout effacer sur ce téléphone ?</span> <button class="link danger" data-act="reset-yes">Oui, tout effacer</button> · <button class="link" data-act="reset-no">Annuler</button>`;
+  }
+  if(act === "reset-no"){ document.getElementById("reset").innerHTML = resetIdle(); }
+  if(act === "reset-yes"){
+    S = fresh(); lastQuery = "";
+    try{ localStorage.removeItem(KEY); }catch(err){}
+    location.hash = "";
+    route(); window.scrollTo(0, 0);
+    toast("Progression effacée");
+  }
+});
+
+/* Ouvrir une fiche dans la page d'un poste la range dans « Récent » */
+app.addEventListener("toggle", e => {
+  const d = e.target;
+  if(d.classList && d.classList.contains("acc-i") && d.open){ const b = d.querySelector("[data-recent]"); if(b) addRecent(b.dataset.recent); }
+}, true);
+
+/* Flèches du clavier pour passer d'une carte à l'autre */
+document.addEventListener("keydown", e => {
+  if(!document.getElementById("cvzone") || !storyEl.hidden || !lbEl.hidden) return;
+  if(e.target.closest && e.target.closest("input, textarea")) return;
+  if(e.key === "ArrowRight") moveCard(1);
+  if(e.key === "ArrowLeft") moveCard(-1);
+});
+
+route();
+firstRoute = false;
+
+</script>
+</body>
+</html>
