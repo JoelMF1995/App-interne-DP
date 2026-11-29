@@ -441,11 +441,11 @@ a.stp-row:active{background:var(--soft);border-radius:12px}
 /* Module en cartes */
 .cv{display:flex;flex-direction:column;max-width:560px;margin:0 auto;min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px 14px}
 @supports (height:100dvh){.cv{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
-.cv-top{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:48px}
+.cv-top{display:grid;grid-template-columns:76px minmax(0,1fr) 76px;align-items:center;gap:8px;min-height:48px}
 .cv-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--soft);text-decoration:none}
 .cv-x svg{width:20px;height:20px}
 .cv-t{font-weight:700;font-size:15px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cv-n{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.cv-n{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .cv-segs{display:flex;gap:4px;margin:8px 0 14px}
 .cv-segs i{flex:1;height:4px;border-radius:99px;background:var(--line)}
 .cv-segs i.d{background:var(--blue)}
@@ -486,11 +486,46 @@ a.stp-row:active{background:var(--soft);border-radius:12px}
 .cv-list.pts{gap:12px}
 .cv-list.pts li{position:relative;padding-left:24px;font-size:18px;line-height:1.3}
 .cv-list.pts li::before{content:"";position:absolute;left:4px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--blue)}
-.cv-photo.sm{max-height:24vh}
+.cv-photo.sm{max-height:20vh}
 .part-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 2px}
 .part-h b{font-size:16.5px;font-weight:800;line-height:1.25}
 .vmini{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:13.5px;font-weight:700;padding:7px 12px;cursor:pointer}
 .vmini svg{width:13px;height:13px}
+/* Gabarit module en parties : ouverture, vidéo avec miniature, points cliquables, fin */
+.cv-segs.g{gap:8px}
+.cv-segs .sg{display:flex;gap:3px;min-width:0}
+.cv-vid.poster{place-items:end center;padding-bottom:18px;position:relative;overflow:hidden;background-color:var(--blue-deep);background-size:cover;background-position:center}
+.cv-vid.poster::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.cv-vid.poster>span{position:relative;background:rgba(255,255,255,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.cv-vid>span.dur{position:absolute;left:14px;bottom:14px;width:auto;height:auto;padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.6);font-size:13px;font-weight:800;letter-spacing:.02em}
+.cv-obj{margin:0;font-size:18px;line-height:1.4;color:var(--muted)}
+.cv-parts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.cv-parts li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px}
+.cv-parts .n{width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:15px}
+.cv-parts b{font-weight:700;font-size:16px;line-height:1.25}
+.cv-parts small{font-size:13px;font-weight:700;color:var(--muted)}
+.pts2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pt-btn{display:grid;grid-template-columns:38px minmax(0,1fr) 22px;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-radius:16px;background:var(--bg);padding:10px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.pt-btn:active{transform:scale(.985)}
+.pt-ic{width:38px;height:38px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center}
+.pt-ic svg{width:20px;height:20px}
+.pt-tx{font-size:16.5px;font-weight:700;line-height:1.28}
+.pt-tx small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+.pt-play{color:var(--faint)}
+.pt-play svg{width:16px;height:16px}
+.pt-btn.crit{background:var(--red-soft);box-shadow:inset 0 0 0 2px var(--red)}
+.pt-btn.crit .pt-ic{background:var(--red);color:var(--on)}
+.pt-hint{margin:2px 0 0;font-size:13px;color:var(--muted);text-align:center}
+.cv-recap{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cv-recap li{display:grid;gap:3px;background:var(--bg);border-radius:16px;padding:12px 14px}
+.cv-recap b{font-size:16px;font-weight:800}
+.cv-recap span{font-size:14.5px;color:var(--red-deep);font-weight:700}
+.cv-recap span::before{content:"! ";font-weight:800}
+.tasks li .rep{flex:none;width:36px;height:36px;margin-top:8px;border:0;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;cursor:pointer}
+.tasks li .rep svg{width:14px;height:14px}
+.tasks li.crit .check span{font-weight:700}
+.tasks li.crit .check span::after{content:"Important";display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--red-soft);color:var(--red-deep);font-size:11.5px;font-weight:800;vertical-align:1px}
+.sit{margin:4px 0 0}
 
 /* Postes de travail et QR codes */
 .st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -556,8 +591,17 @@ a.st-vid:active .st-play{transform:scale(.94)}
 /* ====== CONTENU — à modifier ici ======
    [[texte]] = passage surligné, à compléter par Chris.
    video.url : chemin d'un fichier vidéo vertical .mp4 déposé avec l'app (ex. "videos/four.mp4") → lecture plein écran.
-   parties : (facultatif) module en plusieurs parties. Chaque partie = { titre, video, retenir, photo } :
-             en formation, une vidéo puis un écran « À retenir » par partie. video (du module) garde la durée totale.
+   MODÈLE DE MODULE EN PARTIES (le gabarit à suivre pour tous les modules) :
+     objectif : une phrase, affichée sur l'écran d'ouverture.
+     parties  : 2 à 4 parties. Chaque partie = { titre, video:{film, duree, url, poster}, points:[…], photo }.
+       points : 3 à 5 par partie. {t:"texte", ic:"pictogramme", a:[début, fin] en secondes dans la vidéo, crit:true}
+                t   = une action, commence par un verbe, 60 caractères maximum.
+                ic  = un nom d'icône de la liste I (screen, person, route, exit, doc, pin, box, chili, flyer, card, bag, ticket, can, megaphone…).
+                a   = le passage de la vidéo rejoué quand on touche le point.
+                crit= le point important de la partie (un seul), affiché en rouge.
+       photo  : (facultatif) une vraie photo du magasin, affichée sur l'écran « À retenir ».
+     Parcours en formation : ouverture → (vidéo → « À retenir ») × parties → Et si… → questions → fin.
+     video (du module) garde la durée totale.
                Un lien YouTube ou Drive marche aussi, mais s'ouvre à part.
    photos : numéro de l'étape (en partant de 0) → a = ce qu'il faut photographier, src = chemin de la photo (ex. "photos/four-1.jpg").
    quiz : 2 ou 3 questions par module. ok = la bonne réponse, ko = deux mauvaises réponses (l'ordre est mélangé tout seul).
@@ -675,35 +719,36 @@ const DATA = [
   ],
   modules:[
     { titre:"Avant de partir",
+      objectif:"Partir avec une commande complète, vérifiée et bien rangée.",
       video:{film:"3 vidéos courtes : la borne de départ, vérifier la commande, le sac et le départ.", duree:"1 min 51", url:"videos/livreur-depart-1-borne.mp4"},
       parties:[
         { titre:"La borne de départ",
-          video:{film:"Sur la borne : choisir ses commandes et son nom, vérifier l'itinéraire, « Sortir » puis « Terminer ».", duree:"29 s", url:"videos/livreur-depart-1-borne.mp4"},
-          retenir:[
-            "Touche tes commandes dans la liste de gauche",
-            "Choisis ton nom dans « Sélectionner un livreur »",
-            "Vérifie l'itinéraire : ordre des arrêts, temps, distance",
-            "Appuie sur « Sortir »",
-            "Synthèse : lis les remarques en rouge, puis « Terminer »"
+          video:{film:"Sur la borne : choisir ses commandes et son nom, vérifier l'itinéraire, « Sortir » puis « Terminer ».", duree:"29 s", url:"videos/livreur-depart-1-borne.mp4", poster:"videos/posters/livreur-depart-1.jpg"},
+          points:[
+            {t:"Touche tes commandes dans la liste de gauche", ic:"screen", a:[4.5, 9]},
+            {t:"Choisis ton nom dans « Sélectionner un livreur »", ic:"person", a:[9, 13]},
+            {t:"Vérifie l'itinéraire : arrêts, temps, distance", ic:"route", a:[13, 17.2]},
+            {t:"Appuie sur « Sortir »", ic:"exit", a:[17.2, 19.9]},
+            {t:"Lis la synthèse (remarques en rouge), puis « Terminer »", ic:"doc", a:[19.9, 25.3], crit:true}
           ]
         },
         { titre:"Vérifier la commande",
-          video:{film:"Adresse et GPS, pizzas et extras, huiles piquantes et flyer, payé ou pas.", duree:"46 s", url:"videos/livreur-depart-2-commande.mp4"},
-          retenir:[
-            "Lis l'adresse et la note. Rue inconnue : GPS",
-            "Ouvre les boîtes : pizzas et extras = ticket",
-            "Huiles piquantes sur le côté des boîtes",
-            "Un flyer à chaque commande",
-            "« Payé » en haut du ticket ? Sinon, appelle le client"
+          video:{film:"Adresse et GPS, pizzas et extras, huiles piquantes et flyer, payé ou pas.", duree:"46 s", url:"videos/livreur-depart-2-commande.mp4", poster:"videos/posters/livreur-depart-2.jpg"},
+          points:[
+            {t:"Lis l'adresse et la note. Rue inconnue : GPS", ic:"pin", a:[3, 10.6]},
+            {t:"Ouvre les boîtes : pizzas et extras = ticket", ic:"box", a:[10.6, 18.6]},
+            {t:"Glisse les huiles piquantes sur le côté des boîtes", ic:"chili", a:[18.6, 21.5]},
+            {t:"Ajoute un flyer à chaque commande", ic:"flyer", a:[21.4, 23.6]},
+            {t:"Regarde « Payé » sur le ticket. Sinon, appelle le client", ic:"card", a:[23.6, 41.2], crit:true}
           ]
         },
         { titre:"Le sac et le départ",
-          video:{film:"Pizzas et ticket dans le sac isotherme, boisson et cookie à part, puis « Départ ! ».", duree:"36 s", url:"videos/livreur-depart-3-sac.mp4"},
-          retenir:[
-            "Pizzas dans le sac isotherme, ticket dans la pochette transparente",
-            "Regarde le ticket : boissons ? cookies ?",
-            "Boisson et cookie à part : sac bandoulière ou sur le sac",
-            "Crie « Départ ! » et pars"
+          video:{film:"Pizzas et ticket dans le sac isotherme, boisson et cookie à part, puis « Départ ! ».", duree:"36 s", url:"videos/livreur-depart-3-sac.mp4", poster:"videos/posters/livreur-depart-3.jpg"},
+          points:[
+            {t:"Range les pizzas dans le sac, le ticket dans la pochette", ic:"bag", a:[3, 10]},
+            {t:"Regarde le ticket : boissons ? cookies ?", ic:"ticket", a:[10, 15.6]},
+            {t:"Mets boisson et cookie à part : bandoulière ou sur le sac", ic:"can", a:[15.6, 25.4], crit:true},
+            {t:"Crie « Départ ! » et pars", ic:"megaphone", a:[25.4, 31.2]}
           ],
           photo:{a:"Sac isotherme fermé, ticket dans la pochette transparente", src:"photos/livreur-depart-sac.jpg"}
         }
@@ -1092,11 +1137,12 @@ const DATA = [
 /* Modules en plusieurs parties : on en déduit la liste complète « à retenir », les vidéos et les photos */
 DATA.forEach(p => p.modules.forEach(m => {
   if(!m.parties) return;
+  m.parties.forEach(pt => { pt.retenir = pt.points.map(x => x.t); });
   m.retenir = m.parties.flatMap(pt => pt.retenir);
   m.videos = m.parties.map(pt => Object.assign({titre: pt.titre}, pt.video));
   m.photos = {};
   let off = 0;
-  m.parties.forEach(pt => { if(pt.photo) m.photos[off] = pt.photo; off += pt.retenir.length; });
+  m.parties.forEach(pt => { if(pt.photo) m.photos[off] = pt.photo; off += pt.points.length; });
 }));
 
 /* ====== Mots-clés pour « Revoir » (en plus du titre et du contenu de chaque fiche) ====== */
@@ -1105,7 +1151,7 @@ const MOTS = {
   "bienvenue.1":"mains lavage bijoux ongles pansement coupure étiquette date frigo température malade",
   "bienvenue.2":"brûlure feu incendie blessé accident urgence sol mouillé couteau extincteur secours",
   "bienvenue.3":"retard absence absent malade pointage pointer pause repas téléphone gsm politesse",
-  "livreur.0":"départ commande vérifier sac adresse paiement borne dispatch itinéraire sortir terminer synthèse ticket gps extras huile piquante flyer bancontact terminal cash monnaie boisson canette cookie isotherme pochette",
+  "livreur.0":"départ commande vérifier sac adresse paiement payé paie cash liquide monnaie appoint bancontact terminal appeler client borne dispatch itinéraire sortir terminer synthèse ticket gps extras huile piquante flyer boisson canette cookie isotherme pochette boîte manque",
   "livreur.1":"scooter vélo voiture casque accident perdu pluie nuit route",
   "livreur.2":"livraison porte client absent alcool âge pourboire monnaie",
   "livreur.3":"argent cash liquide caisse retour vol agression menace",
@@ -1125,6 +1171,8 @@ const MOTS = {
   "manager.3":"fermeture fermer soir alarme caisse nettoyage poubelles",
   "manager.4":"formation nouveau former"
 };
+/* Situations proposées en un clic dans « Revoir » */
+const SITUATIONS = ["Il paie en cash", "Pas payé", "Une boîte manque", "Client absent", "Accident", "Brûlure"];
 /* Mots fréquents proposés dès les premières lettres */
 const POPULAR = ["Fermeture","Ouverture","Allergènes","Caisse","Four","Brûlure","Retard","Malade","Hygiène","Client mécontent","Livraison","Alcool","Argent","Nettoyage","Frigos","Stock","Pâte","Portions","Découpe","Accident","Feu","Pause","Pointage","Remboursement","Téléphone","Adresse","Scooter","Casque","Alarme","Températures","Pourboire","Monnaie","Billet","Sauce","Fromage","Garniture","Boîte","Commande","Pansement","Bijoux","Lavage des mains"];
 /* Mots du terrain → mots des fiches (écrits sans accents) */
@@ -1144,7 +1192,10 @@ const SYN = {
   nettoyer:"nettoyage", laver:"lavage",
   incendie:"feu", fumee:"feu",
   vol:"menace", agression:"menace", braquage:"menace",
-  carton:"boites", topping:"garniture", toppings:"garniture", garnir:"garniture"
+  carton:"boites", topping:"garniture", toppings:"garniture", garnir:"garniture",
+  appoint:"monnaie", liquide:"cash", paie:"paye paiement", payer:"paye paiement", paye:"paiement",
+  canette:"boisson", soda:"boisson", coca:"boisson", dessert:"cookie", biscuit:"cookie",
+  dispatch:"borne", ecran:"borne", tablette:"borne", piquante:"huile", piment:"huile", pub:"flyer", prospectus:"flyer"
 };
 /* « Maintenant » : la fiche utile selon l'heure et le poste */
 const MOMENTS = [
@@ -1198,6 +1249,19 @@ const I = {
   mute: sv('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/>'),
   plus: sv('<path d="M12 5v14"/><path d="M5 12h14"/>'),
   up: sv('<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>'),
+  screen: sv('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'),
+  route: sv('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h5a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h5"/>'),
+  exit: sv('<path d="M13 3H5v18h8"/><path d="M10 12h11"/><path d="M17 8l4 4-4 4"/>'),
+  doc: sv('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 14.5l2 2 4-4"/>'),
+  pin: sv('<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>'),
+  box: sv('<path d="M3 11h18v8H3z"/><path d="M3 11l3-6h12l3 6"/><path d="M9 15h6"/>'),
+  chili: sv('<path d="M7 9c6 0 10 3.5 10 9 0 1.8-1.2 3-2.7 3-1.1 0-1.8-.9-2.3-2-1.3-3-3.4-5-6.5-6"/><path d="M7 9c0-2.2 1.2-3.5 3.3-3.5"/><path d="M10.3 5.5V3"/>'),
+  flyer: sv('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>'),
+  card: sv('<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M2.5 10h19"/><path d="M6 14.5h4"/>'),
+  bag: sv('<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/><path d="M3 13h18"/>'),
+  ticket: sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6"/><path d="M9 12h6"/>'),
+  can: sv('<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 17h8"/>'),
+  megaphone: sv('<path d="M3 10v4h4l7 4V6L7 10z"/><path d="M17.5 9a4 4 0 0 1 0 6"/><path d="M20 6.5a7.5 7.5 0 0 1 0 11"/>'),
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>'
 };
 
@@ -1320,7 +1384,7 @@ function expandQuery(q){
   const raw = norm(q).split(" ").filter(w => w.length >= 2 && !STOP.has(w));
   const words = [], fixed = [];
   raw.forEach(w => {
-    if(SYN[w]){ words.push(...SYN[w].split(" ")); return; }
+    if(SYN[w]){ words.push(w, ...SYN[w].split(" ")); return; }
     if(w.length < 4 || VOCAB.some(v => v.startsWith(w))){ words.push(w); return; }
     const c = closest(w);
     if(c){ words.push(c); fixed.push(DISPLAY.get(c)); } else words.push(w);
@@ -1600,12 +1664,12 @@ function addRecent(key){ S.recent = [key, ...(S.recent || []).filter(x => x !== 
 function ficheBody(p, i, m, key, withHead){
   const L = liveState(key);
   const total = m.retenir.length, cnt = m.retenir.filter((_,k) => L.d[k]).length;
-  const li = (t, k) => `<li><label class="check" for="l-${p.id}-${i}-${k}"><input type="checkbox" id="l-${p.id}-${i}-${k}" data-k="live" data-key="${key}" data-idx="${k}"${L.d[k] ? " checked" : ""}><span>${md(t)}</span></label>${thumb(m, k)}</li>`;
+  const li = (t, k, x, n, url) => `<li${x && x.crit ? ' class="crit"' : ""}><label class="check" for="l-${p.id}-${i}-${k}"><input type="checkbox" id="l-${p.id}-${i}-${k}" data-k="live" data-key="${key}" data-idx="${k}"${L.d[k] ? " checked" : ""}><span>${md(t)}</span></label>${thumb(m, k)}${x && x.a && url ? `<button class="rep" data-act="clip" data-keys="${key}" data-part="${n}" data-t0="${x.a[0]}" data-t1="${x.a[1]}" aria-label="Revoir ce passage">${I.play}</button>` : ""}</li>`;
   let off = 0;
   const lists = m.parties
-    ? m.parties.map((pt, n) => { const s0 = off; off += pt.retenir.length;
-        return `<div class="part-h"><b>${n + 1}. ${esc(pt.titre)}</b><button class="vmini" data-act="story" data-keys="${key}" data-part="${n}">${I.play}${pt.video.duree}</button></div><ul class="tasks">${pt.retenir.map((t, k) => li(t, s0 + k)).join("")}</ul>`; }).join("")
-    : `<ul class="tasks">${m.retenir.map(li).join("")}</ul>`;
+    ? m.parties.map((pt, n) => { const s0 = off; off += pt.points.length;
+        return `<div class="part-h"><b>${n + 1}. ${esc(pt.titre)}</b><button class="vmini" data-act="story" data-keys="${key}" data-part="${n}">${I.play}${pt.video.duree}</button></div><ul class="tasks">${pt.points.map((x, k) => li(x.t, s0 + k, x, n, pt.video.url)).join("")}</ul>`; }).join("")
+    : `<ul class="tasks">${m.retenir.map((t, k) => li(t, k)).join("")}</ul>`;
   return `${m.parties ? "" : videoBtn(m.video, key, 1)}
     <section class="fsec" data-live="${key}">
       ${withHead ? `<div class="fsec-h"><h2>À faire</h2><span class="lcount${cnt === total ? " all" : ""}" data-count="${key}">${countHtml(cnt, total)}</span></div>` : ""}
@@ -1634,9 +1698,15 @@ const quizLocked = key => isFile(fiche(key).m.video.url) && !S.seen[key] && !S.m
    On touche la carte (ou « Continuer ») pour avancer, le côté gauche pour revenir. */
 const cardPos = {};
 function moduleCards(m){
-  const cards = m.parties
-    ? m.parties.flatMap((_, n) => [{t:"pvid", n}, {t:"pret", n}])
-    : [{t:"video"}, ...m.retenir.map((_, k) => ({t:"pt", k}))];
+  if(m.parties){
+    const cards = [{t:"intro"}, ...m.parties.flatMap((_, n) => [{t:"pvid", n}, {t:"pret", n}])];
+    if(m.eviter) cards.push({t:"ev"});
+    if(m.si) cards.push({t:"si"});
+    m.quiz.forEach((_, n) => cards.push({t:"q", n}));
+    cards.push({t:"fin"});
+    return cards;
+  }
+  const cards = [{t:"video"}, ...m.retenir.map((_, k) => ({t:"pt", k}))];
   if(m.eviter) cards.push({t:"ev"});
   if(m.si) cards.push({t:"si"});
   m.quiz.forEach((_, n) => cards.push({t:"q", n}));
@@ -1654,16 +1724,33 @@ function cardBody(p, i, m, card, key){
     const photo = !ph ? "" : `<button class="cv-photo${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
     return `<span class="cv-k">À retenir · ${card.k + 1}/${nPts}</span>${photo}<p class="cv-big">${md(m.retenir[card.k])}</p>`;
   }
+  if(card.t === "intro") return `
+    <span class="cv-k">Module · ${m.parties.length} parties · ${v.duree} de vidéo</span>
+    <p class="cv-big">${esc(m.titre)}</p>
+    ${m.objectif ? `<p class="cv-obj">${md(m.objectif)}</p>` : ""}
+    <ol class="cv-parts">${m.parties.map((pt, n) => `<li><span class="n">${n + 1}</span><b>${esc(pt.titre)}</b><small>${pt.video.duree}</small></li>`).join("")}</ol>`;
   if(card.t === "pvid"){
-    const pt = m.parties[card.n];
-    return `<span class="cv-k">Vidéo ${card.n + 1}/${m.parties.length} · ${pt.video.duree}</span>
-    <button class="cv-vid" data-act="story" data-keys="${key}" data-part="${card.n}" aria-label="Regarder la vidéo"><span>${I.play}</span></button>
-    <p class="cv-film"><b>${esc(pt.titre)}</b>${pt.video.url ? " · touche la vidéo pour la regarder." : ` · vidéo à filmer : ${md(pt.video.film)}`}</p>`;
+    const pt = m.parties[card.n], pv = pt.video;
+    const bg = pv.poster ? ` poster" style="background-image:url('${esc(pv.poster)}')` : "";
+    return `<span class="cv-k">Partie ${card.n + 1}/${m.parties.length} · Vidéo</span>
+    <button class="cv-vid${bg}" data-act="story" data-keys="${key}" data-part="${card.n}" aria-label="Regarder la vidéo : ${esc(pt.titre)}"><span>${I.play}</span><span class="dur">${pv.duree}</span></button>
+    <p class="cv-film"><b>${esc(pt.titre)}</b>${pv.url ? " · touche la vidéo pour la regarder." : ` · vidéo à filmer : ${md(pv.film)}`}</p>`;
   }
   if(card.t === "pret"){
     const pt = m.parties[card.n], ph = pt.photo;
     const photo = !ph ? "" : `<button class="cv-photo sm${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
-    return `<span class="cv-k">À retenir · ${card.n + 1}/${m.parties.length}</span><p class="cv-part">${esc(pt.titre)}</p>${photo}<ul class="cv-list pts">${pt.retenir.map(t => `<li>${md(t)}</li>`).join("")}</ul>`;
+    const clips = pt.video.url && pt.points.some(x => x.a);
+    return `<span class="cv-k">Partie ${card.n + 1}/${m.parties.length} · À retenir</span><p class="cv-part">${esc(pt.titre)}</p>${photo}
+    <ul class="pts2">${pt.points.map(x => `<li><button class="pt-btn${x.crit ? " crit" : ""}"${x.a && pt.video.url ? ` data-act="clip" data-keys="${key}" data-part="${card.n}" data-t0="${x.a[0]}" data-t1="${x.a[1]}"` : ""}><span class="pt-ic">${I[x.ic] || I.tick}</span><span class="pt-tx">${x.crit ? "<small>Important</small>" : ""}${md(x.t)}</span><span class="pt-play">${x.a && pt.video.url ? I.play : ""}</span></button></li>`).join("")}</ul>
+    ${clips ? `<p class="pt-hint">Touche un point pour revoir ce passage de la vidéo.</p>` : ""}`;
+  }
+  if(card.t === "fin"){
+    const done = !!S.m[key];
+    return `<span class="cv-k">Fin du module</span>
+    <p class="cv-big">${done ? "Module validé" : "Presque fini"}</p>
+    <p class="cv-obj">L'essentiel, partie par partie :</p>
+    <ul class="cv-recap">${m.parties.map((pt, n) => { const c = pt.points.find(x => x.crit); return `<li><b>${n + 1}. ${esc(pt.titre)}</b>${c ? `<span>${md(c.t)}</span>` : ""}</li>`; }).join("")}</ul>
+    <button class="pill pill-out" data-act="to-fiche">${I.badge}Revoir la check-list</button>`;
   }
   if(card.t === "ev") return `<span class="cv-k cv-k-red">À éviter</span><ul class="cv-list ev">${m.eviter.map(t => `<li>${md(t)}</li>`).join("")}</ul>`;
   if(card.t === "si") return `<span class="cv-k">Et si…</span><ul class="cv-list si">${m.si.map(([a, b]) => `<li><b>${md(a)}</b><span>${md(b)}</span></li>`).join("")}</ul>`;
@@ -1687,15 +1774,23 @@ function renderModule(p, i, consult, st, startAt){
   cardPos[key] = c;
   const card = cards[c], isQ = card.t === "q", last = c === cards.length - 1;
   const answered = isQ && (quizOk(key, card.n) || quizLocked(key));
-  const segs = cards.map((_, k) => `<i class="${k < c ? "d" : k === c ? "c" : ""}"></i>`).join("");
+  const seg = k => `<i class="${k < c ? "d" : k === c ? "c" : ""}"></i>`;
+  let segs, label = `${c + 1}/${cards.length}`;
+  if(m.parties){
+    const gid = x => x.t === "intro" ? "i" : (x.t === "pvid" || x.t === "pret") ? "p" + x.n : "e";
+    const groups = [];
+    cards.forEach((x, k) => { const g = gid(x); if(!groups.length || groups[groups.length - 1].g !== g) groups.push({g, ks:[]}); groups[groups.length - 1].ks.push(k); });
+    segs = groups.map(G => `<span class="sg" style="flex:${G.ks.length}">${G.ks.map(seg).join("")}</span>`).join("");
+    label = card.t === "intro" ? "Intro" : (card.t === "pvid" || card.t === "pret") ? `Partie ${card.n + 1}/${m.parties.length}` : card.t === "q" ? `Question ${card.n + 1}/${m.quiz.length}` : card.t === "fin" ? "Fin" : "Et si…";
+  } else segs = cards.map((_, k) => seg(k)).join("");
   const back = `<button class="cv-back" data-act="card-prev" aria-label="Carte précédente"${c === 0 ? " disabled" : ""}>${I.back}</button>`;
   let foot;
   if(isQ && !quizOk(key, card.n)) foot = back + `<span class="cv-hint">${quizLocked(key) ? "Regarde d'abord la vidéo" : "Choisis une réponse"}</span>`;
   else if(last) foot = back + `<a class="pill" href="#${p.id}">${done ? "Terminer" : "Retour au poste"} ${I.arrow}</a>`;
   else foot = back + `<button class="pill" data-act="card-next">${cards[c + 1].t === "q" && !isQ ? "Passer aux questions" : "Continuer"} ${I.arrow}</button>`;
   app.innerHTML = `<div class="cv">
-    <div class="cv-top"><a class="cv-x" href="#${p.id}" aria-label="Fermer le module">${I.x}</a><span class="cv-t">${esc(m.titre)}</span><span class="cv-n">${c + 1}/${cards.length}</span></div>
-    <div class="cv-segs" aria-hidden="true">${segs}</div>
+    <div class="cv-top"><a class="cv-x" href="#${p.id}" aria-label="Fermer le module">${I.x}</a><span class="cv-t">${esc(m.titre)}</span><span class="cv-n">${label}</span></div>
+    <div class="cv-segs${m.parties ? " g" : ""}" aria-hidden="true">${segs}</div>
     <div class="cv-zone${isQ ? " is-q" : ""}" id="cvzone" data-p="${p.id}" data-i="${i}" data-q="${isQ && !answered ? 1 : 0}">
       <div class="cv-card${isQ ? " q" : ""}">${cardBody(p, i, m, card, key)}</div>
     </div>
@@ -1771,7 +1866,9 @@ function renderResults(){
     }
     const {mo, keys} = nowSuggestions();
     const recent = (S.recent || []).filter(k => !keys.includes(k)).map(k => { const [pid, i] = k.split("."); const p = byId[pid]; return p && p.modules[+i] ? {p, i:+i} : null; }).filter(Boolean).slice(0, 3);
-    box.innerHTML = `<h2 class="lh">Maintenant · ${mo.nom}</h2>
+    box.innerHTML = `<h2 class="lh">Situations fréquentes</h2>
+      <div class="chips sit">${SITUATIONS.map(t => `<button class="qchip" data-act="quick" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+      <h2 class="lh">Maintenant · ${mo.nom}</h2>
       <div class="lines">${keys.map(fiche).map(({p, i}) => lineFiche(p, i, esc(pnom(p)))).join("")}</div>
       ${recent.length ? `<h2 class="lh">Récent</h2><div class="lines">${recent.map(({p, i}) => lineFiche(p, i, esc(pnom(p)))).join("")}</div>` : ""}
       <h2 class="lh">Par poste de travail</h2>
@@ -1882,7 +1979,8 @@ const ST = {list:[], idx:0, after:null, muted:true, raf:0, t0:0, acc:0, paused:f
 const storyEl = document.getElementById("story");
 storyEl.querySelector('[data-st-act="close"]').innerHTML = I.x;
 storyEl.querySelector('[data-st-act="up"]').innerHTML = I.up + "Check-list";
-function openStory(keys, start, after, gesture, part){
+function openStory(keys, start, after, gesture, part, clip){
+  ST.clip = clip || null;
   ST.list = keys.flatMap(k => { const f = fiche(k); return f.m.videos ? f.m.videos.map((v, n) => Object.assign({}, f, {v, part:n, parts:f.m.videos.length})).filter(e => part == null || e.part === part) : [Object.assign({}, f, {v:f.m.video})]; });
   ST.idx = start || 0; ST.after = after || null; ST.muted = !gesture;
   storyEl.querySelector(".story-bars").innerHTML = ST.list.map(() => "<span><i></i></span>").join("");
@@ -1905,11 +2003,23 @@ function playCurrent(){
   const media = storyEl.querySelector(".story-media"), snd = storyEl.querySelector(".story-snd");
   ST.paused = false; ST.acc = 0; ST.timed = false; setBars(0);
   if(isFile(v.url)){
-    media.innerHTML = `<video playsinline preload="auto"></video>`;
+    media.innerHTML = `<video playsinline preload="auto"${v.poster ? ` poster="${esc(v.poster)}"` : ""}></video>`;
     const vid = ST.video = media.firstElementChild;
     vid.src = v.url; vid.muted = ST.muted;
-    vid.addEventListener("timeupdate", () => { if(vid.duration) setBars(vid.currentTime / vid.duration); });
-    vid.addEventListener("ended", () => { markSeen(); nextStory(); });
+    const clip = ST.clip;
+    if(clip){
+      /* Extrait : on joue seulement le passage du point touché, puis on ferme */
+      storyEl.querySelector(".story-s").textContent = `Extrait · ${v.titre || pnom(p)}`;
+      vid.addEventListener("loadedmetadata", () => { try{ vid.currentTime = clip[0]; }catch(err){} }, {once:true});
+      vid.addEventListener("timeupdate", () => {
+        setBars(Math.max(0, Math.min(1, (vid.currentTime - clip[0]) / (clip[1] - clip[0]))));
+        if(vid.currentTime >= clip[1]){ vid.pause(); closeStory(false); }
+      });
+      vid.addEventListener("ended", () => closeStory(false));
+    } else {
+      vid.addEventListener("timeupdate", () => { if(vid.duration) setBars(vid.currentTime / vid.duration); });
+      vid.addEventListener("ended", () => { markSeen(); nextStory(); });
+    }
     vid.play().catch(() => { vid.muted = ST.muted = true; snd.innerHTML = I.mute; vid.play().catch(() => {}); });
     snd.hidden = false; snd.innerHTML = ST.muted ? I.mute : I.sound;
     return;
@@ -2180,6 +2290,14 @@ app.addEventListener("click", e => {
   }
   if(act === "print"){ window.print(); }
   if(act === "story"){ openStory(b.dataset.keys.split(","), 0, afterStory, true, b.dataset.part != null ? +b.dataset.part : null); }
+  if(act === "clip"){ openStory([b.dataset.keys], 0, null, true, +b.dataset.part, [+b.dataset.t0, +b.dataset.t1]); }
+  if(act === "to-fiche"){
+    /* Fin du module → la check-list « Revoir » du même module */
+    const z = document.getElementById("cvzone");
+    const h = z ? `#${z.dataset.p}-m${+z.dataset.i + 1}` : location.hash;
+    ctxRevoir = true; ctxStation = null;
+    if(location.hash !== h) location.hash = h; else { route(); window.scrollTo(0, 0); }
+  }
   if(act === "photo"){ openPhoto(b.dataset.src, b.dataset.a); }
   if(act === "sugg"){
     lastQuery = lastQuery.replace(/\S*$/, b.dataset.q);
@@ -2226,7 +2344,9 @@ app.addEventListener("click", e => {
         /* Module validé : retour automatique à la liste des étapes */
         const all = p.modules.every((_, k) => S.m[pid + "." + k]);
         toast(all ? "Tous les modules sont validés" : "Module validé");
-        location.hash = pid;
+        const cs = moduleCards(p.modules[idx]);
+        if(cs[cs.length - 1].t === "fin") moveCard(1); /* gabarit en parties : écran de fin */
+        else location.hash = pid;
       } else moveCard(1);
     }, 700);
   }
@@ -2288,6 +2408,11 @@ document.addEventListener("keydown", e => {
 
 route();
 firstRoute = false;
+
+/* Hors ligne : l'app, les vidéos et les photos restent sur le téléphone après la première ouverture */
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 
 </script>
 </body>

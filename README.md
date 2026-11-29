@@ -15,6 +15,23 @@ En ligne : https://dp-interne.netlify.app/
 2. Dans `index.html`, bloc `CONTENU`, renseigner `video.url` avec le chemin, par exemple `videos/ma-video.mp4`. Pour un module en plusieurs parties, utiliser `parties:[...]` : chaque partie a sa vidéo et son écran « À retenir ».
 3. Pousser sur `main` : Netlify remet le site en ligne tout seul.
 
+## Modèle de module (à suivre pour tous les modules)
+
+Parcours en formation : **ouverture → (vidéo → « À retenir ») × parties → Et si… → questions → fin**.
+
+- `objectif` : une phrase, affichée sur l'écran d'ouverture.
+- `parties` : 2 à 4 parties. Chaque partie a une vidéo de 45 s maximum (`video` avec `poster`, l'image d'aperçu), 3 à 5 `points`, et si possible une vraie `photo` du magasin.
+- Chaque point : `{t, ic, a, crit}`
+  - `t` : une seule action, qui commence par un verbe, 60 caractères maximum ;
+  - `ic` : le pictogramme (liste `I` dans `index.html`) ;
+  - `a` : `[début, fin]` en secondes, le passage rejoué quand on touche le point ;
+  - `crit: true` : le point important de la partie (un seul), affiché en rouge et repris sur l'écran de fin.
+- Les miniatures vont dans `videos/posters/`, les photos dans `photos/`.
+
+## Hors ligne
+
+`sw.js` garde l'app, les photos et les vidéos sur le téléphone après la première ouverture. La page est toujours rechargée depuis Internet quand il y a du réseau, donc les mises à jour arrivent tout de suite. Si tu remplaces une vidéo ou une photo **sans changer son nom**, augmente le numéro `CACHE` en haut de `sw.js`.
+
 ## Vidéos en ligne
 
 | Module | Fichier | Durée |
