@@ -481,6 +481,16 @@ a.stp-row:active{background:var(--soft);border-radius:12px}
 .cv-foot .pill{flex:1;min-height:54px;font-size:16.5px}
 .cv-hint{flex:1;text-align:center;font-size:14.5px;font-weight:700;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.cv-card{animation:none}}
+/* Module en parties : écran « À retenir » groupé, et parties dans les fiches */
+.cv-part{margin:-6px 0 0;font-size:clamp(22px,6.4vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.cv-list.pts{gap:12px}
+.cv-list.pts li{position:relative;padding-left:24px;font-size:18px;line-height:1.3}
+.cv-list.pts li::before{content:"";position:absolute;left:4px;top:.5em;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.cv-photo.sm{max-height:24vh}
+.part-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 2px}
+.part-h b{font-size:16.5px;font-weight:800;line-height:1.25}
+.vmini{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;background:var(--blue-soft);color:var(--blue-deep);font:inherit;font-size:13.5px;font-weight:700;padding:7px 12px;cursor:pointer}
+.vmini svg{width:13px;height:13px}
 
 /* Postes de travail et QR codes */
 .st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -546,7 +556,8 @@ a.st-vid:active .st-play{transform:scale(.94)}
 /* ====== CONTENU — à modifier ici ======
    [[texte]] = passage surligné, à compléter par Chris.
    video.url : chemin d'un fichier vidéo vertical .mp4 déposé avec l'app (ex. "videos/four.mp4") → lecture plein écran.
-   videos : (facultatif) plusieurs vidéos pour un même module, jouées à la suite en plein écran. video garde la durée totale.
+   parties : (facultatif) module en plusieurs parties. Chaque partie = { titre, video, retenir, photo } :
+             en formation, une vidéo puis un écran « À retenir » par partie. video (du module) garde la durée totale.
                Un lien YouTube ou Drive marche aussi, mais s'ouvre à part.
    photos : numéro de l'étape (en partant de 0) → a = ce qu'il faut photographier, src = chemin de la photo (ex. "photos/four-1.jpg").
    quiz : 2 ou 3 questions par module. ok = la bonne réponse, ko = deux mauvaises réponses (l'ordre est mélangé tout seul).
@@ -664,27 +675,39 @@ const DATA = [
   ],
   modules:[
     { titre:"Avant de partir",
-      video:{film:"3 vidéos : la borne de départ, vérifier la commande, le sac et le départ.", duree:"1 min 51", url:"videos/livreur-depart-1-borne.mp4"},
-      videos:[
-        {titre:"La borne de départ", film:"Sur la borne : choisir ses commandes et son nom, vérifier l'itinéraire, « Sortir » puis « Terminer ».", duree:"29 s", url:"videos/livreur-depart-1-borne.mp4"},
-        {titre:"Vérifier la commande", film:"Adresse et GPS, pizzas et extras, huiles piquantes et flyer, payé ou pas.", duree:"46 s", url:"videos/livreur-depart-2-commande.mp4"},
-        {titre:"Le sac et le départ", film:"Pizzas et ticket dans le sac isotherme, boisson et cookie à part, puis « Départ ! ».", duree:"36 s", url:"videos/livreur-depart-3-sac.mp4"}
+      video:{film:"3 vidéos courtes : la borne de départ, vérifier la commande, le sac et le départ.", duree:"1 min 51", url:"videos/livreur-depart-1-borne.mp4"},
+      parties:[
+        { titre:"La borne de départ",
+          video:{film:"Sur la borne : choisir ses commandes et son nom, vérifier l'itinéraire, « Sortir » puis « Terminer ».", duree:"29 s", url:"videos/livreur-depart-1-borne.mp4"},
+          retenir:[
+            "Touche tes commandes dans la liste de gauche",
+            "Choisis ton nom dans « Sélectionner un livreur »",
+            "Vérifie l'itinéraire : ordre des arrêts, temps, distance",
+            "Appuie sur « Sortir »",
+            "Synthèse : lis les remarques en rouge, puis « Terminer »"
+          ]
+        },
+        { titre:"Vérifier la commande",
+          video:{film:"Adresse et GPS, pizzas et extras, huiles piquantes et flyer, payé ou pas.", duree:"46 s", url:"videos/livreur-depart-2-commande.mp4"},
+          retenir:[
+            "Lis l'adresse et la note. Rue inconnue : GPS",
+            "Ouvre les boîtes : pizzas et extras = ticket",
+            "Huiles piquantes sur le côté des boîtes",
+            "Un flyer à chaque commande",
+            "« Payé » en haut du ticket ? Sinon, appelle le client"
+          ]
+        },
+        { titre:"Le sac et le départ",
+          video:{film:"Pizzas et ticket dans le sac isotherme, boisson et cookie à part, puis « Départ ! ».", duree:"36 s", url:"videos/livreur-depart-3-sac.mp4"},
+          retenir:[
+            "Pizzas dans le sac isotherme, ticket dans la pochette transparente",
+            "Regarde le ticket : boissons ? cookies ?",
+            "Boisson et cookie à part : sac bandoulière ou sur le sac",
+            "Crie « Départ ! » et pars"
+          ],
+          photo:{a:"Sac isotherme fermé, ticket dans la pochette transparente", src:"photos/livreur-depart-sac.jpg"}
+        }
       ],
-      retenir:[
-        "Borne : touche tes commandes, puis ton nom",
-        "Vérifie l'itinéraire, puis appuie sur « Sortir »",
-        "Synthèse : lis les remarques en rouge, puis « Terminer »",
-        "Lis l'adresse et la note. Rue inconnue : GPS",
-        "Ouvre les boîtes : pizzas et extras = ticket",
-        "Huiles piquantes sur le côté des boîtes + un flyer à chaque commande",
-        "« Payé » en haut du ticket ? Sinon, appelle le client",
-        "Pizzas dans le sac isotherme, ticket dans la pochette transparente",
-        "Boisson et cookie à part : sac bandoulière ou sur le sac",
-        "Crie « Départ ! » et pars"
-      ],
-      photos:{
-        7:{a:"Sac isotherme fermé, ticket dans la pochette transparente", src:""}
-      },
       si:[
         ["Pas payé", "Appeler le client : Bancontact ou cash ?"],
         ["Il paie en Bancontact", "Prendre le terminal avec soi"],
@@ -1065,6 +1088,16 @@ const DATA = [
   ]
 }
 ];
+
+/* Modules en plusieurs parties : on en déduit la liste complète « à retenir », les vidéos et les photos */
+DATA.forEach(p => p.modules.forEach(m => {
+  if(!m.parties) return;
+  m.retenir = m.parties.flatMap(pt => pt.retenir);
+  m.videos = m.parties.map(pt => Object.assign({titre: pt.titre}, pt.video));
+  m.photos = {};
+  let off = 0;
+  m.parties.forEach(pt => { if(pt.photo) m.photos[off] = pt.photo; off += pt.retenir.length; });
+}));
 
 /* ====== Mots-clés pour « Revoir » (en plus du titre et du contenu de chaque fiche) ====== */
 const MOTS = {
@@ -1567,10 +1600,16 @@ function addRecent(key){ S.recent = [key, ...(S.recent || []).filter(x => x !== 
 function ficheBody(p, i, m, key, withHead){
   const L = liveState(key);
   const total = m.retenir.length, cnt = m.retenir.filter((_,k) => L.d[k]).length;
-  return `${videoBtn(m.video, key, m.videos ? m.videos.length : 1)}
+  const li = (t, k) => `<li><label class="check" for="l-${p.id}-${i}-${k}"><input type="checkbox" id="l-${p.id}-${i}-${k}" data-k="live" data-key="${key}" data-idx="${k}"${L.d[k] ? " checked" : ""}><span>${md(t)}</span></label>${thumb(m, k)}</li>`;
+  let off = 0;
+  const lists = m.parties
+    ? m.parties.map((pt, n) => { const s0 = off; off += pt.retenir.length;
+        return `<div class="part-h"><b>${n + 1}. ${esc(pt.titre)}</b><button class="vmini" data-act="story" data-keys="${key}" data-part="${n}">${I.play}${pt.video.duree}</button></div><ul class="tasks">${pt.retenir.map((t, k) => li(t, s0 + k)).join("")}</ul>`; }).join("")
+    : `<ul class="tasks">${m.retenir.map(li).join("")}</ul>`;
+  return `${m.parties ? "" : videoBtn(m.video, key, 1)}
     <section class="fsec" data-live="${key}">
       ${withHead ? `<div class="fsec-h"><h2>À faire</h2><span class="lcount${cnt === total ? " all" : ""}" data-count="${key}">${countHtml(cnt, total)}</span></div>` : ""}
-      <ul class="tasks">${m.retenir.map((t,k) => `<li><label class="check" for="l-${p.id}-${i}-${k}"><input type="checkbox" id="l-${p.id}-${i}-${k}" data-k="live" data-key="${key}" data-idx="${k}"${L.d[k] ? " checked" : ""}><span>${md(t)}</span></label>${thumb(m, k)}</li>`).join("")}</ul>
+      ${lists}
       <button class="link lreset" data-reset="${key}" data-act="live-reset" data-key="${key}"${cnt ? "" : " hidden"}>Recommencer</button>
     </section>
     ${m.eviter ? `<section class="fsec"><h2>À éviter</h2><ul class="donts">${m.eviter.map(t => `<li>${md(t)}</li>`).join("")}</ul></section>` : ""}
@@ -1595,8 +1634,9 @@ const quizLocked = key => isFile(fiche(key).m.video.url) && !S.seen[key] && !S.m
    On touche la carte (ou « Continuer ») pour avancer, le côté gauche pour revenir. */
 const cardPos = {};
 function moduleCards(m){
-  const cards = [{t:"video"}];
-  m.retenir.forEach((_, k) => cards.push({t:"pt", k}));
+  const cards = m.parties
+    ? m.parties.flatMap((_, n) => [{t:"pvid", n}, {t:"pret", n}])
+    : [{t:"video"}, ...m.retenir.map((_, k) => ({t:"pt", k}))];
   if(m.eviter) cards.push({t:"ev"});
   if(m.si) cards.push({t:"si"});
   m.quiz.forEach((_, n) => cards.push({t:"q", n}));
@@ -1613,6 +1653,17 @@ function cardBody(p, i, m, card, key){
     const ph = m.photos && m.photos[card.k];
     const photo = !ph ? "" : `<button class="cv-photo${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
     return `<span class="cv-k">À retenir · ${card.k + 1}/${nPts}</span>${photo}<p class="cv-big">${md(m.retenir[card.k])}</p>`;
+  }
+  if(card.t === "pvid"){
+    const pt = m.parties[card.n];
+    return `<span class="cv-k">Vidéo ${card.n + 1}/${m.parties.length} · ${pt.video.duree}</span>
+    <button class="cv-vid" data-act="story" data-keys="${key}" data-part="${card.n}" aria-label="Regarder la vidéo"><span>${I.play}</span></button>
+    <p class="cv-film"><b>${esc(pt.titre)}</b>${pt.video.url ? " · touche la vidéo pour la regarder." : ` · vidéo à filmer : ${md(pt.video.film)}`}</p>`;
+  }
+  if(card.t === "pret"){
+    const pt = m.parties[card.n], ph = pt.photo;
+    const photo = !ph ? "" : `<button class="cv-photo sm${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
+    return `<span class="cv-k">À retenir · ${card.n + 1}/${m.parties.length}</span><p class="cv-part">${esc(pt.titre)}</p>${photo}<ul class="cv-list pts">${pt.retenir.map(t => `<li>${md(t)}</li>`).join("")}</ul>`;
   }
   if(card.t === "ev") return `<span class="cv-k cv-k-red">À éviter</span><ul class="cv-list ev">${m.eviter.map(t => `<li>${md(t)}</li>`).join("")}</ul>`;
   if(card.t === "si") return `<span class="cv-k">Et si…</span><ul class="cv-list si">${m.si.map(([a, b]) => `<li><b>${md(a)}</b><span>${md(b)}</span></li>`).join("")}</ul>`;
@@ -1756,7 +1807,7 @@ function renderStation(st){
   const filmed = list.some(({m}) => m.video.url);
   app.innerHTML = topbar("#revoir", "Revoir", "") + `<main class="wrap">
     <header class="fhead"><small>Poste de travail</small><h1>${st.nom}</h1></header>
-    <button class="vbtn${filmed ? "" : " off"}" data-act="story" data-keys="${st.fiches.join(",")}">${I.play}${filmed ? "Voir les vidéos du poste" : "Vidéos à filmer"} · ${list.length}</button>
+    <button class="vbtn${filmed ? "" : " off"}" data-act="story" data-keys="${st.fiches.join(",")}">${I.play}${filmed ? "Voir les vidéos du poste" : "Vidéos à filmer"} · ${list.reduce((n, {m}) => n + (m.videos ? m.videos.length : 1), 0)}</button>
     <div class="acc" style="margin-top:16px">${list.map(({p, i, m}) => {
       const key = p.id + "." + i, L = liveState(key), total = m.retenir.length, cnt = m.retenir.filter((_,k) => L.d[k]).length;
       return `<details class="acc-i" name="poste" data-acc="${key}">
@@ -1831,8 +1882,8 @@ const ST = {list:[], idx:0, after:null, muted:true, raf:0, t0:0, acc:0, paused:f
 const storyEl = document.getElementById("story");
 storyEl.querySelector('[data-st-act="close"]').innerHTML = I.x;
 storyEl.querySelector('[data-st-act="up"]').innerHTML = I.up + "Check-list";
-function openStory(keys, start, after, gesture){
-  ST.list = keys.flatMap(k => { const f = fiche(k); return f.m.videos ? f.m.videos.map((v, n) => Object.assign({}, f, {v, part:n, parts:f.m.videos.length})) : [Object.assign({}, f, {v:f.m.video})]; });
+function openStory(keys, start, after, gesture, part){
+  ST.list = keys.flatMap(k => { const f = fiche(k); return f.m.videos ? f.m.videos.map((v, n) => Object.assign({}, f, {v, part:n, parts:f.m.videos.length})).filter(e => part == null || e.part === part) : [Object.assign({}, f, {v:f.m.video})]; });
   ST.idx = start || 0; ST.after = after || null; ST.muted = !gesture;
   storyEl.querySelector(".story-bars").innerHTML = ST.list.map(() => "<span><i></i></span>").join("");
   storyEl.hidden = false;
@@ -1908,6 +1959,8 @@ function closeStory(toList){
 }
 /* Après la vidéo : ouvrir la check-list correspondante */
 function afterStory(f){
+  const z = document.getElementById("cvzone");
+  if(z){ const pid = z.dataset.p, mi = +z.dataset.i, c = moduleCards(byId[pid].modules[mi])[cardPos[pid + "." + mi] || 0]; if(c && c.t === "pvid") moveCard(1); return; }
   const key = f.p.id + "." + f.i;
   const d = document.querySelector(`[data-acc="${key}"]`);
   if(d){ d.open = true; addRecent(key); d.scrollIntoView({block:"start"}); return; }
@@ -2126,7 +2179,7 @@ app.addEventListener("click", e => {
     if(act === "clear") q.focus();
   }
   if(act === "print"){ window.print(); }
-  if(act === "story"){ openStory(b.dataset.keys.split(","), 0, afterStory, true); }
+  if(act === "story"){ openStory(b.dataset.keys.split(","), 0, afterStory, true, b.dataset.part != null ? +b.dataset.part : null); }
   if(act === "photo"){ openPhoto(b.dataset.src, b.dataset.a); }
   if(act === "sugg"){
     lastQuery = lastQuery.replace(/\S*$/, b.dataset.q);

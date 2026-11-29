@@ -7,11 +7,12 @@ En ligne : https://dp-interne.netlify.app/
 
 - `index.html` : toute l'app (HTML, CSS et JS dans un seul fichier, sans build).
 - `videos/` : les vidéos de formation, en vertical (.mp4).
+- `photos/` : les photos des étapes (affichées dans les écrans « À retenir » et dans « Revoir »).
 
 ## Ajouter ou changer une vidéo
 
 1. Déposer le fichier `.mp4` dans `videos/`.
-2. Dans `index.html`, bloc `CONTENU`, renseigner `video.url` (ou `videos:[...]` pour plusieurs vidéos dans un même module) avec le chemin, par exemple `videos/ma-video.mp4`.
+2. Dans `index.html`, bloc `CONTENU`, renseigner `video.url` avec le chemin, par exemple `videos/ma-video.mp4`. Pour un module en plusieurs parties, utiliser `parties:[...]` : chaque partie a sa vidéo et son écran « À retenir ».
 3. Pousser sur `main` : Netlify remet le site en ligne tout seul.
 
 ## Vidéos en ligne
