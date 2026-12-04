@@ -32,7 +32,7 @@ Parcours en formation : **ouverture → (vidéo → « À retenir ») × parties
 
 ## Version test livreur
 
-- `livreur.html` : une version test avec seulement le poste Livreur et le module « Avant de partir » (avec J'ai compris, Premier jour et Validation du manager).
+- `livreur.html` : une version test avec seulement le poste Livreur et le module « Avant de partir » (puis « J'ai compris » et l'écran de fin qui renvoie vers « Revoir »).
 - Lien à envoyer aux livreurs : https://dp-interne.netlify.app/livreur.html
 - La progression y est séparée de l'app complète. Le QR code « Départ livreurs » imprimé depuis cette version ouvre la version test.
 - Ce fichier est généré à partir de `index.html` : après une modification de l'app, il faut le refaire.

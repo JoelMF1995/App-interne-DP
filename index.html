@@ -692,6 +692,16 @@ a.choice:not(.choice-main):active{transform:translateY(3px);box-shadow:0 1px 0 v
 .pt-btn.crit:active{box-shadow:0 1px 0 var(--rr-e)}
 .cv-x,.cv-back{background:#FFFFFF;border:2px solid var(--rn-b);box-shadow:0 3px 0 var(--rn-e)}
 .cv-back:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--rn-e)}
+
+/* ===== Fin de formation ===== */
+.fin{display:grid;justify-items:center;text-align:center;padding-top:28px}
+.fin .vbadge{background:var(--blue);color:var(--on)}
+.fin .page-h{margin:16px 0 4px}
+.fin .lede{margin:0 auto 20px}
+.fin-revoir{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:#FFFFFF;border:2px solid var(--rb-b);border-radius:18px;padding:14px;margin:0 0 18px}
+.fin-revoir .ic{background:var(--blue-soft);border-radius:14px}
+.fin-revoir p{margin:0;font-size:15.5px;line-height:1.45}
+.fin-home{display:block;text-align:center;margin-top:12px}
 </style>
 </head>
 <body>
@@ -1406,6 +1416,7 @@ function load(){
       const o = Object.assign(d, JSON.parse(raw));
       if(!Array.isArray(o.postes)) o.postes = [];
       if(o.poste && !o.postes.length) o.postes = [o.poste]; /* ancienne version : un seul poste */
+      Object.keys(o.v || {}).forEach(k => { o.ok[k] = true; }); /* ancienne version : validation du manager */
       delete o.poste;
       return o;
     }
@@ -1430,24 +1441,20 @@ function stepList(p){
     st.push({kind:"mod", i, title:m.titre, done, href:`#${p.id}-m${i+1}`, sub: done ? "Validé" : `${m.videos ? m.videos.length + " vidéos ·" : "Vidéo"} ${m.video.duree} · ${m.quiz.length} questions`});
   });
   st.push({kind:"ok", title:"J'ai compris", done:!!S.ok[p.id], sub: S.ok[p.id] ? "Confirmé" : "Tu confirmes que le poste est clair"});
-  const j = p.jour1.filter((_, k) => S.c[p.id + "." + k]).length;
-  st.push({kind:"j1", title:"Premier jour", j, done: j === p.jour1.length, href:`#${p.id}-jour1`, sub: j === p.jour1.length ? "Fait" : `Sur place, avec ton manager · ${j}/${p.jour1.length}`});
-  const v = S.v[p.id];
-  st.push({kind:"val", title:"Validation du manager", done:!!v, href:`#${p.id}-valid`, sub: v ? `Validé le ${esc(v.date)} par ${esc(v.par)}` : "Ton manager vérifie avec toi"});
   const cur = st.findIndex(x => !x.done);
-  st.forEach((x, k) => { x.state = x.done ? "done" : k === cur ? "cur" : (x.kind === "j1" ? "open" : "locked"); });
+  st.forEach((x, k) => { x.state = x.done ? "done" : k === cur ? "cur" : "locked"; });
   return st;
 }
 function stats(p){
   const st = stepList(p), done = st.filter(x => x.done).length;
-  return {done, total: st.length, pct: Math.round(done / st.length * 100), v: S.v[p.id] ? 1 : 0};
+  return {done, total: st.length, pct: Math.round(done / st.length * 100), v: S.ok[p.id] ? 1 : 0};
 }
 /* Le parcours à mettre en avant dans la carte « Prochaine étape » */
 function focus(){
-  const list = [byId.bienvenue, ...myPostes()].filter(p => !S.v[p.id]);
+  const list = [byId.bienvenue, ...myPostes()].filter(p => !S.ok[p.id]);
   if(!list.length) return S.postes.length ? null : "choose";
   const cur = p => stepList(p).find(x => x.state === "cur");
-  return list.find(p => ["mod", "ok"].includes(cur(p).kind)) || list.find(p => cur(p).kind === "j1") || list[0];
+  return list.find(p => ["mod", "ok"].includes(cur(p).kind)) || list[0];
 }
 function nextStep(p){
   const st = stepList(p), k = st.findIndex(x => x.state === "cur"), x = st[k];
@@ -1611,8 +1618,8 @@ function topbar(href, label, right){
   return `<div class="top"><div class="top-in"><a class="back" href="${href}">${I.back}${label}</a><span class="top-r">${right || ""}</span></div></div>`;
 }
 function rowHtml(p, showMine){
-  const s = stats(p), v = S.v[p.id];
-  const chip = v ? '<span class="chip chip-ok">Validé</span>' : (showMine && isMine(p.id) ? '<span class="chip chip-me">Mon poste</span>' : "");
+  const s = stats(p), v = S.ok[p.id];
+  const chip = v ? '<span class="chip chip-ok">Terminé</span>' : (showMine && isMine(p.id) ? '<span class="chip chip-me">Mon poste</span>' : "");
   const second = (s.done > 0 && !v)
     ? `<span class="mini"><span class="bar"><span style="width:${s.pct}%"></span></span><span class="count">${s.done}/${s.total}</span></span>`
     : `<span class="row-s">${p.accroche}</span>`;
@@ -1646,17 +1653,18 @@ function renderHome(){
   const anyDone = DATA.some(p => stats(p).done > 0);
   let pct, small, strong, btn = "", inner;
   if(f === "choose"){
-    pct = 100; inner = I.tick; small = "Bienvenue validé"; strong = "Choisis tes postes pour continuer";
+    pct = 100; inner = I.tick; small = "Bienvenue terminé"; strong = "Choisis tes postes pour continuer";
     btn = `<a class="pill" href="#postes">Choisir ${I.arrow}</a>`;
   } else if(f === null){
-    pct = 100; inner = I.tick; small = "Formation"; strong = "Tout est validé. Bravo !";
+    pct = 100; inner = I.tick; small = "Formation terminée"; strong = "Un oubli ? Tout est dans Revoir.";
+    btn = `<a class="pill" href="#revoir">${I.search}Revoir</a>`;
   } else {
     const s = stats(f), n = nextStep(f);
     pct = s.pct; inner = pct + "%"; small = `${f.nom} · étape ${n.k} sur ${n.total}`; strong = n.title;
     btn = `<a class="pill" href="${n.href}">${s.done ? "Continuer" : "Commencer"} ${I.arrow}</a>`;
   }
   const C = 213.6;
-  const sub = f === null ? "Ta formation est validée." : (anyDone ? "On continue ta formation ?" : "Prêt pour ton premier shift ?");
+  const sub = f === null ? "Ta formation est terminée." : (anyDone ? "On continue ta formation ?" : "Prêt pour ton premier shift ?");
   const mine = myPostes();
   app.innerHTML = `<header class="homehead"><div class="homehead-in">
     <div class="hometop">${brand()}<a class="avatar" href="#profil" aria-label="Mon profil">${S.name ? esc(S.name.charAt(0).toUpperCase()) : I.person}</a></div>
@@ -1669,7 +1677,7 @@ function renderHome(){
     </div>
     <h2 class="h2">Ton parcours</h2>
     <div class="list">
-      ${[...(S.v.bienvenue ? [] : [byId.bienvenue]), ...mine].map(p => rowHtml(p)).join("")}
+      ${[...(S.ok.bienvenue ? [] : [byId.bienvenue]), ...mine].map(p => rowHtml(p)).join("")}
       ${mine.length
         ? `<a class="row row-edit" href="#postes"><span class="ic">${I.plus}</span><span><span class="row-t">Ajouter ou retirer un poste</span></span><span class="chev">${I.chev}</span></a>`
         : `<a class="row row-add" href="#postes"><span class="ic">${I.plus}</span><span><span class="row-t">Choisir mes postes</span><span class="row-s">Livreur, préparation, comptoir, manager</span></span><span class="chev">${I.chev}</span></a>`}
@@ -1714,7 +1722,23 @@ function renderPoste(p){
       ${!isB && !isMine(p.id) ? `<div class="mine"><button class="pill pill-out" data-act="mine" data-p="${p.id}">Ajouter à mes postes</button></div>` : ""}
     </header>
     <ol class="stepper">${st.map((x, k) => stepHtml(p, x, k)).join("")}</ol>
+    ${S.ok[p.id] ? `<div class="list" style="margin-top:16px"><a class="row" href="#revoir"><span class="ic">${I.search}</span><span><span class="row-t">Un oubli ? Va dans Revoir</span><span class="row-s">Toutes les fiches, vidéos et check-lists</span></span><span class="chev">${I.chev}</span></a></div>` : ""}
     ${!isB && isMine(p.id) ? `<button class="link" data-act="unmine" data-p="${p.id}" style="margin-top:22px">Retirer ce poste de mes postes</button>` : ""}
+  </main>${tabs("home")}`;
+}
+
+/* ====== Fin de la formation d'un poste ====== */
+function renderFin(p){
+  if(!S.ok[p.id]) return renderPoste(p);
+  app.innerHTML = topbar("#formation", "Formation", "") + `<main class="wrap">
+    <div class="fin">
+      <span class="vbadge pop">${I.tick}</span>
+      <h1 class="page-h">Formation terminée</h1>
+      <p class="lede">Bravo${S.name ? " " + esc(S.name) : ""} ! Tu as fini la formation ${esc(p.nom)}.</p>
+    </div>
+    <div class="fin-revoir"><span class="ic">${I.search}</span><p><b>Un oubli ? Va dans « Revoir ».</b> Tu y retrouves toutes les fiches, les vidéos et les check-lists, quand tu veux, même pendant ton shift.</p></div>
+    <a class="pill pill-block" href="#revoir">${I.search}Aller dans Revoir</a>
+    <a class="link fin-home" href="#formation">Retour à l'accueil</a>
   </main>${tabs("home")}`;
 }
 
@@ -2271,7 +2295,9 @@ function route(){
   }
   ctxRevoir = false;
   const sm = h.match(/^([a-z]+)-(jour1|valid)$/);
-  if(sm && byId[sm[1]]) return sm[2] === "jour1" ? renderJour1(byId[sm[1]]) : renderValid(byId[sm[1]]);
+  if(sm && byId[sm[1]]) return renderPoste(byId[sm[1]]); /* étapes supprimées : le manager suivra l'avancement depuis sa future plateforme */
+  const fm = h.match(/^([a-z]+)-fin$/);
+  if(fm && byId[fm[1]]) return renderFin(byId[fm[1]]);
   const isNew = !S.name && !S.skip;
   const qm = h.match(/^qr-([a-z]+)$/);
   if(qm){
@@ -2484,11 +2510,10 @@ app.addEventListener("click", e => {
   if(act === "card-next") moveCard(1);
   if(act === "card-prev") moveCard(-1);
   if(act === "compris"){
-    /* Poste compris : retour automatique à l'accueil Formation */
+    /* Poste compris : écran de fin, qui rappelle que tout reste dans « Revoir » */
     const p = byId[b.dataset.p];
     S.ok[p.id] = true; save();
-    toast(`${p.nom} : c'est compris`);
-    location.hash = "formation";
+    location.hash = p.id + "-fin";
   }
   if(act === "validate"){
     const p = byId[b.dataset.p];
