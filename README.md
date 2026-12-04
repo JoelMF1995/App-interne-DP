@@ -6,6 +6,8 @@ En ligne : https://dp-interne.netlify.app/
 ## Contenu du dépôt
 
 - `index.html` : toute l'app (HTML, CSS et JS dans un seul fichier, sans build).
+- `logo.png` : le logo, affiché en haut de l'app.
+- `fond.png` : le motif du fond (dessins et logo ton sur ton, gris très clair), façon WhatsApp.
 - `videos/` : les vidéos de formation, en vertical (.mp4).
 - `photos/` : les photos des étapes (affichées dans les écrans « À retenir » et dans « Revoir »).
 
@@ -27,6 +29,13 @@ Parcours en formation : **ouverture → (vidéo → « À retenir ») × parties
   - `a` : `[début, fin]` en secondes, le passage rejoué quand on touche le point ;
   - `crit: true` : le point important de la partie (un seul), affiché en rouge et repris sur l'écran de fin.
 - Les miniatures vont dans `videos/posters/`, les photos dans `photos/`.
+
+## Version test livreur
+
+- `livreur.html` : une version test avec seulement le poste Livreur et le module « Avant de partir » (avec J'ai compris, Premier jour et Validation du manager).
+- Lien à envoyer aux livreurs : https://dp-interne.netlify.app/livreur.html
+- La progression y est séparée de l'app complète. Le QR code « Départ livreurs » imprimé depuis cette version ouvre la version test.
+- Ce fichier est généré à partir de `index.html` : après une modification de l'app, il faut le refaire.
 
 ## Hors ligne
 
