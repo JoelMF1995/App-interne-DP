@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1729;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+#page{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 46%,#173459 0%,#0F213C 52%,#0A1628 100%)}
+#bgsvg{position:absolute;inset:0}
+#stage{position:absolute;left:40px;top:490px;width:1000px;height:920px;border-radius:40px;overflow:hidden;background:#D9E2EC;box-shadow:0 40px 100px rgba(0,0,0,.5);transform-origin:50% 50%}
+#scene{position:absolute;left:0;top:0;transform-origin:0 0}
+#dim{position:absolute;inset:0;background:#0F213C;opacity:0}
+.lay{position:absolute;left:0;top:0;width:1000px;height:920px}
+#tk{position:absolute;left:0;top:0;width:560px;height:860px;overflow:hidden;background:#FCFBF6;border-radius:6px;transform-origin:0 0;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#tkin{position:absolute;left:0;top:0;width:560px;height:860px;font-family:'DejaVu Sans Mono',monospace;color:#2A2A2A}
+.tl{position:absolute;left:34px;font-size:21px;white-space:pre;line-height:1}
+.tl.c{left:0;width:560px;text-align:center}
+.tl.r{left:auto;right:34px}
+.tl.b{font-weight:700;font-size:24px}
+.tdash{position:absolute;left:30px;width:500px;border-top:2px dashed #9a9a9a}
+.mk{position:absolute;background:#FFD27A;border-radius:6px;transform-origin:0 50%}
+.xpill{position:absolute;height:28px;padding:0 12px;border-radius:14px;background:#F08A24;color:#fff;font-family:'Inter';font-weight:800;font-size:15px;letter-spacing:1.2px;display:flex;align-items:center}
+.card{position:absolute;background:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card .t{font-size:30px;font-weight:800;color:#13233C;letter-spacing:-.5px}
+.card .s{font-size:24px;font-weight:600;color:#5B6B82;line-height:1.25}
+.ico{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.chip{display:inline-block;padding:8px 20px;border-radius:20px;font-weight:800;font-size:21px;letter-spacing:2px;color:#fff}
+.ring{position:absolute;border:5px solid #F08A24;border-radius:34px;box-shadow:0 0 24px rgba(240,138,36,.7);opacity:0;pointer-events:none}
+#shout{position:absolute;left:250px;top:70px;width:500px;height:200px;transform-origin:50% 100%}
+.hdr{position:absolute;left:0;top:150px;width:1080px;text-align:center}
+.pill{display:inline-block;padding:10px 24px;border-radius:40px;background:rgba(240,138,36,.16);color:#FFA24D;font-weight:800;font-size:26px;letter-spacing:4px}
+.ttl{color:#fff;font-weight:800;font-size:80px;letter-spacing:-1.5px;margin-top:26px;line-height:1.08}
+.ftr{position:absolute;left:80px;top:1476px;width:920px;text-align:center;color:#C5D3E8;font-size:41px;line-height:1.3;font-weight:500}
+.ftr b{color:#fff;font-weight:700}
+#prog{position:absolute;left:99px;top:1790px;width:882px;height:80px}
+.seg{position:absolute;top:0;width:210px;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.seg i{position:absolute;left:0;top:0;height:100%;width:0;background:#F08A24;border-radius:6px}
+.seglbl{position:absolute;top:26px;width:210px;text-align:center;font-size:24px;font-weight:600;color:rgba(255,255,255,.4)}
+.ilbl{position:absolute;left:0;width:1080px;text-align:center;top:690px;color:#FFA24D;font-weight:800;font-size:30px;letter-spacing:7px}
+.ittl{position:absolute;left:0;width:1080px;text-align:center;top:760px;color:#fff;font-weight:800;font-size:128px;letter-spacing:-3px;line-height:1.02}
+.isub{position:absolute;left:0;width:1080px;text-align:center;top:1056px;color:#C5D3E8;font-weight:500;font-size:44px}
+.olbl{position:absolute;left:0;width:1080px;text-align:center;top:470px;color:#FFA24D;font-weight:800;font-size:30px;letter-spacing:7px}
+.orow{position:absolute;left:90px;width:900px;height:110px;border-radius:24px;background:rgba(255,255,255,.07);display:flex;align-items:center;padding:0 30px;gap:28px;color:#fff;font-size:41px;font-weight:700;white-space:nowrap}
+.orow .n{width:66px;height:66px;border-radius:50%;background:#F08A24;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:none}
+.obye{position:absolute;left:0;width:1080px;text-align:center;top:1260px;color:#fff;font-weight:800;font-size:104px;letter-spacing:-2px}
+.obye span{color:#FFA24D}
+</style></head>
+<body>
+<div id="page">
+  <svg id="bgsvg" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <g id="bgstreets" opacity="0.06" stroke="#fff" fill="none"></g>
+    <g fill="none">
+      <path id="irPath" d="M120 1640 C 300 1520, 520 1420, 700 1360 S 990 1230, 985 1000 S 960 520, 900 330" stroke="#F08A24" stroke-width="10" stroke-linecap="round"/>
+      <g id="irStart"><circle cx="120" cy="1640" r="30" fill="#1D3557" stroke="#fff" stroke-width="6"/><path d="M106 1641 L120 1627 L134 1641 V1654 H106 Z" fill="#fff"/></g>
+      <g id="irEnd" transform="translate(900 330)"><circle r="30" fill="#F08A24" stroke="#fff" stroke-width="6"/><circle r="9" fill="#fff"/></g>
+    </g>
+  </svg>
+
+  <div class="ilbl" id="iL">FORMATION LIVREURS · ÉTAPE 3</div>
+  <div class="ittl" id="iT">Le sac et<br>le départ</div>
+  <div class="isub" id="iS">4 gestes avant de sortir</div>
+
+  <div class="hdr" id="h1"><div class="pill">GESTE 1 / 4</div><div class="ttl">Charge le sac</div></div>
+  <div class="hdr" id="h2"><div class="pill">GESTE 2 / 4</div><div class="ttl">Regarde les extras</div></div>
+  <div class="hdr" id="h3"><div class="pill">GESTE 3 / 4</div><div class="ttl">Mets-les à part</div></div>
+  <div class="hdr" id="h4"><div class="pill">GESTE 4 / 4</div><div class="ttl">Crie «&nbsp;Départ&nbsp;!&nbsp;»</div></div>
+
+  <div id="stage">
+    <svg id="scene" width="1300" height="920" viewBox="0 0 1300 920">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7EDF4"/><stop offset="1" stop-color="#CED8E3"/></linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E8EC"/><stop offset="1" stop-color="#A9B2BC"/></linearGradient>
+        <linearGradient id="steelD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA4AF"/><stop offset="1" stop-color="#6E7883"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDF0FF"/><stop offset="1" stop-color="#A9D2F2"/></linearGradient>
+        <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2E52"/><stop offset="1" stop-color="#3A5A8C"/></linearGradient>
+        <clipPath id="doorClip"><rect x="1070" y="170" width="170" height="690"/></clipPath>
+      </defs>
+      <rect width="1300" height="920" fill="url(#wall)"/>
+      <g id="tiles" stroke="#fff" stroke-opacity=".6" stroke-width="2"></g>
+      <!-- fridge -->
+      <g id="fridge">
+        <rect x="30" y="100" width="250" height="770" rx="10" fill="#C9302C"/>
+        <rect x="48" y="130" width="214" height="700" rx="6" fill="url(#glass)"/>
+        <g id="fridgeCans"></g>
+        <rect x="48" y="130" width="214" height="700" rx="6" fill="#fff" opacity=".12"/>
+        <path d="M60 140 L120 140 L70 820 L60 820 Z" fill="#fff" opacity=".18"/>
+        <rect x="244" y="380" width="10" height="160" rx="5" fill="#E8E8E8"/>
+        <rect id="fridgeGlow" x="40" y="120" width="230" height="720" rx="8" fill="none" stroke="#F08A24" stroke-width="8" opacity="0"/>
+      </g>
+      <!-- exit door -->
+      <g id="doorG">
+        <rect x="1060" y="160" width="190" height="710" fill="#B7C2CF"/>
+        <rect x="1070" y="170" width="170" height="690" fill="url(#night)"/>
+        <g clip-path="url(#doorClip)" opacity=".5"><circle cx="1200" cy="260" r="3" fill="#fff"/><circle cx="1110" cy="320" r="2" fill="#fff"/><rect x="1070" y="700" width="170" height="160" fill="#22324F"/></g>
+        <g id="doorPanel">
+          <rect x="1070" y="170" width="170" height="690" fill="#E9EEF3" stroke="#AEB9C6" stroke-width="3"/>
+          <rect x="1092" y="200" width="126" height="300" rx="6" fill="#9FC3E6" opacity=".8"/>
+          <rect x="1088" y="560" width="134" height="18" rx="9" fill="#8E99A6"/>
+        </g>
+        <rect x="1105" y="104" width="100" height="42" rx="6" fill="#1E9E55"/>
+        <path d="M1135 125 h40 m-12 -10 l12 10 l-12 10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <!-- table -->
+      <path d="M300 600 L1040 600 L1040 640 L300 640 Z" fill="url(#steel)"/>
+      <rect x="300" y="640" width="740" height="26" fill="url(#steelD)"/>
+      <rect x="320" y="666" width="18" height="210" fill="#A9B2BC"/><rect x="1004" y="666" width="18" height="210" fill="#A9B2BC"/>
+      <rect x="320" y="790" width="702" height="14" fill="#B8C0C9"/>
+      <!-- BAG -->
+      <g id="bagG">
+        <!-- interior (visible when lid opens) -->
+        <path d="M360 500 L900 500 L960 410 L420 410 Z" fill="#141619"/>
+        <!-- lid (behind boxes when open) -->
+        <g id="lid">
+          <g transform="matrix(1 0 -0.6667 1 60 380)">
+            <rect x="360" y="0" width="540" height="90" fill="#2B2F35"/>
+            <rect x="380" y="8" width="20" height="74" fill="#202328"/><rect x="860" y="8" width="20" height="74" fill="#202328"/>
+            <rect id="pocket" x="560" y="12" width="230" height="66" rx="6" fill="#9FB6CC" opacity=".35" stroke="#C9D6E3" stroke-width="2"/>
+            <g id="pocketTk" opacity="0"><rect x="572" y="18" width="120" height="54" rx="2" fill="#FCFBF6"/><g fill="#9a9a9a"><rect x="582" y="26" width="70" height="4"/><rect x="582" y="36" width="90" height="4"/><rect x="582" y="46" width="60" height="4"/><rect x="582" y="56" width="84" height="4"/></g></g>
+            <g id="pocketCan" opacity="0"><rect x="700" y="26" width="80" height="38" rx="8" fill="#F2B632"/><rect x="700" y="26" width="10" height="38" rx="3" fill="#C9C9C9"/><rect x="720" y="34" width="44" height="8" rx="4" fill="#fff" opacity=".7"/></g>
+            <g id="topCookie" opacity="0"><rect x="418" y="20" width="118" height="52" rx="8" fill="#F4E3C3" stroke="#C99A5B" stroke-width="3"/><circle cx="477" cy="46" r="17" fill="#C98A3E"/><circle cx="471" cy="41" r="3" fill="#5A3417"/><circle cx="482" cy="44" r="3" fill="#5A3417"/><circle cx="475" cy="52" r="3" fill="#5A3417"/></g>
+            <rect id="cookieRing" x="408" y="10" width="138" height="72" rx="10" fill="none" stroke="#F08A24" stroke-width="6" opacity="0"/>
+            <rect id="pocketRing" x="552" y="4" width="246" height="82" rx="10" fill="none" stroke="#F08A24" stroke-width="6" opacity="0"/>
+          </g>
+          <rect x="360" y="470" width="540" height="30" fill="#24272C"/>
+          <path d="M900 470 L960 380 L960 410 L900 500 Z" fill="#1B1D21"/>
+          <text x="400" y="492" font-family="Inter" font-weight="800" font-size="17" fill="#fff" opacity=".45" letter-spacing="3">SAC ISOTHERME</text>
+        </g>
+        <!-- items going in -->
+        <g id="boxesIn">
+          <rect x="420" y="0" width="420" height="38" fill="#3274B8"/><rect x="420" y="38" width="420" height="38" fill="#2C6CB0"/>
+          <line x1="420" y1="38" x2="840" y2="38" stroke="#1B4C82" stroke-width="2"/>
+          <text x="440" y="26" font-family="Inter" font-weight="800" font-size="18" fill="#fff" opacity=".9">25 cm</text>
+          <text x="440" y="64" font-family="Inter" font-weight="800" font-size="18" fill="#fff" opacity=".9">25 cm</text>
+        </g>
+        <g id="cookieIn" opacity="0">
+          <rect x="-50" y="-30" width="100" height="60" rx="8" fill="#F4E3C3" stroke="#C99A5B" stroke-width="3"/>
+          <circle cx="0" cy="0" r="20" fill="#C98A3E"/><circle cx="-7" cy="-6" r="3.5" fill="#5A3417"/><circle cx="6" cy="-2" r="3.5" fill="#5A3417"/><circle cx="-2" cy="8" r="3.5" fill="#5A3417"/>
+        </g>
+        <!-- body front -->
+        <rect x="360" y="500" width="540" height="102" fill="#2F3339"/>
+        <path d="M900 500 L960 410 L960 512 L900 602 Z" fill="#1F2226"/>
+        <rect x="430" y="500" width="22" height="102" fill="#24272C"/><rect x="808" y="500" width="22" height="102" fill="#24272C"/>
+      </g>
+      <!-- flying items -->
+      <g id="flyTk" opacity="0"><rect x="-35" y="-55" width="70" height="110" rx="3" fill="#FCFBF6" stroke="#d0ccc0" stroke-width="2"/><g fill="#9a9a9a"><rect x="-24" y="-42" width="40" height="4"/><rect x="-24" y="-32" width="48" height="4"/><rect x="-24" y="-20" width="34" height="4"/><rect x="-24" y="-8" width="46" height="4"/><rect x="-24" y="4" width="30" height="4"/><rect x="-24" y="16" width="44" height="4"/></g></g>
+      <g id="flyCan" opacity="0"><rect x="-22" y="-38" width="44" height="76" rx="9" fill="#F2B632"/><rect x="-22" y="-38" width="44" height="10" rx="4" fill="#CFCFCF"/><rect x="-14" y="-10" width="28" height="22" rx="4" fill="#fff" opacity=".7"/></g>
+    </svg>
+    <div id="dim"></div>
+
+    <!-- ticket -->
+    <div id="tk"><div id="tkin">
+      <div class="mk" id="mkC" style="left:20px;top:624px;width:520px;height:40px"></div>
+      <div class="mk" id="mkD" style="left:20px;top:666px;width:520px;height:40px"></div>
+      <div class="tl c b" style="top:30px;font-size:22px">MAGASIN UCCLE</div>
+      <div class="tl c" style="top:62px;font-size:17px;color:#666">Commande en ligne</div>
+      <div class="tl c" style="top:102px;font-size:34px;font-weight:700">Payé</div>
+      <div class="tl" style="top:166px">Type    : Delivery</div>
+      <div class="tl" style="top:200px">Client  : Martin D.</div>
+      <div class="tl" style="top:246px">Adresse de livraison :</div>
+      <div class="tl b" style="top:282px">12 RUE DES LILAS</div>
+      <div class="tl b" style="top:316px">1050 IXELLES</div>
+      <div class="tl" style="top:362px">Commande : 21</div>
+      <div class="tdash" style="top:482px"></div>
+      <div class="tl" style="top:504px;color:#777">PRODUIT</div><div class="tl r" style="top:504px;color:#777">PRIX</div>
+      <div class="tl" style="top:548px">1  10" Pepperoni</div><div class="tl r" style="top:548px">12,00</div>
+      <div class="tl" style="top:590px">1  10" Margherita</div><div class="tl r" style="top:590px">10,00</div>
+      <div class="tl b" style="top:632px;font-size:22px">1  Cookie</div><div class="tl r" style="top:632px">2,50</div>
+      <div class="tl b" style="top:674px;font-size:22px">1  Canette 33 cl</div><div class="tl r" style="top:674px">2,00</div>
+      <div class="xpill" id="xpC" style="left:200px;top:628px">À PRENDRE</div>
+      <div class="xpill" id="xpD" style="left:290px;top:670px">À PRENDRE</div>
+      <div class="tdash" style="top:718px"></div>
+      <div class="tl b" style="top:738px">TOTAL</div><div class="tl r b" style="top:738px">26,50</div>
+      <div class="tl" style="top:782px">Montant reçu : En ligne</div>
+      <div class="tl c" style="top:824px;font-size:16px;color:#777">Merci et à bientôt</div>
+    </div></div>
+
+    <!-- step 2 item cards -->
+    <div class="card" id="icC" style="left:60px;top:500px;width:420px;height:360px;text-align:center">
+      <div class="ico" style="width:170px;height:170px;margin:40px auto 0;background:#F8EEDC"><svg width="110" height="110" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#C98A3E"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#A86F2C" stroke-width="1"/><g fill="#5A3417"><circle cx="8.5" cy="9" r="1.4"/><circle cx="14.5" cy="8" r="1.3"/><circle cx="11.5" cy="13" r="1.4"/><circle cx="16" cy="14" r="1.2"/><circle cx="8" cy="15.5" r="1.2"/></g></svg></div>
+      <div class="t" style="margin-top:28px">1 Cookie</div>
+      <div class="s" style="margin-top:6px">À prendre</div>
+    </div>
+    <div class="card" id="icD" style="left:520px;top:500px;width:420px;height:360px;text-align:center">
+      <div class="ico" style="width:170px;height:170px;margin:40px auto 0;background:#FDF1D6"><svg width="100" height="100" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="#F2B632"/><rect x="7" y="2.5" width="10" height="2.6" rx="1.2" fill="#CFCFCF"/><rect x="8.6" y="9" width="6.8" height="5.4" rx="1" fill="#fff" opacity=".75"/></svg></div>
+      <div class="t" style="margin-top:28px">1 Canette</div>
+      <div class="s" style="margin-top:6px">À prendre au frigo</div>
+    </div>
+
+    <!-- step 3 diagram -->
+    <svg class="lay" id="con3" width="1000" height="920" viewBox="0 0 1000 920" fill="none" stroke="#F08A24" stroke-width="6" stroke-linecap="round">
+      <path id="c3a" d="M500 236 C 500 276, 260 266, 260 312"/>
+      <path id="c3b" d="M500 236 C 500 276, 740 266, 740 312"/>
+    </svg>
+    <div class="card" id="q3" style="left:120px;top:56px;width:760px;height:180px">
+      <div class="ico" style="position:absolute;left:36px;top:40px;width:100px;height:100px;background:#FDF1D6"><svg width="60" height="60" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.4" fill="#F2B632"/><rect x="7" y="2.5" width="10" height="2.6" rx="1.2" fill="#CFCFCF"/><rect x="8.6" y="9" width="6.8" height="5.4" rx="1" fill="#fff" opacity=".75"/></svg></div>
+      <div class="t" style="position:absolute;left:166px;top:46px;font-size:34px">Boisson ou cookie&nbsp;?</div>
+      <div class="s" style="position:absolute;left:166px;top:96px">Regarde la liste des produits</div>
+    </div>
+    <div class="card" id="d3a" style="left:40px;top:322px;width:440px;height:540px;text-align:center">
+      <div style="margin-top:34px"><span class="chip" style="background:#2DBE6C">NON</span></div>
+      <div class="ico" style="width:150px;height:150px;margin:30px auto 0;background:#E7EAEE"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#2F3339" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2" fill="#2F3339" fill-opacity=".12"/><path d="M8 9V6.5a4 4 0 0 1 8 0V9"/><path d="M3 13h18"/></svg></div>
+      <div class="t" style="margin-top:30px">Juste le sac<br>isotherme</div>
+      <div class="s" style="margin-top:12px">Pour les pizzas</div>
+    </div>
+    <div class="card" id="d3b" style="left:520px;top:322px;width:440px;height:540px;text-align:center">
+      <div style="margin-top:34px"><span class="chip" style="background:#F08A24">OUI</span></div>
+      <div class="ico" style="width:150px;height:150px;margin:30px auto 0;background:#FDF1D6"><svg width="110" height="110" viewBox="0 0 24 24"><rect x="3.5" y="3" width="8" height="16" rx="2" fill="#F2B632"/><rect x="3.5" y="3" width="8" height="2.2" rx="1" fill="#CFCFCF"/><rect x="4.8" y="8.5" width="5.4" height="4.4" rx=".8" fill="#fff" opacity=".75"/><circle cx="16.5" cy="15" r="5.5" fill="#C98A3E"/><g fill="#5A3417"><circle cx="14.8" cy="13.6" r=".9"/><circle cx="17.8" cy="13.2" r=".9"/><circle cx="16.4" cy="16.6" r=".9"/><circle cx="18.6" cy="16.2" r=".8"/></g></svg></div>
+      <div class="t" style="margin-top:30px">Mets-les<br>à part</div>
+      <div class="s" style="margin-top:12px">Sac bandoulière<br>ou sur le sac</div>
+      <div class="ring" id="d3bring" style="left:-10px;top:-10px;width:460px;height:560px"></div>
+    </div>
+
+    <!-- shout -->
+    <svg id="shout" viewBox="0 0 500 200">
+      <g stroke="#F08A24" stroke-width="9" stroke-linecap="round" id="shoutLines">
+        <path d="M30 70 L-10 50"/><path d="M24 110 L-16 116"/><path d="M470 70 L510 50"/><path d="M476 110 L516 116"/>
+      </g>
+      <path d="M40 20 H460 a24 24 0 0 1 24 24 V136 a24 24 0 0 1 -24 24 H200 L150 196 L156 160 H40 a24 24 0 0 1 -24 -24 V44 a24 24 0 0 1 24 -24Z" fill="#F08A24"/>
+      <text x="250" y="116" text-anchor="middle" font-family="Inter" font-weight="900" font-size="78" fill="#fff" letter-spacing="2">DÉPART&#160;!</text>
+    </svg>
+  </div>
+
+  <div class="ftr" id="f1">Glisse les pizzas dans le <b>sac isotherme</b>, puis le ticket dans la <b>pochette transparente</b>.</div>
+  <div class="ftr" id="f2">Regarde le ticket&nbsp;: y a-t-il <b>des boissons</b> ou <b>des cookies</b>&nbsp;?</div>
+  <div class="ftr" id="f3a">Ni boisson ni cookie&nbsp;: <b>juste le sac isotherme</b>. Sinon&nbsp;: <b>mets-les à part</b>.</div>
+  <div class="ftr" id="f3b">Boisson et cookie <b>jamais dans le sac isotherme</b>&nbsp;: sac bandoulière ou <b>sur le sac</b>.</div>
+  <div class="ftr" id="f4">Tout est prêt&nbsp;? Crie <b>«&nbsp;Départ&nbsp;!&nbsp;»</b> et pars livrer.</div>
+
+  <div id="prog">
+    <div class="seg" style="left:0"><i></i></div><div class="seg" style="left:224px"><i></i></div>
+    <div class="seg" style="left:448px"><i></i></div><div class="seg" style="left:672px"><i></i></div>
+    <div class="seglbl" style="left:0">Sac</div><div class="seglbl" style="left:224px">Extras</div>
+    <div class="seglbl" style="left:448px">Boisson</div><div class="seglbl" style="left:672px">Départ</div>
+  </div>
+
+  <div class="olbl" id="oL">EN RÉSUMÉ</div>
+  <div class="orow" id="o1" style="top:550px"><div class="n">1</div>Pizzas et ticket dans le sac</div>
+  <div class="orow" id="o2" style="top:680px"><div class="n">2</div>Regarde boissons et cookies</div>
+  <div class="orow" id="o3" style="top:810px"><div class="n">3</div>Boisson et cookie à part</div>
+  <div class="orow" id="o4" style="top:940px"><div class="n">4</div>Crie «&nbsp;Départ&nbsp;!&nbsp;» et pars</div>
+  <div class="obye" id="oB">Prudence<span>&nbsp;!</span></div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+(function(){const g=$('tiles');let d='';for(let y=40;y<600;y+=56){d+=`M0 ${y}H1300`;const off=((y-40)/56)%2?60:0;for(let x=off;x<1300;x+=120)d+=`M${x} ${y}V${y+56}`}mk('path',{d},g)})();
+(function(){const g=$('fridgeCans');const r=rng(9);const cols=['#F2B632','#E5484D','#3B82C4','#2DBE6C','#F08A24','#8B5CF6','#E5E7EB'];
+  [190,340,490,640,790].forEach(y=>{mk('rect',{x:52,y:y+4,width:206,height:6,fill:'#ffffff',opacity:.7},g);
+    for(let x=62;x<240;x+=34){mk('rect',{x,y:y-58,width:26,height:58,rx:5,fill:cols[Math.floor(r()*cols.length)]},g);mk('rect',{x,y:y-58,width:26,height:7,rx:3,fill:'#d4d4d4'},g)}})})();
+(function(){const g=$('bgstreets');const r=rng(3);let d='';for(let i=0;i<26;i++){const y=i*80+r()*30;d+=`M-20 ${y}L1100 ${y-120}`}for(let i=0;i<20;i++){const x=i*70-200+r()*30;d+=`M${x} -20L${x+400} 1940`}mk('path',{d,'stroke-width':2},g)})();
+const irPath=$('irPath');const IRL=irPath.getTotalLength();
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const pr=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function blockAnim(el,t,s,e,dy=44){const i=eOut(pr(t,s,s+0.5)),o=eIn(pr(t,e-0.32,e));const op=i*(1-o);el.style.opacity=op;el.style.transform=`translateY(${(1-i)*dy-o*28}px)`;el.style.visibility=op>0.001?'visible':'hidden'}
+function cardAnim(el,t,s,e,dy=60){const i=eOut(pr(t,s,s+0.45)),o=eIn(pr(t,e-0.35,e));const op=i*(1-o);el.style.opacity=op;el.style.visibility=op>0.001?'visible':'hidden';el.style.transform=`translateY(${(1-i)*dy-o*40}px) scale(${lerp(0.94,1,i)})`}
+function pop(el,t,s){const p=pr(t,s,s+0.4);const v=t>=s;el.style.opacity=v?Math.min(1,p*3):0;el.style.transform=`scale(${v?Math.max(0,eBack(p)):0})`}
+function drawPath(el,t,a,b){const L=el.getTotalLength();el.setAttribute('stroke-dasharray',L+' '+L);el.setAttribute('stroke-dashoffset',L*(1-eIO(pr(t,a,b))))}
+function makeDash(f){const shown=f*IRL;if(shown<=0)return '0 '+(IRL+10);const n=Math.floor(shown/28);let arr=[];for(let i=0;i<n;i++)arr.push(2,26);arr.push(0,IRL+10);return arr.join(' ')}
+function keyed(t,init,moves,interp){let s=init;for(const m of moves){if(t>=m.b){s=m.to;continue}if(t>m.a){s=interp(s,m.to,eIO(pr(t,m.a,m.b)))}break}return s}
+const lerpObj=(a,b,x)=>{const o={};for(const k in a)o[k]=lerp(a[k],b[k],x);return o};
+function arc(t,a,b,x0,y0,x1,y1,h){const e=eIO(pr(t,a,b));return [lerp(x0,x1,e),lerp(y0,y1,e)-Math.sin(Math.PI*e)*h,e]}
+
+const W=[[3.0,10.0],[10.0,15.6],[15.6,25.4],[25.4,31.2]];
+const POCKET={cx:670,cy:425,s:0.2,H:860,sc:0};
+const PROD={cx:500,cy:250,s:1.12,H:360,sc:486};
+const tkMoves=[{a:10.2,b:10.95,to:PROD},{a:15.0,b:15.6,to:POCKET}];
+const camMoves=[{a:4.2,b:4.9,to:{x:640,y:470,z:1.25}},{a:8.6,b:9.3,to:{x:500,y:460,z:1}},{a:25.7,b:27.0,to:{x:800,y:460,z:1}}];
+
+function render(t){
+  irPath.setAttribute('stroke-dasharray',makeDash(eIO(pr(t,0.25,2.1))));
+  irPath.setAttribute('opacity',(1-pr(t,2.3,2.9))*0.9);
+  $('irStart').setAttribute('opacity',eOut(pr(t,0.2,0.5))*(1-pr(t,2.3,2.9)));
+  $('irEnd').setAttribute('transform',`translate(900 330) scale(${Math.max(0,eBack(pr(t,1.9,2.3)))})`);
+  $('irEnd').setAttribute('opacity',1-pr(t,2.3,2.9));
+  [['iL',0.15],['iT',0.3],['iS',0.55]].forEach(([id,s])=>blockAnim($(id),t,s,2.85+(s-0.15)*0.3,60));
+
+  W.forEach(([s,e],i)=>blockAnim($('h'+(i+1)),t,s+0.05,e));
+  blockAnim($('f1'),t,3.2,10.0,30);blockAnim($('f2'),t,10.2,15.6,30);blockAnim($('f3a'),t,15.8,20.6,30);
+  blockAnim($('f3b'),t,20.6,25.4,30);blockAnim($('f4'),t,25.6,31.2,30);
+
+  const pg=$('prog');const pv=eOut(pr(t,2.9,3.4))*(1-pr(t,30.9,31.3));
+  pg.style.opacity=pv;pg.style.transform=`translateY(${(1-pv)*20}px)`;
+  const segs=pg.querySelectorAll('.seg i'),lbls=pg.querySelectorAll('.seglbl');
+  for(let i=0;i<4;i++){const[s,e]=W[i];segs[i].style.width=(pr(t,s,e)*100)+'%';lbls[i].style.color=(t>=s&&t<e)?'#FFA24D':(t>=e?'rgba(255,255,255,.7)':'rgba(255,255,255,.38)')}
+
+  const st=$('stage');const sv=eOut(pr(t,2.75,3.4))*(1-pr(t,30.9,31.4));
+  st.style.opacity=sv;st.style.visibility=sv>0.001?'visible':'hidden';
+  st.style.transform=`translateY(${(1-eOut(pr(t,2.75,3.5)))*90}px) scale(${lerp(0.95,1,eOut(pr(t,2.75,3.5)))*lerp(1,0.94,pr(t,30.9,31.4))})`;
+
+  const cam=keyed(t,{x:500,y:460,z:1},camMoves,lerpObj);
+  $('scene').style.transform=`translate(${500-cam.z*cam.x}px,${460-cam.z*cam.y}px) scale(${cam.z})`;
+
+  let dim=0;
+  if(t>10.0)dim=0.8*pr(t,10.0,10.6);
+  if(t>15.0)dim=lerp(0.8,0,pr(t,15.0,15.6));
+  if(t>15.6)dim=0.88*pr(t,15.6,16.1);
+  if(t>20.3)dim=lerp(0.88,0,pr(t,20.3,20.8));
+  $('dim').style.opacity=dim;
+
+  /* ---- G1 : boxes into bag ---- */
+  const lidOpen=eOut(pr(t,4.6,5.1))*(1-eIO(pr(t,6.4,6.9)));
+  $('lid').setAttribute('transform',`translate(0 ${-95*lidOpen}) rotate(${-5*lidOpen} 660 380)`);
+  let by=-160;
+  if(t>3.6)by=lerp(-160,300,eOut(pr(t,3.6,4.5)));
+  if(t>5.1)by=lerp(300,520,eIO(pr(t,5.1,6.1)));
+  $('boxesIn').setAttribute('transform',`translate(0 ${by})`);
+  $('boxesIn').setAttribute('opacity',t>3.6&&t<6.3?1:(t>=6.3?0:0));
+  // ticket into pocket
+  const [tx,ty,te]=arc(t,7.0,7.9,250,160,670,425,120);
+  $('flyTk').setAttribute('opacity',t>7.0&&t<7.9?1:0);
+  $('flyTk').setAttribute('transform',`translate(${tx} ${ty}) rotate(${lerp(-20,0,te)}) scale(${lerp(1,0.6,te)})`);
+  const tkIn=t>=7.85;
+  $('pocketTk').setAttribute('opacity',tkIn&&!(t>10.25&&t<15.55)?1:0);
+  const pring=pr(t,7.9,8.2)*(1-pr(t,9.0,9.4));$('pocketRing').setAttribute('opacity',pring);
+
+  /* ---- G2 : ticket read ---- */
+  const tk=keyed(t,POCKET,tkMoves,lerpObj);const tkEl=$('tk');
+  const tkVis=t>10.2&&t<15.6;tkEl.style.visibility=tkVis?'visible':'hidden';
+  tkEl.style.opacity=tkVis?Math.min(1,pr(t,10.2,10.35)*1)*(1-pr(t,15.45,15.6)):0;
+  tkEl.style.height=tk.H+'px';
+  tkEl.style.transform=`translate(${tk.cx-280*tk.s}px,${tk.cy-tk.H*tk.s/2}px) scale(${tk.s})`;
+  $('tkin').style.transform=`translateY(${-tk.sc}px)`;
+  const hl=(id,a,b,c,d)=>{const e=$(id);e.style.transform=`scaleX(${eOut(pr(t,a,b))})`;e.style.opacity=eOut(pr(t,a,b))*(1-pr(t,c,d))*0.9};
+  hl('mkC',11.5,11.85,14.8,15.1);hl('mkD',12.6,12.95,14.8,15.1);
+  pop($('xpC'),t,11.9);pop($('xpD'),t,13.0);
+  cardAnim($('icC'),t,11.9,15.0,100);cardAnim($('icD'),t,13.0,15.05,100);
+
+  /* ---- G3 : diagram ---- */
+  cardAnim($('q3'),t,15.8,20.5,-60);
+  drawPath($('c3a'),t,16.5,16.95);drawPath($('c3b'),t,16.65,17.1);
+  $('con3').style.opacity=(t>16.5?1:0)*(1-pr(t,20.2,20.5));
+  cardAnim($('d3a'),t,16.8,20.5,70);cardAnim($('d3b'),t,17.2,20.55,70);
+  $('d3bring').style.opacity=pr(t,18.4,18.7)*(1-pr(t,19.9,20.2));
+  // scene action: cookie into bag
+  const [cx,cy,ce]=arc(t,21.1,21.9,900,-80,515,425,60);
+  $('cookieIn').setAttribute('opacity',t>21.1&&t<21.9?1:0);
+  $('cookieIn').setAttribute('transform',`translate(${cx} ${cy}) rotate(${lerp(30,0,ce)}) scale(${lerp(1,0.8,ce)})`);
+  $('topCookie').setAttribute('opacity',t>=21.85?1:0);
+  if(t>21.9&&t<23.0){const k=pr(t,21.9,23.0);$('cookieRing').setAttribute('opacity',Math.sin(Math.PI*k))}else{$('cookieRing').setAttribute('opacity',0)}
+  // can from fridge onto bag pocket
+  $('fridgeGlow').setAttribute('opacity',pr(t,22.6,22.85)*(1-pr(t,23.3,23.6)));
+  const [kx,ky,ke]=arc(t,23.0,23.9,150,420,770,425,180);
+  $('flyCan').setAttribute('opacity',t>23.0&&t<23.9?1:0);
+  $('flyCan').setAttribute('transform',`translate(${kx} ${ky}) rotate(${lerp(0,90,ke)}) scale(${lerp(1,0.85,ke)})`);
+  const canIn=t>=23.85;
+  $('pocketCan').setAttribute('opacity',canIn?1:0);
+  if(t>23.9&&t<25.0){const k=pr(t,23.9,25.0);$('pocketRing').setAttribute('opacity',Math.sin(Math.PI*k))}
+
+  /* ---- G4 : départ ---- */
+  const go=eIO(pr(t,27.2,28.9));
+  const bob=t>27.2&&t<28.9?Math.sin((t-27.2)*14)*6:0;
+  const lift=eOut(pr(t,26.4,26.9));
+  const bcx=lerp(660,1155,go),bcy=lerp(506-26*lift+bob,600,go),bs=lerp(1,0.32,eIn(go));
+  $('bagG').setAttribute('transform',`translate(${bcx} ${bcy}) scale(${bs}) translate(-660 -506)`);
+  $('bagG').setAttribute('opacity',1-pr(t,28.55,28.95));
+  const dOpen=eOut(pr(t,27.6,28.1))*(1-eIO(pr(t,29.6,30.1)));
+  $('doorPanel').setAttribute('transform',`translate(${1070*(1-(1-0.82*dOpen))} 0) scale(${1-0.82*dOpen} 1)`);
+  const sh=$('shout');const sp=pr(t,26.0,26.45);
+  sh.style.opacity=t>26.0?Math.min(1,sp*3)*(1-pr(t,30.4,30.8)):0;
+  sh.style.transform=`scale(${t>26.0?Math.max(0,eBack(sp)):0}) rotate(${t>26.4&&t<27.4?Math.sin((t-26.4)*30)*2*(1-pr(t,26.4,27.4)):0}deg)`;
+  $('shoutLines').setAttribute('opacity',t>26.3?0.5+0.5*Math.abs(Math.sin((t-26.3)*7)):0);
+
+  /* ---- outro ---- */
+  blockAnim($('oL'),t,31.4,999);
+  ['o1','o2','o3','o4'].forEach((id,i)=>{const s=31.55+i*0.16;const el=$(id),k=eOut(pr(t,s,s+0.5));
+    el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-70}px)`;el.querySelector('.n').style.transform=`scale(${Math.max(0,eBack(pr(t,s+0.1,s+0.5)))})`});
+  const b=pr(t,32.9,33.4);$('oB').style.opacity=Math.min(1,b*2.5);$('oB').style.transform=`scale(${lerp(0.7,1,eBack(b))})`;
+}
+window.render=render;render(0);
+</script>
+</body></html>

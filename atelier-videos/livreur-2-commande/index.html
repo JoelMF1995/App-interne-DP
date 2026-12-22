@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B1729;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+#page{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 120% 70% at 50% 46%,#173459 0%,#0F213C 52%,#0A1628 100%)}
+#bgsvg{position:absolute;inset:0}
+/* ---------- stage card ---------- */
+#stage{position:absolute;left:40px;top:490px;width:1000px;height:920px;border-radius:40px;overflow:hidden;background:#D9E2EC;box-shadow:0 40px 100px rgba(0,0,0,.5);transform-origin:50% 50%}
+#scene{position:absolute;left:0;top:0;transform-origin:0 0}
+#dim{position:absolute;inset:0;background:#0F213C;opacity:0}
+.lay{position:absolute;left:0;top:0;width:1000px;height:920px}
+/* ticket */
+#tk{position:absolute;left:0;top:0;width:560px;height:860px;overflow:hidden;background:#FCFBF6;border-radius:6px;transform-origin:0 0;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+#tkin{position:absolute;left:0;top:0;width:560px;height:860px;font-family:'DejaVu Sans Mono',monospace;color:#2A2A2A}
+.tl{position:absolute;left:34px;font-size:21px;white-space:pre;line-height:1}
+.tl.c{left:0;width:560px;text-align:center}
+.tl.r{left:auto;right:34px}
+.tl.b{font-weight:700;font-size:24px}
+.tdash{position:absolute;left:30px;width:500px;border-top:2px dashed #9a9a9a}
+.mk{position:absolute;background:#FFD27A;border-radius:6px;transform-origin:0 50%}
+.xpill{position:absolute;height:28px;padding:0 12px;border-radius:14px;background:#F08A24;color:#fff;font-family:'Inter';font-weight:800;font-size:16px;letter-spacing:1.5px;display:flex;align-items:center}
+#paidRing{position:absolute;left:186px;top:88px;width:188px;height:62px;border:5px solid #2DBE6C;border-radius:14px;box-shadow:0 0 20px rgba(45,190,108,.7);opacity:0}
+.tchk{position:absolute;width:42px;height:42px;border-radius:50%;background:#2DBE6C;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+/* phone */
+#phone{position:absolute;left:570px;top:130px;width:330px;height:660px;border-radius:46px;background:#15181D;padding:12px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#pscr{position:relative;width:306px;height:636px;border-radius:36px;overflow:hidden;background:#EEF1F5}
+#psearch{position:absolute;left:14px;top:44px;width:278px;height:50px;border-radius:25px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15);display:flex;align-items:center;padding:0 16px;gap:10px;font-size:16px;color:#2b3645;font-weight:500;white-space:nowrap;overflow:hidden}
+#caret{display:inline-block;width:2px;height:20px;background:#2C64AD;margin-left:1px;vertical-align:middle}
+#pcard{position:absolute;left:14px;top:524px;width:278px;height:92px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:14px 18px}
+#pcard b{display:block;font-size:19px;color:#1C2B40}
+#pcard span{display:block;font-size:15px;color:#6b7788;margin-top:4px}
+#pcard i{position:absolute;right:16px;top:24px;font-style:normal;background:#2C64AD;color:#fff;font-weight:700;font-size:15px;padding:10px 14px;border-radius:12px}
+/* cards (pizzas, diagram) */
+.card{position:absolute;background:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:visible}
+.card .t{font-size:30px;font-weight:800;color:#13233C;letter-spacing:-.5px}
+.card .s{font-size:24px;font-weight:600;color:#5B6B82;line-height:1.25}
+.card .o{color:#E07514}
+.bchk{position:absolute;width:70px;height:70px;border-radius:50%;background:#2DBE6C;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 6px #fff}
+.ico{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.chip{display:inline-block;padding:8px 18px;border-radius:20px;font-weight:800;font-size:20px;letter-spacing:2px;color:#fff}
+.ring{position:absolute;border:5px solid #F08A24;border-radius:34px;box-shadow:0 0 24px rgba(240,138,36,.7);opacity:0;pointer-events:none}
+.bubble{position:absolute;background:#F08A24;color:#fff;font-weight:800;font-size:30px;padding:16px 26px;border-radius:26px;white-space:nowrap}
+.bubble:after{content:'';position:absolute;left:34px;bottom:-14px;border:14px solid transparent;border-top-color:#F08A24;border-bottom:0}
+/* ---------- overlay text ---------- */
+.hdr{position:absolute;left:0;top:150px;width:1080px;text-align:center}
+.pill{display:inline-block;padding:10px 24px;border-radius:40px;background:rgba(240,138,36,.16);color:#FFA24D;font-weight:800;font-size:26px;letter-spacing:4px}
+.ttl{color:#fff;font-weight:800;font-size:80px;letter-spacing:-1.5px;margin-top:26px;line-height:1.08}
+.ftr{position:absolute;left:80px;top:1476px;width:920px;text-align:center;color:#C5D3E8;font-size:41px;line-height:1.3;font-weight:500}
+.ftr b{color:#fff;font-weight:700}
+#prog{position:absolute;left:99px;top:1790px;width:882px;height:80px}
+.seg{position:absolute;top:0;width:165px;height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+.seg i{position:absolute;left:0;top:0;height:100%;width:0;background:#F08A24;border-radius:6px}
+.seglbl{position:absolute;top:26px;width:165px;text-align:center;font-size:24px;font-weight:600;color:rgba(255,255,255,.4)}
+/* intro */
+.ilbl{position:absolute;left:0;width:1080px;text-align:center;top:690px;color:#FFA24D;font-weight:800;font-size:30px;letter-spacing:7px}
+.ittl{position:absolute;left:0;width:1080px;text-align:center;top:760px;color:#fff;font-weight:800;font-size:128px;letter-spacing:-3px;line-height:1.02}
+.isub{position:absolute;left:0;width:1080px;text-align:center;top:1056px;color:#C5D3E8;font-weight:500;font-size:44px}
+/* outro */
+.olbl{position:absolute;left:0;width:1080px;text-align:center;top:400px;color:#FFA24D;font-weight:800;font-size:30px;letter-spacing:7px}
+.orow{position:absolute;left:90px;width:900px;height:108px;border-radius:24px;background:rgba(255,255,255,.07);display:flex;align-items:center;padding:0 30px;gap:28px;color:#fff;font-size:42px;font-weight:700;white-space:nowrap}
+.orow .n{width:66px;height:66px;border-radius:50%;background:#F08A24;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;flex:none}
+.obye{position:absolute;left:0;width:1080px;text-align:center;top:1300px;color:#fff;font-weight:800;font-size:104px;letter-spacing:-2px}
+.obye span{color:#FFA24D}
+</style></head>
+<body>
+<div id="page">
+  <svg id="bgsvg" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <g id="bgstreets" opacity="0.06" stroke="#fff" fill="none"></g>
+    <g fill="none">
+      <path id="irPath" d="M120 1640 C 300 1520, 520 1420, 700 1360 S 990 1230, 985 1000 S 960 520, 900 330" stroke="#F08A24" stroke-width="10" stroke-linecap="round"/>
+      <g id="irStart"><circle cx="120" cy="1640" r="30" fill="#1D3557" stroke="#fff" stroke-width="6"/><path d="M106 1641 L120 1627 L134 1641 V1654 H106 Z" fill="#fff"/></g>
+      <g id="irEnd" transform="translate(900 330)"><circle r="30" fill="#F08A24" stroke="#fff" stroke-width="6"/><circle r="9" fill="#fff"/></g>
+    </g>
+  </svg>
+
+  <div class="ilbl" id="iL">FORMATION LIVREURS · ÉTAPE 2</div>
+  <div class="ittl" id="iT">Vérifie ta<br>commande</div>
+  <div class="isub" id="iS">5 contrôles avant de partir</div>
+
+  <div class="hdr" id="h1"><div class="pill">CONTRÔLE 1 / 5</div><div class="ttl">Lis l'adresse</div></div>
+  <div class="hdr" id="h2"><div class="pill">CONTRÔLE 2 / 5</div><div class="ttl">Vérifie la commande</div></div>
+  <div class="hdr" id="h3"><div class="pill">CONTRÔLE 3 / 5</div><div class="ttl">Huiles et flyer</div></div>
+  <div class="hdr" id="h4"><div class="pill">CONTRÔLE 4 / 5</div><div class="ttl">Payée ou pas&nbsp;?</div></div>
+  <div class="hdr" id="h5"><div class="pill">CONTRÔLE 5 / 5</div><div class="ttl">Appelle le client</div></div>
+
+  <!-- ================= STAGE ================= -->
+  <div id="stage">
+    <svg id="scene" width="1300" height="920" viewBox="0 0 1300 920">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3EAF2"/><stop offset="1" stop-color="#CBD6E2"/></linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E8EC"/><stop offset="1" stop-color="#A9B2BC"/></linearGradient>
+        <linearGradient id="steelD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AA4AF"/><stop offset="1" stop-color="#6E7883"/></linearGradient>
+        <linearGradient id="lamp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE3B0" stop-opacity="0"/></linearGradient>
+      </defs>
+      <rect width="1300" height="920" fill="url(#wall)"/>
+      <g id="tiles" stroke="#fff" stroke-opacity=".55" stroke-width="2"></g>
+      <!-- heat lamp shelf -->
+      <rect x="-10" y="60" width="1320" height="46" fill="url(#steel)"/>
+      <rect x="-10" y="106" width="1320" height="16" fill="url(#steelD)"/>
+      <path d="M0 122 L1300 122 L1300 470 L0 470 Z" fill="url(#lamp)"/>
+      <!-- small hanging ticket -->
+      <g id="smallTk">
+        <g id="smallTkSway">
+          <rect x="135" y="112" width="190" height="292" rx="3" fill="#FCFBF6" stroke="#d8d4c8" stroke-width="1.5"/>
+          <g fill="#9a9a9a" id="smallLines"></g>
+          <circle cx="230" cy="122" r="17" fill="#3A3F46"/><circle cx="230" cy="122" r="6" fill="#6b727c"/>
+        </g>
+      </g>
+      <!-- shelf -->
+      <path d="M-10 600 L1310 600 L1310 650 L-10 650 Z" fill="url(#steel)"/>
+      <rect x="-10" y="650" width="1320" height="34" fill="url(#steelD)"/>
+      <!-- boxes -->
+      <g id="boxes">
+        <!-- bottom box -->
+        <path d="M860 538 L900 504 L900 566 L860 600 Z" fill="#1F5794"/>
+        <rect x="360" y="538" width="500" height="62" fill="#2C6CB0"/>
+        <rect x="770" y="548" width="58" height="16" rx="3" fill="#163F6E"/>
+        <text x="392" y="580" font-family="Inter" font-weight="800" font-size="24" fill="#fff" opacity=".9">25 cm</text>
+        <!-- top box -->
+        <path d="M360 476 L860 476 L900 442 L400 442 Z" fill="#4A88C8"/>
+        <path d="M860 476 L900 442 L900 504 L860 538 Z" fill="#1F5794"/>
+        <rect x="360" y="476" width="500" height="62" fill="#3274B8"/>
+        <rect x="770" y="486" width="58" height="16" rx="3" fill="#163F6E"/>
+        <text x="392" y="518" font-family="Inter" font-weight="800" font-size="24" fill="#fff" opacity=".9">25 cm</text>
+        <line x1="360" y1="538" x2="860" y2="538" stroke="#1B4C82" stroke-width="2"/>
+      </g>
+      <!-- bin with sachets -->
+      <g id="bin">
+        <g fill="#D62F2F" stroke="#fff" stroke-width="2">
+          <rect x="150" y="694" width="30" height="44" rx="5" transform="rotate(-12 165 716)"/>
+          <rect x="190" y="690" width="30" height="44" rx="5" transform="rotate(6 205 712)"/>
+          <rect x="232" y="696" width="30" height="44" rx="5" transform="rotate(-4 247 718)"/>
+          <rect x="272" y="692" width="30" height="44" rx="5" transform="rotate(10 287 714)"/>
+          <rect x="314" y="698" width="30" height="44" rx="5" transform="rotate(-8 329 720)"/>
+        </g>
+        <path d="M110 712 L400 712 L388 862 L122 862 Z" fill="#4B5159"/>
+        <rect x="104" y="704" width="302" height="16" rx="6" fill="#5D646D"/>
+        <rect x="220" y="760" width="70" height="14" rx="7" fill="#3A3F46"/>
+      </g>
+      <rect x="-10" y="870" width="1320" height="20" fill="url(#steel)"/>
+      <rect x="-10" y="890" width="1320" height="40" fill="url(#steelD)"/>
+      <!-- sachets that fly -->
+      <g id="sachA" opacity="0"></g>
+      <g id="sachB" opacity="0"></g>
+      <g id="flyerEdge" opacity="0"><path d="M540 531 L750 528 L752 543 L542 546 Z" fill="#7A1F3D"/><path d="M540 531 L590 530 L592 545 L542 546 Z" fill="#F08A24"/></g>
+      <g id="flyer" opacity="0"><rect x="-70" y="-100" width="140" height="200" rx="8" fill="#7A1F3D" stroke="#fff" stroke-width="4"/><rect x="-52" y="-78" width="104" height="34" rx="4" fill="#F08A24"/><text x="0" y="-54" text-anchor="middle" font-family="Inter" font-weight="900" font-size="22" fill="#fff">PROMO</text><g fill="#fff" opacity=".85"><rect x="-50" y="-26" width="100" height="8" rx="4"/><rect x="-50" y="-8" width="80" height="8" rx="4"/><rect x="-50" y="10" width="92" height="8" rx="4"/></g><circle cx="0" cy="58" r="22" fill="#fff" opacity=".9"/></g>
+      <circle id="flyerRing" r="30" fill="none" stroke="#F08A24" stroke-width="5" opacity="0"/>
+      <circle id="sachRingA" r="30" fill="none" stroke="#F08A24" stroke-width="5" opacity="0"/>
+      <circle id="sachRingB" r="30" fill="none" stroke="#F08A24" stroke-width="5" opacity="0"/>
+    </svg>
+    <div id="dim"></div>
+
+    <!-- PHONE GPS -->
+    <div id="phone"><div id="pscr">
+      <svg width="306" height="636" viewBox="0 0 306 636" style="position:absolute;left:0;top:0">
+        <rect width="306" height="636" fill="#EEF1F5"/>
+        <path d="M-10 230 C 80 250, 180 210, 320 260" stroke="#fff" stroke-width="14" fill="none"/>
+        <path d="M60 -10 C 80 200, 40 400, 90 650" stroke="#fff" stroke-width="12" fill="none"/>
+        <path d="M200 -10 C 190 200, 230 420, 210 650" stroke="#fff" stroke-width="10" fill="none"/>
+        <path d="M-10 420 L320 380" stroke="#fff" stroke-width="10" fill="none"/>
+        <path d="M-10 520 L320 500" stroke="#fff" stroke-width="8" fill="none"/>
+        <path d="M-10 140 L320 120" stroke="#fff" stroke-width="8" fill="none"/>
+        <rect x="100" y="280" width="80" height="70" rx="10" fill="#CFE6CF"/>
+        <rect x="230" y="420" width="60" height="60" rx="10" fill="#CFE6CF"/>
+        <path id="gpsRoute" d="M84 470 L84 420 L150 410 L148 330 L196 324" stroke="#2C64AD" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="youDot" transform="translate(84 470)"><circle r="16" fill="#2C64AD" opacity=".2"/><circle r="8" fill="#2C64AD" stroke="#fff" stroke-width="3"/></g>
+        <g id="gpsPin" transform="translate(196 324)"><path d="M0 0 C -6 -14 -20 -22 -20 -36 A20 20 0 1 1 20 -36 C 20 -22 6 -14 0 0Z" fill="#F08A24" stroke="#fff" stroke-width="3"/><circle cx="0" cy="-36" r="7" fill="#fff"/></g>
+      </svg>
+      <div style="position:absolute;left:0;top:10px;width:306px;text-align:center;font-size:13px;font-weight:700;color:#1C2B40">16:12</div>
+      <div id="psearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7788" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><span id="ptext"></span><span id="caret"></span></div>
+      <div id="pcard"><b>12 Rue des Lilas</b><span>1050 Ixelles · 8 min</span><i>Go</i></div>
+    </div></div>
+
+    <!-- TICKET -->
+    <div id="tk"><div id="tkin">
+      <div class="mk" id="mkAddr" style="left:24px;top:306px;width:300px;height:76px"></div>
+      <div class="mk" id="mkNote" style="left:24px;top:388px;width:430px;height:36px"></div>
+      <div class="mk" id="mkP1" style="left:20px;top:536px;width:520px;height:78px"></div>
+      <div class="mk" id="mkP2" style="left:20px;top:616px;width:520px;height:78px"></div>
+      <div class="tl c b" style="top:30px;font-size:22px">MAGASIN UCCLE</div>
+      <div class="tl c" style="top:62px;font-size:17px;color:#666">Commande en ligne</div>
+      <div class="tl c" style="top:102px;font-size:34px;font-weight:700">Payé</div>
+      <div id="paidRing"></div>
+      <div class="tl" style="top:166px">Type    : Delivery</div>
+      <div class="tl" style="top:200px">Client  : Martin D.</div>
+      <div class="tl" style="top:234px">Tél     : +32 470 00 00 00</div>
+      <div class="tl" style="top:280px">Adresse de livraison :</div>
+      <div class="tl b" style="top:316px">12 RUE DES LILAS</div>
+      <div class="tl b" style="top:350px">1050 IXELLES</div>
+      <div class="tl" style="top:396px">Note : sonnez au 2e étage</div>
+      <div class="tl" style="top:440px">Commande : 21</div>
+      <div class="tdash" style="top:482px"></div>
+      <div class="tl" style="top:504px;color:#777">PRODUIT</div><div class="tl r" style="top:504px;color:#777">PRIX</div>
+      <div class="tl" style="top:548px">1  10" Pepperoni</div><div class="tl r" style="top:548px">12,00</div>
+      <div class="tl" style="top:582px">   + Extra fromage</div><div class="tl r" style="top:582px">1,50</div>
+      <div class="tl" style="top:626px">1  10" Margherita</div><div class="tl r" style="top:626px">10,00</div>
+      <div class="tl" style="top:660px">   + Olives</div><div class="tl r" style="top:660px">1,00</div>
+      <div class="xpill" id="xp1" style="left:318px;top:578px">EXTRA</div>
+      <div class="xpill" id="xp2" style="left:212px;top:656px">EXTRA</div>
+      <div class="tdash" style="top:704px"></div>
+      <div class="tl b" style="top:724px">TOTAL</div><div class="tl r b" style="top:724px">24,50</div>
+      <div class="tl" style="top:768px">Montant reçu : En ligne</div>
+      <div class="tl c" style="top:816px;font-size:16px;color:#777">Merci et à bientôt</div>
+      <div class="tchk" id="tc1" style="left:420px;top:560px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="tchk" id="tc2" style="left:420px;top:638px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    </div></div>
+
+    <!-- PIZZA CARDS -->
+    <div class="card" id="pz1" style="left:40px;top:440px;width:440px;height:440px">
+      <div style="position:absolute;left:70px;top:26px;width:300px;height:300px" id="pz1svg"></div>
+      <div class="t" style="position:absolute;left:0;top:340px;width:440px;text-align:center">Pepperoni</div>
+      <div class="s o" style="position:absolute;left:0;top:384px;width:440px;text-align:center;font-weight:800">+ Extra fromage</div>
+      <div class="bchk" id="pc1" style="right:-14px;top:-14px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="ring" id="pr1" style="left:-10px;top:-10px;width:460px;height:460px"></div>
+    </div>
+    <div class="card" id="pz2" style="left:520px;top:440px;width:440px;height:440px">
+      <div style="position:absolute;left:70px;top:26px;width:300px;height:300px" id="pz2svg"></div>
+      <div class="t" style="position:absolute;left:0;top:340px;width:440px;text-align:center">Margherita</div>
+      <div class="s o" style="position:absolute;left:0;top:384px;width:440px;text-align:center;font-weight:800">+ Olives</div>
+      <div class="bchk" id="pc2" style="right:-14px;top:-14px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="ring" id="pr2" style="left:-10px;top:-10px;width:460px;height:460px"></div>
+    </div>
+
+    <!-- STEP 4 DIAGRAM -->
+    <svg class="lay" id="con4" width="1000" height="920" viewBox="0 0 1000 920" fill="none" stroke="#F08A24" stroke-width="6" stroke-linecap="round">
+      <path id="c4a" d="M500 372 C 500 420, 260 400, 260 452"/>
+      <path id="c4b" d="M500 372 C 500 420, 740 400, 740 452"/>
+    </svg>
+    <div class="card" id="d4a" style="left:40px;top:460px;width:440px;height:420px;text-align:center">
+      <div style="margin-top:36px"><span class="chip" style="background:#2DBE6C">PAYÉ</span></div>
+      <div class="ico" id="d4aico" style="background:#E3F6EA;margin:30px auto 0;width:130px;height:130px"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#2DBE6C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div class="t" style="margin-top:30px">Rien à faire</div>
+      <div class="s" style="margin-top:8px">C'est déjà réglé</div>
+    </div>
+    <div class="card" id="d4b" style="left:520px;top:460px;width:440px;height:420px;text-align:center">
+      <div style="margin-top:36px"><span class="chip" style="background:#E5484D">PAS PAYÉ</span></div>
+      <div class="ico" id="d4bico" style="background:#FDEBD8;margin:30px auto 0;width:130px;height:130px"><svg width="64" height="64" viewBox="0 0 24 24" fill="#F08A24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+      <div class="t" style="margin-top:30px">Appelle le client</div>
+      <div class="s" style="margin-top:8px">Avant de partir</div>
+    </div>
+
+    <!-- STEP 5 DIAGRAM -->
+    <svg class="lay" id="con5" width="1000" height="920" viewBox="0 0 1000 920" fill="none" stroke="#F08A24" stroke-width="6" stroke-linecap="round">
+      <path id="c5a" d="M500 268 C 500 304, 260 296, 260 336"/>
+      <path id="c5b" d="M500 268 C 500 304, 740 296, 740 336"/>
+      <path id="c5c" d="M740 592 L740 632"/>
+    </svg>
+    <div class="card" id="d5top" style="left:120px;top:72px;width:760px;height:196px">
+      <div class="ico" id="d5phone" style="position:absolute;left:36px;top:50px;background:#FDEBD8"><svg width="50" height="50" viewBox="0 0 24 24" fill="#F08A24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+      <svg id="waves" style="position:absolute;left:120px;top:44px" width="50" height="60" viewBox="0 0 50 60" fill="none" stroke="#F08A24" stroke-width="5" stroke-linecap="round"><path d="M8 18 Q18 30 8 42"/><path d="M22 8 Q38 30 22 52"/></svg>
+      <div class="t" style="position:absolute;left:180px;top:40px">Appelle le client</div>
+      <div class="s" style="position:absolute;left:180px;top:86px">Demande-lui comment il va payer</div>
+      <div class="bubble" id="bub" style="left:300px;top:-40px">Bancontact ou cash&nbsp;?</div>
+    </div>
+    <div class="card" id="d5a" style="left:40px;top:342px;width:440px;height:330px;text-align:center">
+      <div class="ico" style="background:#E6EEF8;margin:30px auto 0;width:120px;height:120px">
+        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#2C64AD" stroke-width="1.8" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.3" y="5" width="7.4" height="4.6" rx=".8" fill="#2C64AD" fill-opacity=".2"/><g fill="#2C64AD" stroke="none"><circle cx="9.3" cy="12.6" r=".9"/><circle cx="12" cy="12.6" r=".9"/><circle cx="14.7" cy="12.6" r=".9"/><circle cx="9.3" cy="15.4" r=".9"/><circle cx="12" cy="15.4" r=".9"/><circle cx="14.7" cy="15.4" r=".9"/><rect x="9" y="17.6" width="6" height="1.6" rx=".8"/></g></svg>
+      </div>
+      <div class="t" style="margin-top:22px">Bancontact</div>
+      <div class="s" style="margin-top:8px">Prends le terminal<br>avec toi</div>
+      <div class="bchk" id="d5achk" style="right:-14px;top:-14px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    </div>
+    <div class="card" id="d5b" style="left:520px;top:342px;width:440px;height:250px;text-align:center">
+      <div class="ico" style="background:#E3F6EA;margin:26px auto 0;width:110px;height:110px">
+        <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#1E9E55" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5.5 9v6M18.5 9v6"/></svg>
+      </div>
+      <div class="t" style="margin-top:14px">Cash</div>
+      <div class="s" style="margin-top:4px">Demande avec combien il paie</div>
+      <div class="ring" id="d5bring" style="left:-10px;top:-10px;width:460px;height:270px"></div>
+    </div>
+    <div class="card" id="d5c" style="left:520px;top:640px;width:440px;height:252px;text-align:center">
+      <div style="position:relative;height:110px;margin-top:16px">
+        <svg id="coins" width="200" height="120" viewBox="0 0 200 120" style="position:absolute;left:120px;top:0">
+          <g id="coin3"><ellipse cx="62" cy="96" rx="30" ry="10" fill="#C7951E"/><rect x="32" y="84" width="60" height="12" fill="#C7951E"/><ellipse cx="62" cy="84" rx="30" ry="10" fill="#F2C14E"/></g>
+          <g id="coin2"><ellipse cx="62" cy="80" rx="30" ry="10" fill="#C7951E"/><rect x="32" y="68" width="60" height="12" fill="#C7951E"/><ellipse cx="62" cy="68" rx="30" ry="10" fill="#F2C14E"/></g>
+          <g id="coin1"><ellipse cx="62" cy="64" rx="30" ry="10" fill="#C7951E"/><rect x="32" y="52" width="60" height="12" fill="#C7951E"/><ellipse cx="62" cy="52" rx="30" ry="10" fill="#F2C14E"/></g>
+          <g id="bill" transform="translate(110 40) rotate(-8)"><rect x="0" y="0" width="76" height="44" rx="5" fill="#7FC79A" stroke="#1E9E55" stroke-width="3"/><circle cx="38" cy="22" r="10" fill="none" stroke="#1E9E55" stroke-width="3"/></g>
+        </svg>
+      </div>
+      <div class="t" style="margin-top:8px;font-size:27px">Pas le montant exact&nbsp;?</div>
+      <div class="s" style="margin-top:6px">Le manager te donne la monnaie</div>
+    </div>
+  </div>
+
+  <div class="ftr" id="f1">Prends le ticket et lis <b>l'adresse</b>. Tu ne connais pas la rue&nbsp;? <b>Entre-la dans ton GPS.</b></div>
+  <div class="ftr" id="f2">Ouvre les boîtes&nbsp;: les pizzas et <b>les extras</b> doivent correspondre au ticket.</div>
+  <div class="ftr" id="f3">Glisse les <b>huiles piquantes</b> sur le côté des boîtes, et <b>un flyer à chaque commande</b>.</div>
+  <div class="ftr" id="f4">Regarde en haut du ticket. <b>Payée</b>&nbsp;: rien à faire. <b>Pas payée</b>&nbsp;: appelle le client.</div>
+  <div class="ftr" id="f5a">Demande-lui&nbsp;: <b>Bancontact ou cash&nbsp;?</b> Bancontact&nbsp;: prends le terminal avec toi.</div>
+  <div class="ftr" id="f5b"><b>Cash</b>&nbsp;: demande avec combien il paie. Pas le montant exact&nbsp;? <b>Le manager te donne la monnaie.</b></div>
+
+  <div id="prog">
+    <div class="seg" style="left:0"><i></i></div><div class="seg" style="left:179px"><i></i></div>
+    <div class="seg" style="left:358px"><i></i></div><div class="seg" style="left:537px"><i></i></div><div class="seg" style="left:716px"><i></i></div>
+    <div class="seglbl" style="left:0">Adresse</div><div class="seglbl" style="left:179px">Commande</div>
+    <div class="seglbl" style="left:358px">Huiles, flyer</div><div class="seglbl" style="left:537px">Paiement</div><div class="seglbl" style="left:716px">Appel</div>
+  </div>
+
+  <div class="olbl" id="oL">EN RÉSUMÉ</div>
+  <div class="orow" id="o1" style="top:480px"><div class="n">1</div>Lis l'adresse (GPS si besoin)</div>
+  <div class="orow" id="o2" style="top:608px"><div class="n">2</div>Vérifie pizzas et extras</div>
+  <div class="orow" id="o3" style="top:736px"><div class="n">3</div>Huiles piquantes et flyer</div>
+  <div class="orow" id="o4" style="top:864px"><div class="n">4</div>Regarde si c'est payé</div>
+  <div class="orow" id="o5" style="top:992px"><div class="n">5</div>Pas payé&nbsp;? Appelle le client</div>
+  <div class="obye" id="oB">Prudence<span>&nbsp;!</span></div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* tiles */
+(function(){const g=$('tiles');let d='';for(let y=122;y<600;y+=56){d+=`M0 ${y}H1300`;const off=((y-122)/56)%2?60:0;for(let x=off;x<1300;x+=120)d+=`M${x} ${y}V${y+56}`}
+ for(let y=684;y<870;y+=56){d+=`M0 ${y}H1300`}mk('path',{d},g)})();
+/* small ticket lines */
+(function(){const g=$('smallLines');const r=rng(5);const rows=[[150,0.5,1],[164,0.4,1],[180,0.25,1,1],[200,0.7],[212,0.6],[224,0.75],[240,0.55],[254,0.65,0,1],[266,0.5,0,1],[282,0.7],[300,0.6],[312,0.8],[324,0.45],[340,0.75],[352,0.6],[370,0.5,0,1]];
+ rows.forEach(([y,w,c,b])=>{const W=150*w;const x=c?230-W/2:150;mk('rect',{x,y,width:W,height:b?6:4,rx:2},g)})})();
+/* background */
+(function(){const g=$('bgstreets');const r=rng(3);let d='';for(let i=0;i<26;i++){const y=i*80+r()*30;d+=`M-20 ${y}L1100 ${y-120}`}for(let i=0;i<20;i++){const x=i*70-200+r()*30;d+=`M${x} -20L${x+400} 1940`}mk('path',{d,'stroke-width':2},g)})();
+const irPath=$('irPath');const IRL=irPath.getTotalLength();
+/* sachet graphic */
+function sachet(g){mk('rect',{x:-17,y:-25,width:34,height:50,rx:6,fill:'#D62F2F',stroke:'#fff','stroke-width':3},g);
+  mk('path',{d:'M-3 -12 C 8 -12 10 0 5 10 C 2 15 -4 17 -7 15 C -1 11 0 0 -3 -12 Z',fill:'#fff'},g);
+  mk('path',{d:'M-3 -12 C -3 -16 0 -18 3 -18',stroke:'#7BD389','stroke-width':3,fill:'none','stroke-linecap':'round'},g);}
+sachet($('sachA'));sachet($('sachB'));
+/* pizzas */
+function pizza(el,kind,seed){
+  const s=mk('svg',{width:300,height:300,viewBox:'0 0 300 300'},el);const r=rng(seed);
+  mk('rect',{x:0,y:0,width:300,height:300,rx:14,fill:'#D9B98A'},s);
+  mk('rect',{x:10,y:10,width:280,height:280,rx:8,fill:'#EED9B2'},s);
+  mk('circle',{cx:150,cy:150,r:128,fill:'#DFA14F'},s);
+  mk('circle',{cx:150,cy:150,r:112,fill:'#D2512D'},s);
+  for(let i=0;i<26;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*92;mk('circle',{cx:150+Math.cos(a)*d,cy:150+Math.sin(a)*d,r:18+r()*16,fill:'#F5CF6E'},s)}
+  if(kind==='pep'){
+    for(let i=0;i<14;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*86;mk('circle',{cx:150+Math.cos(a)*d,cy:150+Math.sin(a)*d,r:13,fill:'#B4312B',stroke:'#8E1F1C','stroke-width':2},s)}
+    for(let i=0;i<16;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*90;mk('circle',{cx:150+Math.cos(a)*d,cy:150+Math.sin(a)*d,r:8+r()*7,fill:'#FFF3C4',opacity:.95},s)}
+  }else{
+    for(let i=0;i<5;i++){const a=r()*Math.PI*2,d=30+r()*55;const x=150+Math.cos(a)*d,y=150+Math.sin(a)*d;mk('ellipse',{cx:x,cy:y,rx:14,ry:7,fill:'#3E9B4F',transform:`rotate(${r()*180} ${x} ${y})`},s)}
+    for(let i=0;i<14;i++){const a=r()*Math.PI*2,d=Math.sqrt(r())*90;const x=150+Math.cos(a)*d,y=150+Math.sin(a)*d;mk('circle',{cx:x,cy:y,r:8,fill:'#262626'},s);mk('circle',{cx:x,cy:y,r:3,fill:'#7a7a7a'},s)}
+  }
+  for(let k=0;k<4;k++){const a=k*Math.PI/4;mk('line',{x1:150+Math.cos(a)*126,y1:150+Math.sin(a)*126,x2:150-Math.cos(a)*126,y2:150-Math.sin(a)*126,stroke:'#B9803A','stroke-width':2,opacity:.45},s)}
+}
+pizza($('pz1svg'),'pep',11);pizza($('pz2svg'),'mar',23);
+
+/* ================= ANIMATION HELPERS ================= */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const pr=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function blockAnim(el,t,s,e,dy=44){
+  const i=eOut(pr(t,s,s+0.5)),o=eIn(pr(t,e-0.32,e));const op=i*(1-o);
+  el.style.opacity=op;el.style.transform=`translateY(${(1-i)*dy-o*28}px)`;el.style.visibility=op>0.001?'visible':'hidden';
+}
+function cardAnim(el,t,s,e,dy=60,extra=''){
+  const i=eOut(pr(t,s,s+0.45)),o=eIn(pr(t,e-0.35,e));const op=i*(1-o);
+  el.style.opacity=op;el.style.visibility=op>0.001?'visible':'hidden';
+  el.style.transform=`translateY(${(1-i)*dy-o*40}px) scale(${lerp(0.94,1,i)}) ${extra}`;
+}
+function pop(el,t,s,hideAt=1e9){const p=pr(t,s,s+0.4);const v=t>=s&&t<hideAt;el.style.opacity=v?Math.min(1,p*3):0;el.style.transform=`scale(${v?Math.max(0,eBack(p)):0})`}
+function drawPath(el,t,a,b){const L=el.getTotalLength();el.setAttribute('stroke-dasharray',L+' '+L);el.setAttribute('stroke-dashoffset',L*(1-eIO(pr(t,a,b))))}
+function makeDash(f){const shown=f*IRL;if(shown<=0)return '0 '+(IRL+10);const n=Math.floor(shown/28);let arr=[];for(let i=0;i<n;i++)arr.push(2,26);arr.push(0,IRL+10);return arr.join(' ')}
+function keyed(t,init,moves,interp){let s=init;for(const m of moves){if(t>=m.b){s=m.to;continue}if(t>m.a){s=interp(s,m.to,eIO(pr(t,m.a,m.b)))}break}return s}
+const lerpObj=(a,b,x)=>{const o={};for(const k in a)o[k]=lerp(a[k],b[k],x);return o};
+
+/* ticket states */
+const SMALL={cx:230,cy:258,s:190/560,H:860,sc:0};
+const FULL ={cx:500,cy:460,s:1.0,H:860,sc:0};
+const LEFT ={cx:290,cy:460,s:0.6,H:860,sc:0};
+const PROD ={cx:500,cy:222,s:1.12,H:340,sc:486};
+const HEAD ={cx:500,cy:200,s:1.12,H:290,sc:0};
+const HUP  ={cx:500,cy:-200,s:1.12,H:290,sc:0};
+const tkMoves=[
+  {a:4.0,b:4.75,to:FULL},{a:6.4,b:7.0,to:LEFT},{a:10.2,b:11.0,to:PROD},{a:18.2,b:18.95,to:SMALL},
+  {a:23.6,b:24.35,to:HEAD},{a:29.3,b:29.9,to:HUP},
+];
+const camMoves=[{a:18.8,b:19.5,to:{x:700,y:560,z:1.38}},{a:22.9,b:23.6,to:{x:500,y:460,z:1}}];
+const W=[[3.0,10.6],[10.6,18.6],[18.6,23.6],[23.6,29.8],[29.8,41.2]];
+
+function render(t){
+  /* intro route */
+  irPath.setAttribute('stroke-dasharray',makeDash(eIO(pr(t,0.25,2.1))));
+  irPath.setAttribute('opacity',(1-pr(t,2.3,2.9))*0.9);
+  $('irStart').setAttribute('opacity',eOut(pr(t,0.2,0.5))*(1-pr(t,2.3,2.9)));
+  $('irEnd').setAttribute('transform',`translate(900 330) scale(${Math.max(0,eBack(pr(t,1.9,2.3)))})`);
+  $('irEnd').setAttribute('opacity',1-pr(t,2.3,2.9));
+  [['iL',0.15],['iT',0.3],['iS',0.55]].forEach(([id,s])=>blockAnim($(id),t,s,2.85+(s-0.15)*0.3,60));
+
+  /* headers / footers */
+  W.forEach(([s,e],i)=>blockAnim($('h'+(i+1)),t,s+0.05,e));
+  blockAnim($('f1'),t,3.2,10.6,30);blockAnim($('f2'),t,10.8,18.6,30);blockAnim($('f3'),t,18.8,23.6,30);
+  blockAnim($('f4'),t,23.8,29.8,30);blockAnim($('f5a'),t,30.0,34.3,30);blockAnim($('f5b'),t,34.3,41.2,30);
+
+  /* progress */
+  const pg=$('prog');const pv=eOut(pr(t,2.9,3.4))*(1-pr(t,40.9,41.3));
+  pg.style.opacity=pv;pg.style.transform=`translateY(${(1-pv)*20}px)`;
+  const segs=pg.querySelectorAll('.seg i'),lbls=pg.querySelectorAll('.seglbl');
+  for(let i=0;i<5;i++){const[s,e]=W[i];segs[i].style.width=(pr(t,s,e)*100)+'%';
+    lbls[i].style.color=(t>=s&&t<e)?'#FFA24D':(t>=e?'rgba(255,255,255,.7)':'rgba(255,255,255,.38)')}
+
+  /* stage */
+  const st=$('stage');const sv=eOut(pr(t,2.75,3.4))*(1-pr(t,40.9,41.4));
+  st.style.opacity=sv;st.style.visibility=sv>0.001?'visible':'hidden';
+  st.style.transform=`translateY(${(1-eOut(pr(t,2.75,3.5)))*90}px) scale(${lerp(0.95,1,eOut(pr(t,2.75,3.5)))*lerp(1,0.94,pr(t,40.9,41.4))})`;
+
+  /* camera on scene */
+  const cam=keyed(t,{x:500,y:460,z:1},camMoves,lerpObj);
+  $('scene').style.transform=`translate(${500-cam.z*cam.x}px,${460-cam.z*cam.y}px) scale(${cam.z})`;
+
+  /* dim */
+  let dim=0;
+  dim=0.62*eOut(pr(t,4.0,4.6));
+  if(t>10.4)dim=lerp(0.62,0.8,pr(t,10.4,11.0));
+  if(t>18.3)dim=lerp(0.8,0,pr(t,18.3,18.9));
+  if(t>23.4)dim=lerp(0,0.86,pr(t,23.4,24.0));
+  if(t>29.5)dim=lerp(0.86,0.95,pr(t,29.5,30.0));
+  $('dim').style.opacity=dim;
+
+  /* small ticket sway / visibility */
+  const sway=Math.sin(t*2.2)*1.4;
+  $('smallTkSway').setAttribute('transform',`rotate(${sway} 230 122)`);
+  const away=(t>4.05&&t<18.9)||(t>23.65);
+  $('smallTk').setAttribute('opacity',away?0:1);
+  const glow=pr(t,3.6,3.85)*(1-pr(t,3.95,4.05));
+  $('smallTk').style.filter=glow>0?`drop-shadow(0 0 ${14*glow}px rgba(240,138,36,${glow}))`:'none';
+
+  /* big ticket */
+  const tk=keyed(t,SMALL,tkMoves,lerpObj);
+  const tkEl=$('tk');
+  const tkVis=(t>4.0&&t<18.95)||(t>23.6&&t<29.9);
+  tkEl.style.visibility=tkVis?'visible':'hidden';
+  tkEl.style.height=tk.H+'px';
+  tkEl.style.transform=`translate(${tk.cx-280*tk.s}px,${tk.cy-tk.H*tk.s/2}px) scale(${tk.s})`;
+  $('tkin').style.transform=`translateY(${-tk.sc}px)`;
+  tkEl.style.opacity=t>29.3?1-pr(t,29.4,29.9):1;
+  // highlights
+  const hl=(id,a,b,c,d)=>{const e=$(id);const v=eOut(pr(t,a,b))*(1-pr(t,c,d));e.style.transform=`scaleX(${eOut(pr(t,a,b))})`;e.style.opacity=v*0.9};
+  hl('mkAddr',5.0,5.45,10.2,10.6);hl('mkNote',5.7,6.1,10.2,10.6);
+  hl('mkP1',12.2,12.55,17.9,18.2);hl('mkP2',14.1,14.45,17.9,18.2);
+  pop($('xp1'),t,12.6);pop($('xp2'),t,14.5);
+  if(t<12.6)$('xp1').style.opacity=0; if(t<14.5)$('xp2').style.opacity=0;
+  pop($('tc1'),t,13.45);pop($('tc2'),t,15.35);
+  const prg=pr(t,24.6,24.9);$('paidRing').style.opacity=prg;$('paidRing').style.transform=`scale(${1+0.04*Math.sin((t-24.6)*8)})`;
+
+  /* phone */
+  const ph=$('phone');const pin=eOut(pr(t,6.5,7.1)),pout=eIn(pr(t,10.05,10.5));
+  ph.style.transform=`translateX(${(1-pin)*480+pout*480}px)`;ph.style.visibility=(t>6.5&&t<10.5)?'visible':'hidden';
+  const full='12 Rue des Lilas, Ixelles';const n=Math.floor(full.length*pr(t,7.25,8.2));
+  $('ptext').textContent=full.slice(0,n);
+  $('caret').style.opacity=(t<8.4&&Math.floor(t*3)%2===0)?1:(t<8.2?1:0);
+  const pd=pr(t,8.35,8.75);$('gpsPin').setAttribute('transform',`translate(196 ${324-60*(1-eOut(pd))}) scale(${t>=8.35?1:0})`);
+  $('gpsPin').setAttribute('opacity',Math.min(1,pd*3));
+  drawPath($('gpsRoute'),t,8.7,9.4);$('gpsRoute').setAttribute('opacity',t>8.7?1:0);
+  const pc=eOut(pr(t,9.2,9.55));$('pcard').style.opacity=pc;$('pcard').style.transform=`translateY(${(1-pc)*40}px)`;
+
+  /* pizzas */
+  cardAnim($('pz1'),t,11.25,18.4,120);cardAnim($('pz2'),t,11.45,18.45,120);
+  const pulse=(id,a)=>{const e=$(id);const k=pr(t,a,a+0.9);e.style.opacity=(t>=a&&k<1)?Math.sin(Math.PI*k):0};
+  pulse('pr1',12.7);pulse('pr2',14.6);
+  pop($('pc1'),t,13.45);pop($('pc2'),t,15.35);
+
+  /* sachets */
+  function sach(id,ringId,t0,tx,ty,rot){
+    const g=$(id);const f=pr(t,t0,t0+0.7);const sx=250,sy=720;
+    if(t<t0){g.setAttribute('opacity',0);return}
+    g.setAttribute('opacity',1);
+    const e=eIO(f);const cx=lerp(sx,tx,e),cy=lerp(sy,ty-30,e)-Math.sin(Math.PI*e)*260;
+    let x=cx,y=cy,r=lerp(-40,rot,e),sc=1;
+    if(t>t0+0.7){const k=pr(t,t0+0.7,t0+0.95);x=tx;y=lerp(ty-30,ty,eOut(k));sc=1+0.12*Math.sin(Math.PI*k)}
+    g.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${sc})`);
+    const rg=$(ringId);const k2=pr(t,t0+0.8,t0+1.5);rg.setAttribute('cx',tx);rg.setAttribute('cy',ty);
+    rg.setAttribute('opacity',(t>t0+0.8&&k2<1)?(1-k2)*0.9:0);rg.setAttribute('r',26+k2*40);
+  }
+  sach('sachA','sachRingA',19.6,826,470,8);
+  sach('sachB','sachRingB',20.6,826,532,-6);
+  /* flyer between the boxes */
+  {const f=pr(t,21.55,22.35);const e=eIO(f);const g=$('flyer');
+   if(t<21.55||t>=22.35){g.setAttribute('opacity',0)}else{
+     const x=lerp(380,645,e),y=lerp(780,538,e)-Math.sin(Math.PI*e)*230,sc=lerp(1,0.35,eIn(e)),r=lerp(-25,-88,e);
+     g.setAttribute('opacity',1);g.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${sc} ${lerp(1,0.06,eIn(e))})`)}
+   $('flyerEdge').setAttribute('opacity',t>=22.3?1:0);
+   const k=pr(t,22.35,23.0);const rg=$('flyerRing');rg.setAttribute('cx',645);rg.setAttribute('cy',538);
+   rg.setAttribute('opacity',(t>22.35&&k<1)?(1-k)*0.9:0);rg.setAttribute('r',26+k*44);}
+
+  /* step 4 */
+  drawPath($('c4a'),t,25.55,26.1);drawPath($('c4b'),t,25.75,26.3);
+  $('con4').style.opacity=(t>25.5?1:0)*(1-pr(t,29.3,29.7));
+  cardAnim($('d4a'),t,25.9,29.75,80);cardAnim($('d4b'),t,26.2,29.8,80);
+  const ck=pr(t,26.9,27.3);$('d4aico').style.transform=`scale(${t>26.9?1+0.18*Math.sin(Math.PI*ck):1})`;
+  const wig=pr(t,27.5,28.3);$('d4bico').style.transform=`rotate(${t>27.5&&wig<1?Math.sin(wig*Math.PI*6)*10*(1-wig):0}deg)`;
+
+  /* step 5 */
+  cardAnim($('d5top'),t,29.95,41.0,-60);
+  const ring=pr(t,30.4,31.6);
+  $('d5phone').style.transform=`rotate(${t>30.4&&ring<1?Math.sin(ring*Math.PI*8)*12*(1-ring*0.6):0}deg)`;
+  $('waves').style.opacity=(t>30.4&&t<31.9)?0.4+0.6*Math.abs(Math.sin((t-30.4)*6)):0;
+  pop($('bub'),t,30.95);
+  drawPath($('c5a'),t,31.75,32.2);drawPath($('c5b'),t,31.9,32.35);drawPath($('c5c'),t,35.6,35.95);
+  $('con5').style.opacity=(t>31.7?1:0)*(1-pr(t,40.7,41.1));
+  cardAnim($('d5a'),t,32.05,41.0,60);cardAnim($('d5b'),t,32.3,41.05,60);cardAnim($('d5c'),t,35.85,41.1,60);
+  if(t>34.3&&t<41){$('d5a').style.opacity=parseFloat($('d5a').style.opacity)*lerp(1,0.45,pr(t,34.3,34.8))}
+  pop($('d5achk'),t,33.0);
+  const br=pr(t,34.9,35.2)*(1-pr(t,36.3,36.6));$('d5bring').style.opacity=br;
+  ['coin3','coin2','coin1'].forEach((id,i)=>{const s=36.5+i*0.18;const k=pr(t,s,s+0.35);const e=$(id);
+    e.setAttribute('transform',`translate(0 ${-50*(1-eOut(k))})`);e.setAttribute('opacity',t>=s?Math.min(1,k*3):0)});
+  const bk=pr(t,37.1,37.5);$('bill').setAttribute('transform',`translate(110 ${40-40*(1-eOut(bk))}) rotate(-8)`);$('bill').setAttribute('opacity',t>=37.1?Math.min(1,bk*3):0);
+
+  /* outro */
+  blockAnim($('oL'),t,41.4,999);
+  ['o1','o2','o3','o4','o5'].forEach((id,i)=>{const s=41.55+i*0.15;const el=$(id),k=eOut(pr(t,s,s+0.5));
+    el.style.opacity=k;el.style.transform=`translateX(${(1-k)*-70}px)`;el.querySelector('.n').style.transform=`scale(${Math.max(0,eBack(pr(t,s+0.1,s+0.5)))})`});
+  const b=pr(t,43.0,43.5);$('oB').style.opacity=Math.min(1,b*2.5);$('oB').style.transform=`scale(${lerp(0.7,1,eBack(b))})`;
+}
+window.render=render;render(0);
+</script>
+</body></html>

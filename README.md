@@ -10,6 +10,8 @@ En ligne : https://dp-interne.netlify.app/
 - `fond.png` : le motif du fond (dessins et logo ton sur ton, gris très clair), façon WhatsApp.
 - `videos/` : les vidéos de formation, en vertical (.mp4).
 - `photos/` : les photos des étapes (affichées dans les écrans « À retenir » et dans « Revoir »).
+- `atelier-videos/` : les sources des vidéos en motion design et le script de rendu (voir son README).
+- `tests/test_parcours.py` : test du parcours sur un écran de téléphone, à lancer avant chaque mise en ligne.
 
 ## Ajouter ou changer une vidéo
 
