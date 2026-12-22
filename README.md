@@ -50,6 +50,9 @@ Parcours en formation : **ouverture → (vidéo → « À retenir ») × parties
 | Livreur › Avant de partir (1/3) — La borne de départ | `videos/livreur-depart-1-borne.mp4` | 29 s |
 | Livreur › Avant de partir (2/3) — Vérifier la commande | `videos/livreur-depart-2-commande.mp4` | 46 s |
 | Livreur › Avant de partir (3/3) — Le sac et le départ | `videos/livreur-depart-3-sac.mp4` | 36 s |
+| Comptoir › Commande pick-up (1/3) — Prendre l'appel | `videos/comptoir-pickup-1-appel.mp4` | 24 s |
+| Comptoir › Commande pick-up (2/3) — Encoder la pizza | `videos/comptoir-pickup-2-pizza.mp4` | 32 s |
+| Comptoir › Commande pick-up (3/3) — Vérifier et terminer | `videos/comptoir-pickup-3-terminer.mp4` | 31 s |
 
 ## À ne pas faire
 

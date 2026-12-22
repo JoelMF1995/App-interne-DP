@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../comptoir-pickup-commun/style.css"></head>
+<body><div id="stage"></div>
+<script>
+const V={
+ intro:['FORMATION COMPTOIR · ÉTAPE 2','Encoder<br>la pizza','Du menu au ticket en 5 étapes'],
+ pas:[
+  {s:2.9,e:6.9,titre:'Ouvre « Pizza »',texte:'Dans la colonne de droite, touche <b>«&nbsp;Pizza&nbsp;»</b>.',lib:'Pizza'},
+  {s:6.9,e:12.6,titre:'Taille, puis pâte',texte:'Choisis la <b>taille</b>, puis la <b>pâte</b> juste en dessous (Crust).',lib:'Taille, pâte'},
+  {s:12.6,e:17.6,titre:'Choisis la recette',texte:'Touche la pizza demandée. Elle s\'affiche <b>à gauche, avec son prix</b>.',lib:'Recette'},
+  {s:17.6,e:22,titre:'Touche Ajout Pizza',texte:'<b>«&nbsp;Ajout Pizza&nbsp;»</b> valide la pizza. Tu peux encoder la suivante.',lib:'Ajout'},
+  {s:22,e:27.4,titre:'Propose un extra',texte:'Une <b>boisson, une entrée ou un dessert</b>&nbsp;? C\'est dans «&nbsp;Extras&nbsp;».',lib:'Extras'}],
+ cams:[[0,800,600,.62],[3.7,1210,560,.95],[5.6,800,600,.62],[7.3,720,360,1.02],[13,650,700,.85],[15.6,330,420,1.15],[18.1,720,330,1.0],[20.6,800,600,.62],[22.6,1180,600,.95],[26.6,800,600,.62]],
+ ecrans:[[0,'offres'],[5.4,'pizza']],
+ taps:[[5.1,1460,549,'nav2'],[9,576,299,'ta1'],[11.1,576,471,'cr1'],[14.7,494,891,'sp6'],[19.3,645,101,'bAjout']],
+ rings:[[7.8,8.8,320,194,992,172],[9.7,10.9,320,366,992,172],[16.2,17.5,-4,190,308,148],[23,26.7,1322,615,284,152]],
+ bulles:[[23.2,26.7,'me',90,'«&nbsp;Une boisson ou<br>un dessert avec ça&nbsp;?&nbsp;»'],[24.7,26.7,'cl',690,'«&nbsp;Non merci&nbsp;!&nbsp;»']],
+ coches:[20], fin:{t:27.4,texte:'Ensuite&nbsp;: <span>terminer</span>'},
+ etat(t,a){
+  a.on('bPick',true);const act=t>=9.05&&t<19.4;
+  a.on('ta1',act);a.on('cr1',t>=11.15&&t<19.4);a.on('sp6',t>=14.75&&t<19.4);a.on('sp5',t>=9.05&&t<14.75);
+  ['bAjout','bM','bP','bSup'].forEach(i=>a.off(i,!act));
+  a.show('lp',eOut(pr(t,14.8,15.2)));a.txt('totP',t>=14.8?'€18,50':'€0,00');
+ }};
+</script>
+<script src="../comptoir-pickup-commun/moteur.js"></script>
+</body></html>

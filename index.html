@@ -1103,22 +1103,48 @@ const DATA = [
         {q:"Quand un client part, tu…", ok:"Dis merci et au revoir", ko:["Ne dis rien", "Passes au suivant sans le regarder"]}
       ]
     },
-    { titre:"Prendre une commande",
-      video:{film:"Un appel complet au téléphone, de « Bonjour » à « À tout de suite ».", duree:"60 s", url:""},
-      retenir:[
-        "« Bonjour, Domino's [[magasin]], [[ton prénom]] »",
-        "À emporter ou en livraison ?",
-        "Adresse complète + téléphone",
-        "Relire la commande au client",
-        "Proposer boisson, dessert ou promo"
+    { titre:"Commande pick-up",
+      objectif:"Encoder une commande à emporter au téléphone, sans erreur.",
+      video:{film:"3 vidéos courtes : prendre l'appel, encoder la pizza, vérifier et terminer.", duree:"1 min 27", url:"videos/comptoir-pickup-1-appel.mp4"},
+      parties:[
+        { titre:"Prendre l'appel",
+          video:{film:"Décrocher, toucher la ligne de l'appel, choisir « Pick-Up ».", duree:"24 s", url:"videos/comptoir-pickup-1-appel.mp4", poster:"videos/posters/comptoir-pickup-1.jpg"},
+          points:[
+            {t:"Décroche : dis bonjour, Domino's et ton prénom", ic:"comptoir", a:[2.9, 8.3]},
+            {t:"Touche la ligne de l'appel (Ligne# 1)", ic:"screen", a:[8.4, 12.7]},
+            {t:"Demande : à emporter ou en livraison ?", ic:"megaphone", a:[13.4, 16.6]},
+            {t:"À emporter : touche « Pick-Up »", ic:"bag", a:[15.2, 19.6], crit:true}
+          ]
+        },
+        { titre:"Encoder la pizza",
+          video:{film:"« Pizza », taille, pâte, recette, « Ajout Pizza », puis proposer un extra.", duree:"32 s", url:"videos/comptoir-pickup-2-pizza.mp4", poster:"videos/posters/comptoir-pickup-2.jpg"},
+          points:[
+            {t:"Touche « Pizza » dans la colonne de droite", ic:"preparation", a:[2.9, 6.8]},
+            {t:"Choisis la taille, puis la pâte (Crust)", ic:"route", a:[6.9, 12.5]},
+            {t:"Choisis la recette et regarde le ticket à gauche", ic:"ticket", a:[12.6, 17.5]},
+            {t:"Touche « Ajout Pizza » pour valider la pizza", ic:"plus", a:[17.6, 21.9], crit:true},
+            {t:"Propose une boisson, une entrée ou un dessert", ic:"can", a:[22, 27.2]}
+          ]
+        },
+        { titre:"Vérifier et terminer",
+          video:{film:"Client, paiement, relire la commande, « Accepter » puis « Oui ».", duree:"31 s", url:"videos/comptoir-pickup-3-terminer.mp4", poster:"videos/posters/comptoir-pickup-3.jpg"},
+          points:[
+            {t:"Touche « Client » : vérifie le nom et le téléphone", ic:"person", a:[2.9, 8.3]},
+            {t:"« Paiements » : « Espèces », puis « Plus tard »", ic:"card", a:[8.4, 15.3]},
+            {t:"« Terminer » : relis la commande et le total", ic:"doc", a:[15.4, 21.7], crit:true},
+            {t:"Touche « Accepter », puis « Oui »", ic:"badge", a:[21.8, 26.8]}
+          ]
+        }
       ],
-      eviter:[
-        "Promettre un délai trop court"
+      si:[
+        ["C'est une livraison", "Toucher « Delivery », demander l'adresse complète et le téléphone"],
+        ["« C'est prêt quand ? »", "Lire « Heure VAE » en haut de l'écran. Ne jamais promettre plus court"],
+        ["Il veut une autre pizza", "« Ajout Pizza », puis taille, pâte, recette"]
       ],
       quiz:[
-        {q:"Juste avant de valider une commande, tu…", ok:"La relis au client", ko:["Annonces seulement le prix", "Demandes s'il est pressé"]},
-        {q:"Pour une livraison, tu demandes…", ok:"L'adresse complète + le téléphone", ko:["Juste la rue", "Juste le nom"]},
-        {q:"Le manager annonce 40 minutes d'attente. Tu dis au client…", ok:"40 minutes", ko:["20 minutes pour lui faire plaisir", "« Ça va aller vite »"]}
+        {q:"Le client vient chercher sa commande. Tu touches…", ok:"« Pick-Up »", ko:["« Delivery »", "« Dine-In »"]},
+        {q:"Dans quel ordre encodes-tu une pizza ?", ok:"Taille, pâte, recette", ko:["Recette, paiement, taille", "Paiement, pâte, taille"]},
+        {q:"Juste avant « Accepter », tu…", ok:"Relis la commande et le total au client", ko:["Raccroches", "Annonces seulement le prix"]}
       ]
     },
     { titre:"Caisse et paiement",
@@ -1299,7 +1325,7 @@ const MOTS = {
   "preparation.3":"allergie allergène sans gluten gants",
   "preparation.4":"nettoyer nettoyage propre fermeture fin service",
   "comptoir.0":"accueil bonjour néerlandais client",
-  "comptoir.1":"commande téléphone appel livraison adresse script promo",
+  "comptoir.1":"commande téléphone appel décrocher ligne pick-up pickup emporter livraison adresse encoder caisse écran pizza taille pâte extras espèces plus tard terminer accepter relire délai promo",
   "comptoir.2":"caisse paiement liquide cash monnaie billet remboursement annulation terminal",
   "comptoir.3":"plainte réclamation agressif froid geste mécontent",
   "comptoir.4":"allergie allergène fiche gluten",
@@ -1310,7 +1336,7 @@ const MOTS = {
   "manager.4":"formation nouveau former"
 };
 /* Situations proposées en un clic dans « Revoir » */
-const SITUATIONS = ["Il paie en cash", "Pas payé", "Une boîte manque", "Client absent", "Accident", "Brûlure"];
+const SITUATIONS = ["Commande pick-up", "Il paie en cash", "Pas payé", "Une boîte manque", "Client absent", "Accident", "Brûlure"];
 /* Mots fréquents proposés dès les premières lettres */
 const POPULAR = ["Fermeture","Ouverture","Allergènes","Caisse","Four","Brûlure","Retard","Malade","Hygiène","Client mécontent","Livraison","Alcool","Argent","Nettoyage","Frigos","Stock","Pâte","Portions","Découpe","Accident","Feu","Pause","Pointage","Remboursement","Téléphone","Adresse","Scooter","Casque","Alarme","Températures","Pourboire","Monnaie","Billet","Sauce","Fromage","Garniture","Boîte","Commande","Pansement","Bijoux","Lavage des mains"];
 /* Mots du terrain → mots des fiches (écrits sans accents) */
@@ -1331,6 +1357,7 @@ const SYN = {
   incendie:"feu", fumee:"feu",
   vol:"menace", agression:"menace", braquage:"menace",
   carton:"boites", topping:"garniture", toppings:"garniture", garnir:"garniture",
+  pickup:"emporter", vae:"emporter", takeaway:"emporter",
   appoint:"monnaie", liquide:"cash", paie:"paye paiement", payer:"paye paiement", paye:"paiement",
   canette:"boisson", soda:"boisson", coca:"boisson", dessert:"cookie", biscuit:"cookie",
   dispatch:"borne", ecran:"borne", tablette:"borne", piquante:"huile", piment:"huile", pub:"flyer", prospectus:"flyer"

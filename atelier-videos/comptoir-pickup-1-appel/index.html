@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../comptoir-pickup-commun/style.css"></head>
+<body><div id="stage"></div>
+<script>
+const V={
+ intro:['FORMATION COMPTOIR · ÉTAPE 1','Commande<br>pick-up','Prendre l\'appel en 3 étapes'],
+ pas:[
+  {s:2.9,e:8.4,titre:'Décroche et salue',texte:'Le téléphone sonne&nbsp;: décroche et dis <b>bonjour</b>.',lib:'Décrocher'},
+  {s:8.4,e:12.8,titre:'Touche la ligne',texte:'L\'appel s\'affiche en <b>Ligne# 1</b>, avec le numéro du client. Touche-la.',lib:'Ligne'},
+  {s:12.8,e:19.8,titre:'Touche Pick-Up',texte:'Le client vient chercher sa commande&nbsp;: choisis <b>«&nbsp;Pick-Up&nbsp;»</b>, pas «&nbsp;Delivery&nbsp;».',lib:'Pick-Up'}],
+ device:8.3, cams:[[0,800,600,.62],[9.2,520,440,.95],[11.7,800,600,.62],[13.4,400,700,1.15],[18,800,600,.62]],
+ ecrans:[[0,'appels'],[11.1,'offres']],
+ taps:[[10.8,190,400,'li1'],[17,319,774,'bPick']],
+ rings:[[9.7,10.7,30,260,320,290],[14.0,16.6,34,650,606,196]],
+ bulles:[[5.6,8.2,'me',640,'«&nbsp;Bonjour, Domino\'s,<br>Léa à l\'appareil&nbsp;!&nbsp;»'],[14.0,17.9,'me',60,'«&nbsp;À emporter ou<br>en livraison&nbsp;?&nbsp;»'],[15.3,17.9,'cl',735,'«&nbsp;À emporter&nbsp;!&nbsp;»']],
+ coches:[18.4], fin:{t:19.8,texte:'Ensuite&nbsp;: <span>la pizza</span>'},
+ scene:`<svg id="phone" width="700" height="600" viewBox="0 0 700 600"><g id="onde" fill="none" stroke="#F08A24" stroke-width="12" stroke-linecap="round"><path d="M60 190q-34 70 0 140"/><path d="M20 160q-52 100 0 200"/><path d="M640 190q34 70 0 140"/><path d="M680 160q52 100 0 200"/></g>
+ <g id="base"><rect x="110" y="110" width="480" height="430" rx="40" fill="#262B33" stroke="#3B424D" stroke-width="6"/><rect x="290" y="150" width="250" height="110" rx="12" fill="#9CC0FF"/><text x="415" y="198" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="#14233F">Appel entrant</text><text x="415" y="236" text-anchor="middle" font-family="Inter" font-weight="600" font-size="26" fill="#14233F">0400 12 34 56</text><g id="keys" fill="#4A525F"></g><path id="fil" fill="none" stroke="#111419" stroke-width="16" stroke-linecap="round"/></g>
+ <g id="comb"><rect x="140" y="130" width="112" height="390" rx="50" fill="#12151A" stroke="#454D59" stroke-width="5"/><rect x="128" y="120" width="136" height="110" rx="34" fill="#1B2027" stroke="#454D59" stroke-width="5"/><rect x="128" y="420" width="136" height="110" rx="34" fill="#1B2027" stroke="#454D59" stroke-width="5"/></g></svg>`,
+ etat(t,a){
+  const k=$('keys');if(!k.childNodes.length)k.innerHTML=[...Array(12)].map((_,i)=>`<rect x="${300+(i%3)*80}" y="${290+Math.floor(i/3)*56}" width="66" height="42" rx="8"/>`).join('');
+  a.show('phone',eOut(pr(t,2.8,3.3))*(1-pr(t,8.1,8.4)));
+  const s=t<4.9&&t%1<.7?1:0,l=eBack(pr(t,4.9,5.5));$('onde').style.opacity=t<4.9?.35+.65*s:0;
+  $('phone').style.transform=`translateX(${s*Math.sin(t*70)*5}px)`;
+  const dx=-90*l,dy=-70*l;$('comb').setAttribute('transform',`translate(${dx} ${dy}) rotate(${-16*l} 196 325)`);
+  $('fil').setAttribute('d',`M${196+dx+60*l} ${510+dy} C ${180} ${600}, ${330} ${600}, 300 525`);$('fil').style.opacity=pr(t,4.9,5.1);
+  a.txt('chrono','00:'+String(Math.max(2,Math.floor(t-3))).padStart(2,'0'));
+  a.on('bPick',t>=17.05);
+ }};
+</script>
+<script src="../comptoir-pickup-commun/moteur.js"></script>
+</body></html>
