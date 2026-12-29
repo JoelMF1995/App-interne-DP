@@ -1108,7 +1108,7 @@ const DATA = [
     },
     { titre:"Commande pick-up",
       objectif:"Encoder une commande à emporter, au téléphone ou au comptoir.",
-      video:{film:"2 vidéos : le client appelle, ou il est devant toi.", duree:"2 min 10", url:"videos/comptoir-pickup-telephone.mp4"},
+      video:{film:"2 vidéos : le client appelle, ou il est devant toi.", duree:"2 min 21", url:"videos/comptoir-pickup-telephone.mp4"},
       parties:[
         { titre:"Au téléphone",
           video:{film:"Une commande à emporter au téléphone, de l'appel à la validation.", duree:"1 min 14", url:"videos/comptoir-pickup-telephone.mp4", poster:"videos/posters/comptoir-pickup-telephone.jpg"},
@@ -1123,19 +1123,22 @@ const DATA = [
           ]
         },
         { titre:"Au comptoir",
-          video:{film:"Le client est devant toi : même bouton, son nom, sa commande, payé maintenant ou plus tard.", duree:"56 s", url:"videos/comptoir-pickup-comptoir.mp4", poster:"videos/posters/comptoir-pickup-comptoir.jpg"},
+          video:{film:"Le client est devant toi : son nom, sa commande, payé maintenant ou plus tard, ton code.", duree:"1 min 07", url:"videos/comptoir-pickup-comptoir.mp4", poster:"videos/posters/comptoir-pickup-comptoir.jpg"},
           points:[
-            {t:"Touche le même bouton, puis « Pick-Up »", ic:"screen", a:[7.4, 12.9]},
-            {t:"« Client » : demande et note son nom", ic:"person", a:[13, 19.4]},
+            {t:"Touche Ligne# 1, puis « Pick-Up »", ic:"screen", a:[7.4, 12.9]},
+            {t:"« Client » : tape son nom", ic:"person", a:[13, 19.4]},
             {t:"Taille, pâte, recette, « Ajout Pizza »", ic:"preparation", a:[19.5, 28.8]},
-            {t:"Payé : « Maintenant ». Sinon : « Plus tard »", ic:"card", a:[29, 39.6], crit:true},
-            {t:"« Terminer », relis, « Accepter », « Oui »", ic:"doc", a:[39.7, 49.8]}
+            {t:"Payé : « Maintenant ». Sinon : « Plus tard »", ic:"card", a:[29, 37.6], crit:true},
+            {t:"« Maintenant » : « Adjust Amount »", ic:"register", a:[37.7, 44.1]},
+            {t:"« Terminer », relis, « Accepter », « Oui »", ic:"doc", a:[44.2, 53.5]},
+            {t:"Tape ton code et ton mot de passe", ic:"manager", a:[53.6, 61.3]}
           ]
         }
       ],
       si:[
         ["C'est une livraison", "Toucher « Delivery » : voir « Commande en livraison »"],
         ["« C'est prêt quand ? »", "Lire « Heure VAE » en haut de l'écran. Ne jamais promettre plus court"],
+        ["« Missing Amount » en rouge", "Toucher « Adjust Amount » : le montant revient"],
         ["Il veut une autre pizza", "« Ajout Pizza », puis taille, pâte, recette"]
       ],
       quiz:[
@@ -1350,7 +1353,7 @@ const MOTS = {
   "preparation.3":"allergie allergène sans gluten gants",
   "preparation.4":"nettoyer nettoyage propre fermeture fin service",
   "comptoir.0":"accueil bonjour néerlandais client",
-  "comptoir.1":"commande téléphone comptoir devant sur place nom maintenant payé appel décrocher ligne pick-up pickup emporter livraison adresse encoder caisse écran pizza taille pâte extras espèces plus tard terminer accepter relire délai promo",
+  "comptoir.1":"commande téléphone comptoir devant sur place nom maintenant payé missing adjust amount montant code mot de passe appel décrocher ligne pick-up pickup emporter livraison adresse encoder caisse écran pizza taille pâte extras espèces plus tard terminer accepter relire délai promo",
   "comptoir.2":"commande téléphone appel décrocher ligne delivery livraison livrer adresse rue numéro commune étage sonnette code instructions encoder écran pizza taille pâte extras espèces plus tard terminer accepter relire délai",
   "comptoir.3":"caisse paiement liquide cash monnaie billet remboursement annulation terminal",
   "comptoir.4":"plainte réclamation agressif froid geste mécontent",
