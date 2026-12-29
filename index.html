@@ -693,6 +693,9 @@ a.choice:not(.choice-main):active{transform:translateY(3px);box-shadow:0 1px 0 v
 .cv-x,.cv-back{background:#FFFFFF;border:2px solid var(--rn-b);box-shadow:0 3px 0 var(--rn-e)}
 .cv-back:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--rn-e)}
 
+.pts2.many{gap:9px}
+.pts2.many .pt-btn{padding-block:5px}
+
 /* ===== Fin de formation ===== */
 .fin{display:grid;justify-items:center;text-align:center;padding-top:28px}
 .fin .vbadge{background:var(--blue);color:var(--on)}
@@ -1115,7 +1118,7 @@ const DATA = [
             {t:"Taille, pâte, recette, « Ajout Pizza »", ic:"preparation", a:[19.8, 38.8]},
             {t:"Propose un extra", ic:"can", a:[38.9, 44.1]},
             {t:"Vérifie nom et téléphone", ic:"person", a:[44.3, 49.7]},
-            {t:"« Espèces », « Plus tard »", ic:"card", a:[49.8, 56.7]},
+            {t:"« Espèces », « Plus tard »", ic:"card", a:[49.8, 56.7]},
             {t:"« Terminer », relis, « Accepter », « Oui »", ic:"doc", a:[56.8, 68.2]}
           ]
         }
@@ -1905,7 +1908,7 @@ function cardBody(p, i, m, card, key){
     const photo = !ph ? "" : `<button class="cv-photo sm${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
     const clips = pt.video.url && pt.points.some(x => x.a);
     return `<span class="cv-k">${m.parties.length > 1 ? `Partie ${card.n + 1}/${m.parties.length} · ` : ""}À retenir</span><p class="cv-part">${esc(pt.titre)}</p>${photo}
-    <ul class="pts2">${pt.points.map(x => `<li><button class="pt-btn${x.crit ? " crit" : ""}"${x.a && pt.video.url ? ` data-act="clip" data-keys="${key}" data-part="${card.n}" data-t0="${x.a[0]}" data-t1="${x.a[1]}"` : ""}><span class="pt-ic">${I[x.ic] || I.tick}</span><span class="pt-tx">${x.crit ? "<small>Important</small>" : ""}${md(x.t)}</span><span class="pt-play">${x.a && pt.video.url ? I.play : ""}</span></button></li>`).join("")}</ul>
+    <ul class="pts2${pt.points.length > 5 ? " many" : ""}">${pt.points.map(x => `<li><button class="pt-btn${x.crit ? " crit" : ""}"${x.a && pt.video.url ? ` data-act="clip" data-keys="${key}" data-part="${card.n}" data-t0="${x.a[0]}" data-t1="${x.a[1]}"` : ""}><span class="pt-ic">${I[x.ic] || I.tick}</span><span class="pt-tx">${x.crit ? "<small>Important</small>" : ""}${md(x.t)}</span><span class="pt-play">${x.a && pt.video.url ? I.play : ""}</span></button></li>`).join("")}</ul>
     ${clips ? `<p class="pt-hint">Touche un point pour revoir ce passage de la vidéo.</p>` : ""}`;
   }
   if(card.t === "fin"){
