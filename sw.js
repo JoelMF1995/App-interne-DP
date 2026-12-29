@@ -3,7 +3,7 @@
    - Photos, miniatures, icônes : copie locale tout de suite, mise à jour en arrière-plan.
    - Vidéos : gardées sur le téléphone après la première lecture (lecture par morceaux gérée ici, nécessaire sur iPhone).
    Si tu remplaces une vidéo ou une photo SANS changer son nom, augmente le numéro de CACHE ci-dessous. */
-const CACHE = "premier-shift-1";
+const CACHE = "premier-shift-2";
 const pending = new Set();
 
 self.addEventListener("install", e => {
