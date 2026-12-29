@@ -1107,11 +1107,11 @@ const DATA = [
       ]
     },
     { titre:"Commande pick-up",
-      objectif:"Encoder une commande à emporter au téléphone, sans erreur.",
-      video:{film:"Une commande à emporter au téléphone, de l'appel à la validation.", duree:"1 min 14", url:"videos/comptoir-pickup.mp4"},
+      objectif:"Encoder une commande à emporter, au téléphone ou au comptoir.",
+      video:{film:"2 vidéos : le client appelle, ou il est devant toi.", duree:"2 min 10", url:"videos/comptoir-pickup-telephone.mp4"},
       parties:[
-        { titre:"De l'appel à la validation",
-          video:{film:"Une commande à emporter au téléphone, de l'appel à la validation.", duree:"1 min 14", url:"videos/comptoir-pickup.mp4", poster:"videos/posters/comptoir-pickup.jpg"},
+        { titre:"Au téléphone",
+          video:{film:"Une commande à emporter au téléphone, de l'appel à la validation.", duree:"1 min 14", url:"videos/comptoir-pickup-telephone.mp4", poster:"videos/posters/comptoir-pickup-telephone.jpg"},
           points:[
             {t:"Décroche, touche la ligne", ic:"comptoir", a:[2.9, 12.7]},
             {t:"Touche « Pick-Up »", ic:"bag", a:[13.4, 19.6], crit:true},
@@ -1120,6 +1120,16 @@ const DATA = [
             {t:"Vérifie nom et téléphone", ic:"person", a:[44.3, 49.7]},
             {t:"« Espèces », « Plus tard »", ic:"card", a:[49.8, 56.7]},
             {t:"« Terminer », relis, « Accepter », « Oui »", ic:"doc", a:[56.8, 68.2]}
+          ]
+        },
+        { titre:"Au comptoir",
+          video:{film:"Le client est devant toi : même bouton, son nom, sa commande, payé maintenant ou plus tard.", duree:"56 s", url:"videos/comptoir-pickup-comptoir.mp4", poster:"videos/posters/comptoir-pickup-comptoir.jpg"},
+          points:[
+            {t:"Touche le même bouton, puis « Pick-Up »", ic:"screen", a:[7.4, 12.9]},
+            {t:"« Client » : demande et note son nom", ic:"person", a:[13, 19.4]},
+            {t:"Taille, pâte, recette, « Ajout Pizza »", ic:"preparation", a:[19.5, 28.8]},
+            {t:"Payé : « Maintenant ». Sinon : « Plus tard »", ic:"card", a:[29, 39.6], crit:true},
+            {t:"« Terminer », relis, « Accepter », « Oui »", ic:"doc", a:[39.7, 49.8]}
           ]
         }
       ],
@@ -1130,7 +1140,7 @@ const DATA = [
       ],
       quiz:[
         {q:"Le client vient chercher sa commande. Tu touches…", ok:"« Pick-Up »", ko:["« Delivery »", "« Dine-In »"]},
-        {q:"Dans quel ordre encodes-tu une pizza ?", ok:"Taille, pâte, recette", ko:["Recette, paiement, taille", "Paiement, pâte, taille"]},
+        {q:"Au comptoir, le client paie tout de suite. Tu touches…", ok:"« Maintenant »", ko:["« Plus tard »", "« Quitter Command »"]},
         {q:"Juste avant « Accepter », tu…", ok:"Relis la commande et le total au client", ko:["Raccroches", "Annonces seulement le prix"]}
       ]
     },
@@ -1312,7 +1322,7 @@ const MOTS = {
   "preparation.3":"allergie allergène sans gluten gants",
   "preparation.4":"nettoyer nettoyage propre fermeture fin service",
   "comptoir.0":"accueil bonjour néerlandais client",
-  "comptoir.1":"commande téléphone appel décrocher ligne pick-up pickup emporter livraison adresse encoder caisse écran pizza taille pâte extras espèces plus tard terminer accepter relire délai promo",
+  "comptoir.1":"commande téléphone comptoir devant sur place nom maintenant payé appel décrocher ligne pick-up pickup emporter livraison adresse encoder caisse écran pizza taille pâte extras espèces plus tard terminer accepter relire délai promo",
   "comptoir.2":"caisse paiement liquide cash monnaie billet remboursement annulation terminal",
   "comptoir.3":"plainte réclamation agressif froid geste mécontent",
   "comptoir.4":"allergie allergène fiche gluten",
@@ -1364,7 +1374,7 @@ const LIVE_TTL = 12 * 3600 * 1000; /* la check-list « Revoir » se remet à zé
 const STATIONS = [
   {id:"ligne", nom:"Ligne de préparation", ic:"preparation", fiches:["preparation.1","preparation.0","preparation.3"]},
   {id:"four", nom:"Four & découpe", ic:"flame", fiches:["preparation.2"]},
-  {id:"caisse", nom:"Comptoir & caisse", ic:"register", fiches:["comptoir.0","comptoir.2","comptoir.3","comptoir.4"]},
+  {id:"caisse", nom:"Comptoir & caisse", ic:"register", fiches:["comptoir.0","comptoir.1","comptoir.2","comptoir.3","comptoir.4"]},
   {id:"telephone", nom:"Téléphone", ic:"comptoir", fiches:["comptoir.1"]},
   {id:"depart", nom:"Départ livreurs", ic:"livreur", fiches:["livreur.0","livreur.1","livreur.2","livreur.3"]},
   {id:"lavabo", nom:"Lavabo", ic:"drop", fiches:["bienvenue.1"]},

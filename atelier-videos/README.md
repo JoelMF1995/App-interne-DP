@@ -9,9 +9,10 @@ Pour une nouvelle vidéo : partir de la source la plus proche, la copier dans un
 | `livreur-1-borne/` | `videos/livreur-depart-1-borne.mp4` — la borne de départ (5 étapes) | 29 s |
 | `livreur-2-commande/` | `videos/livreur-depart-2-commande.mp4` — vérifier la commande (5 contrôles) | 46 s |
 | `livreur-3-sac/` | `videos/livreur-depart-3-sac.mp4` — le sac et le départ (4 gestes) | 36 s |
-| `comptoir-pickup/` | `videos/comptoir-pickup.mp4` — commande pick-up, de l'appel à la validation (12 étapes) | 74 s |
+| `comptoir-pickup-telephone/` | `videos/comptoir-pickup-telephone.mp4` — pick-up au téléphone (12 étapes) | 74 s |
+| `comptoir-pickup-comptoir/` | `videos/comptoir-pickup-comptoir.mp4` — pick-up au comptoir (6 étapes) | 56 s |
 
-`comptoir-pickup-commun/` contient les écrans de la caisse et le moteur de cette vidéo : `comptoir-pickup/index.html` ne décrit que le scénario (étapes, gestes, bulles). À réutiliser pour la commande en livraison.
+`comptoir-pickup-commun/` contient les écrans de la caisse et le moteur partagés par ces vidéos : chaque `index.html` ne décrit que le scénario (étapes, gestes, bulles). À réutiliser pour la commande en livraison.
 
 ## Rendu
 
