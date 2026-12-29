@@ -11,8 +11,9 @@ Pour une nouvelle vidéo : partir de la source la plus proche, la copier dans un
 | `livreur-3-sac/` | `videos/livreur-depart-3-sac.mp4` — le sac et le départ (4 gestes) | 36 s |
 | `comptoir-pickup-telephone/` | `videos/comptoir-pickup-telephone.mp4` — pick-up au téléphone (12 étapes) | 74 s |
 | `comptoir-pickup-comptoir/` | `videos/comptoir-pickup-comptoir.mp4` — pick-up au comptoir (6 étapes) | 56 s |
+| `comptoir-livraison/` | `videos/comptoir-livraison.mp4` — commande en livraison au téléphone (13 étapes) | 84 s |
 
-`comptoir-pickup-commun/` contient les écrans de la caisse et le moteur partagés par ces vidéos : chaque `index.html` ne décrit que le scénario (étapes, gestes, bulles). À réutiliser pour la commande en livraison.
+`comptoir-pickup-commun/` contient les écrans de la caisse et le moteur partagés par ces vidéos : chaque `index.html` ne décrit que le scénario (étapes, gestes, bulles). La livraison les utilise aussi (`livraison:true`).
 
 ## Rendu
 

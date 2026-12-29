@@ -1134,7 +1134,7 @@ const DATA = [
         }
       ],
       si:[
-        ["C'est une livraison", "Toucher « Delivery », demander l'adresse complète et le téléphone"],
+        ["C'est une livraison", "Toucher « Delivery » : voir « Commande en livraison »"],
         ["« C'est prêt quand ? »", "Lire « Heure VAE » en haut de l'écran. Ne jamais promettre plus court"],
         ["Il veut une autre pizza", "« Ajout Pizza », puis taille, pâte, recette"]
       ],
@@ -1142,6 +1142,34 @@ const DATA = [
         {q:"Le client vient chercher sa commande. Tu touches…", ok:"« Pick-Up »", ko:["« Delivery »", "« Dine-In »"]},
         {q:"Au comptoir, le client paie tout de suite. Tu touches…", ok:"« Maintenant »", ko:["« Plus tard »", "« Quitter Command »"]},
         {q:"Juste avant « Accepter », tu…", ok:"Relis la commande et le total au client", ko:["Raccroches", "Annonces seulement le prix"]}
+      ]
+    },
+    { titre:"Commande en livraison",
+      objectif:"Encoder une livraison au téléphone, avec la bonne adresse.",
+      video:{film:"Une commande en livraison au téléphone, de l'appel à la validation.", duree:"1 min 24", url:"videos/comptoir-livraison.mp4"},
+      parties:[
+        { titre:"De l'appel à la validation",
+          video:{film:"Une commande en livraison au téléphone, de l'appel à la validation.", duree:"1 min 24", url:"videos/comptoir-livraison.mp4", poster:"videos/posters/comptoir-livraison.jpg"},
+          points:[
+            {t:"Décroche, touche la ligne", ic:"comptoir", a:[2.9, 12.7]},
+            {t:"Touche « Delivery »", ic:"livreur", a:[13.4, 19.6]},
+            {t:"Encode la pizza, propose un extra", ic:"preparation", a:[19.8, 44.1]},
+            {t:"« Client » : relis l'adresse complète", ic:"pin", a:[44.3, 51.2], crit:true},
+            {t:"Note l'étage, la sonnette, le code", ic:"doc", a:[51.3, 57.2]},
+            {t:"« Espèces », « Plus tard »", ic:"card", a:[57.3, 64.2]},
+            {t:"« Terminer », relis, « Accepter », « Oui »", ic:"badge", a:[64.3, 78]}
+          ]
+        }
+      ],
+      si:[
+        ["L'adresse est fausse ou vide", "Toucher « Client » et corriger la rue, le numéro, le code postal et la commune"],
+        ["« J'attends combien de temps ? »", "Lire « Heure de Livraison » en haut de l'écran. Ne jamais promettre plus court"],
+        ["Il vient chercher sa commande", "Toucher « Pick-Up » : voir « Commande pick-up »"]
+      ],
+      quiz:[
+        {q:"Le client veut être livré. Tu touches…", ok:"« Delivery »", ko:["« Pick-Up »", "« Dine-In »"]},
+        {q:"Où notes-tu l'étage et la sonnette ?", ok:"Dans « Instructions Livraison »", ko:["Sur un bout de papier", "Nulle part, le livreur appellera"]},
+        {q:"Avant « Accepter », tu relis…", ok:"La commande, le total, l'adresse et le délai", ko:["Seulement le prix", "Seulement le nom du client"]}
       ]
     },
     { titre:"Caisse et paiement",
@@ -1323,9 +1351,10 @@ const MOTS = {
   "preparation.4":"nettoyer nettoyage propre fermeture fin service",
   "comptoir.0":"accueil bonjour néerlandais client",
   "comptoir.1":"commande téléphone comptoir devant sur place nom maintenant payé appel décrocher ligne pick-up pickup emporter livraison adresse encoder caisse écran pizza taille pâte extras espèces plus tard terminer accepter relire délai promo",
-  "comptoir.2":"caisse paiement liquide cash monnaie billet remboursement annulation terminal",
-  "comptoir.3":"plainte réclamation agressif froid geste mécontent",
-  "comptoir.4":"allergie allergène fiche gluten",
+  "comptoir.2":"commande téléphone appel décrocher ligne delivery livraison livrer adresse rue numéro commune étage sonnette code instructions encoder écran pizza taille pâte extras espèces plus tard terminer accepter relire délai",
+  "comptoir.3":"caisse paiement liquide cash monnaie billet remboursement annulation terminal",
+  "comptoir.4":"plainte réclamation agressif froid geste mécontent",
+  "comptoir.5":"allergie allergène fiche gluten",
   "manager.0":"ouverture ouvrir matin alarme four températures caisse briefing",
   "manager.1":"rush postes pauses équipe doublure",
   "manager.2":"stock inventaire commande fournisseur pâte pertes",
@@ -1333,7 +1362,7 @@ const MOTS = {
   "manager.4":"formation nouveau former"
 };
 /* Situations proposées en un clic dans « Revoir » */
-const SITUATIONS = ["Commande pick-up", "Il paie en cash", "Pas payé", "Une boîte manque", "Client absent", "Accident", "Brûlure"];
+const SITUATIONS = ["Commande pick-up", "Commande en livraison", "Il paie en cash", "Pas payé", "Une boîte manque", "Client absent", "Accident", "Brûlure"];
 /* Mots fréquents proposés dès les premières lettres */
 const POPULAR = ["Fermeture","Ouverture","Allergènes","Caisse","Four","Brûlure","Retard","Malade","Hygiène","Client mécontent","Livraison","Alcool","Argent","Nettoyage","Frigos","Stock","Pâte","Portions","Découpe","Accident","Feu","Pause","Pointage","Remboursement","Téléphone","Adresse","Scooter","Casque","Alarme","Températures","Pourboire","Monnaie","Billet","Sauce","Fromage","Garniture","Boîte","Commande","Pansement","Bijoux","Lavage des mains"];
 /* Mots du terrain → mots des fiches (écrits sans accents) */
@@ -1354,18 +1383,18 @@ const SYN = {
   incendie:"feu", fumee:"feu",
   vol:"menace", agression:"menace", braquage:"menace",
   carton:"boites", topping:"garniture", toppings:"garniture", garnir:"garniture",
-  pickup:"emporter", vae:"emporter", takeaway:"emporter",
+  delivery:"livraison", pickup:"emporter", vae:"emporter", takeaway:"emporter",
   appoint:"monnaie", liquide:"cash", paie:"paye paiement", payer:"paye paiement", paye:"paiement",
   canette:"boisson", soda:"boisson", coca:"boisson", dessert:"cookie", biscuit:"cookie",
   dispatch:"borne", ecran:"borne", tablette:"borne", piquante:"huile", piment:"huile", pub:"flyer", prospectus:"flyer"
 };
 /* « Maintenant » : la fiche utile selon l'heure et le poste */
 const MOMENTS = [
-  {de:6, a:11, nom:"Ouverture", f:{manager:"manager.0", preparation:"preparation.0", comptoir:"comptoir.2", livreur:"livreur.1"}, std:["manager.0","bienvenue.1"]},
+  {de:6, a:11, nom:"Ouverture", f:{manager:"manager.0", preparation:"preparation.0", comptoir:"comptoir.3", livreur:"livreur.1"}, std:["manager.0","bienvenue.1"]},
   {de:11, a:14.5, nom:"Rush du midi", f:{manager:"manager.1", preparation:"preparation.1", comptoir:"comptoir.1", livreur:"livreur.0"}, std:["comptoir.1","preparation.1"]},
-  {de:14.5, a:17.5, nom:"Entre deux rushs", f:{manager:"manager.2", preparation:"preparation.4", comptoir:"comptoir.4", livreur:"livreur.3"}, std:["preparation.0","manager.2"]},
+  {de:14.5, a:17.5, nom:"Entre deux rushs", f:{manager:"manager.2", preparation:"preparation.4", comptoir:"comptoir.5", livreur:"livreur.3"}, std:["preparation.0","manager.2"]},
   {de:17.5, a:21.5, nom:"Rush du soir", f:{manager:"manager.1", preparation:"preparation.1", comptoir:"comptoir.1", livreur:"livreur.2"}, std:["comptoir.1","preparation.1"]},
-  {de:21.5, a:30, nom:"Fermeture", f:{manager:"manager.3", preparation:"preparation.4", comptoir:"comptoir.2", livreur:"livreur.3"}, std:["manager.3","preparation.4"]}
+  {de:21.5, a:30, nom:"Fermeture", f:{manager:"manager.3", preparation:"preparation.4", comptoir:"comptoir.3", livreur:"livreur.3"}, std:["manager.3","preparation.4"]}
 ];
 const LIVE_TTL = 12 * 3600 * 1000; /* la check-list « Revoir » se remet à zéro après 12 h (shift suivant) */
 
@@ -1374,8 +1403,8 @@ const LIVE_TTL = 12 * 3600 * 1000; /* la check-list « Revoir » se remet à zé
 const STATIONS = [
   {id:"ligne", nom:"Ligne de préparation", ic:"preparation", fiches:["preparation.1","preparation.0","preparation.3"]},
   {id:"four", nom:"Four & découpe", ic:"flame", fiches:["preparation.2"]},
-  {id:"caisse", nom:"Comptoir & caisse", ic:"register", fiches:["comptoir.0","comptoir.1","comptoir.2","comptoir.3","comptoir.4"]},
-  {id:"telephone", nom:"Téléphone", ic:"comptoir", fiches:["comptoir.1"]},
+  {id:"caisse", nom:"Comptoir & caisse", ic:"register", fiches:["comptoir.0","comptoir.1","comptoir.2","comptoir.3","comptoir.4","comptoir.5"]},
+  {id:"telephone", nom:"Téléphone", ic:"comptoir", fiches:["comptoir.1","comptoir.2"]},
   {id:"depart", nom:"Départ livreurs", ic:"livreur", fiches:["livreur.0","livreur.1","livreur.2","livreur.3"]},
   {id:"lavabo", nom:"Lavabo", ic:"drop", fiches:["bienvenue.1"]},
   {id:"plonge", nom:"Plonge & nettoyage", ic:"sparkle", fiches:["preparation.4"]},
@@ -1430,14 +1459,20 @@ const I = {
 /* ====== État (progression perso, sur ce téléphone) ====== */
 const KEY = "premier-shift-v1";
 const byId = Object.fromEntries(DATA.map(p => [p.id, p]));
-const fresh = () => ({c:{}, m:{}, qz:{}, seen:{}, ok:{}, vc:{}, v:{}, live:{}, name:"", skip:false, postes:[], mode:"", recent:[], qrBase:""});
+const fresh = () => ({c:{}, m:{}, qz:{}, seen:{}, ok:{}, vc:{}, v:{}, live:{}, ver:2, name:"", skip:false, postes:[], mode:"", recent:[], qrBase:""});
 let S = load();
 function load(){
   const d = fresh();
   try{
     const raw = localStorage.getItem(KEY);
     if(raw){
-      const o = Object.assign(d, JSON.parse(raw));
+      const old = JSON.parse(raw), o = Object.assign(d, old);
+      if(!(old.ver >= 2)){ /* « Commande en livraison » ajoutée en 3e position du Comptoir : on décale la progression des modules suivants */
+        const up = k => String(k).replace(/^comptoir\.([2-4])$/, (_, n) => "comptoir." + (+n + 1));
+        ["m","qz","seen","live"].forEach(f => { o[f] = Object.fromEntries(Object.entries(o[f] || {}).map(([k, v]) => [up(k), v])); });
+        if(Array.isArray(o.recent)) o.recent = o.recent.map(x => typeof x === "string" ? up(x) : x);
+        o.ver = 2;
+      }
       if(!Array.isArray(o.postes)) o.postes = [];
       if(o.poste && !o.postes.length) o.postes = [o.poste]; /* ancienne version : un seul poste */
       Object.keys(o.v || {}).forEach(k => { o.ok[k] = true; }); /* ancienne version : validation du manager */
