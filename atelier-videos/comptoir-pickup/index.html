@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="../comptoir-pickup-commun/style.css"></head>
+<body><div id="stage"></div>
+<script>
+const V={
+ intro:['FORMATION COMPTOIR','Commande<br>pick-up','De l\'appel à la validation'],
+ pas:[
+  {"s":2.9,"e":8.4,"titre":"Décroche et salue","texte":"Le téléphone sonne&nbsp;: décroche et dis <b>bonjour</b>."},
+  {"s":8.4,"e":12.8,"titre":"Touche la ligne","texte":"L'appel s'affiche en <b>Ligne# 1</b>, avec le numéro du client. Touche-la."},
+  {"s":12.8,"e":19.8,"titre":"Touche Pick-Up","texte":"Le client vient chercher sa commande&nbsp;: choisis <b>«&nbsp;Pick-Up&nbsp;»</b>, pas «&nbsp;Delivery&nbsp;»."},
+  {"s":19.8,"e":23.8,"titre":"Ouvre « Pizza »","texte":"Dans la colonne de droite, touche <b>«&nbsp;Pizza&nbsp;»</b>."},
+  {"s":23.8,"e":29.5,"titre":"Taille, puis pâte","texte":"Choisis la <b>taille</b>, puis la <b>pâte</b> juste en dessous (Crust)."},
+  {"s":29.5,"e":34.5,"titre":"Choisis la recette","texte":"Touche la pizza demandée. Elle s'affiche <b>à gauche, avec son prix</b>."},
+  {"s":34.5,"e":38.9,"titre":"Touche Ajout Pizza","texte":"<b>«&nbsp;Ajout Pizza&nbsp;»</b> valide la pizza. Tu peux encoder la suivante."},
+  {"s":38.9,"e":44.3,"titre":"Propose un extra","texte":"Une <b>boisson, une entrée ou un dessert</b>&nbsp;? C'est dans «&nbsp;Extras&nbsp;»."},
+  {"s":44.3,"e":49.8,"titre":"Vérifie le client","texte":"Touche <b>«&nbsp;Client&nbsp;»</b> et vérifie <b>le nom et le téléphone</b>."},
+  {"s":49.8,"e":56.8,"titre":"Note le paiement","texte":"Il paie au magasin&nbsp;: <b>«&nbsp;Espèces&nbsp;»</b>, puis <b>«&nbsp;Plus&nbsp;tard&nbsp;»</b>."},
+  {"s":56.8,"e":63.2,"titre":"Relis la commande","texte":"Touche <b>«&nbsp;Terminer&nbsp;»</b> et relis <b>la commande et le total</b> au client."},
+  {"s":63.2,"e":68.4,"titre":"Accepter, puis Oui","texte":"Touche <b>«&nbsp;Accepter&nbsp;»</b>, puis <b>«&nbsp;Oui&nbsp;»</b>. La commande est enregistrée."}],
+ chap:[['L\'appel',0,2],['La pizza',3,7],['Vérifier et terminer',8,11]],
+ resume:['Décroche, salue, touche la ligne','Touche «&nbsp;Pick-Up&nbsp;»','Taille, pâte, recette, «&nbsp;Ajout&nbsp;»','Propose un extra','Vérifie le nom et le téléphone','«&nbsp;Espèces&nbsp;», puis «&nbsp;Plus tard&nbsp;»','Relis, «&nbsp;Accepter&nbsp;», «&nbsp;Oui&nbsp;»'],
+ device:8.3, cams:[
+  [0,800,600,0.62],
+  [9.2,520,440,0.95],
+  [11.7,800,600,0.62],
+  [13.4,400,700,1.15],
+  [18,800,600,0.62],
+  [20.6,1210,560,0.95],
+  [22.5,800,600,0.62],
+  [24.2,720,360,1.02],
+  [29.9,650,700,0.85],
+  [32.5,330,420,1.15],
+  [35,720,330,1],
+  [37.5,800,600,0.62],
+  [39.5,1180,600,0.95],
+  [43.5,800,600,0.62],
+  [45,1210,400,0.95],
+  [46.6,560,400,1],
+  [50,1210,820,0.95],
+  [51.8,560,400,1],
+  [55,820,700,0.8],
+  [57.1,1210,980,0.95],
+  [58.7,790,480,0.95],
+  [63.5,560,820,1.05],
+  [65,800,590,1.1],
+  [67.1,800,600,0.62]],
+ ecrans:[
+  [0,"appels"],
+  [11.1,"offres"],
+  [22.3,"pizza"],
+  [46.3,"client"],
+  [51.4,"paiement"],
+  [58.4,"recap"]],
+ taps:[
+  [10.8,190,400,"li1"],
+  [17,319,774,"bPick"],
+  [22,1460,549,"nav2"],
+  [25.9,576,299,"ta1"],
+  [28,576,471,"cr1"],
+  [31.6,494,891,"sp6"],
+  [36.2,645,101,"bAjout"],
+  [46,1460,260,"nav0"],
+  [51.1,1460,981,"nav5"],
+  [53,416,235,"me0"],
+  [54.5,650,493,"bLater"],
+  [58.1,1460,1126,"nav6"],
+  [64.5,460,925,"bAcc"],
+  [66.4,680,730,"bOui"]],
+ rings:[
+  [9.7,10.7,30,260,320,290],
+  [14,16.6,34,650,606,196],
+  [24.7,25.7,320,194,992,172],
+  [26.6,27.8,320,366,992,172],
+  [33.1,34.4,-4,190,308,148],
+  [39.9,43.6,1322,615,284,152],
+  [47.4,49.6,36,218,860,146],
+  [55.5,56.7,790,1000,510,64],
+  [59.3,61.1,340,176,956,290],
+  [61,62.9,340,494,780,64]],
+ bulles:[
+  [5.6,8.2,"me",640,"«&nbsp;Bonjour, Domino's,<br>Léa à l'appareil&nbsp;!&nbsp;»"],
+  [14,17.9,"me",60,"«&nbsp;À emporter ou<br>en livraison&nbsp;?&nbsp;»"],
+  [15.3,17.9,"cl",735,"«&nbsp;À emporter&nbsp;!&nbsp;»"],
+  [40.1,43.6,"me",90,"«&nbsp;Une boisson ou<br>un dessert avec ça&nbsp;?&nbsp;»"],
+  [41.6,43.6,"cl",690,"«&nbsp;Non merci&nbsp;!&nbsp;»"],
+  [59.6,63,"me",690,"«&nbsp;Une BBQ Chicken 30&nbsp;cm,<br>18,50&nbsp;€. C'est bien ça&nbsp;?&nbsp;»"]],
+ coches:[18.4,36.9,67.1], fin:{t:68.4,texte:'«&nbsp;À tout de suite<span>&nbsp;!</span>&nbsp;»'},
+ scene:`<svg id="phone" width="700" height="600" viewBox="0 0 700 600"><g id="onde" fill="none" stroke="#F08A24" stroke-width="12" stroke-linecap="round"><path d="M60 190q-34 70 0 140"/><path d="M20 160q-52 100 0 200"/><path d="M640 190q34 70 0 140"/><path d="M680 160q52 100 0 200"/></g>
+ <g id="base"><rect x="110" y="110" width="480" height="430" rx="40" fill="#262B33" stroke="#3B424D" stroke-width="6"/><rect x="290" y="150" width="250" height="110" rx="12" fill="#9CC0FF"/><text x="415" y="198" text-anchor="middle" font-family="Inter" font-weight="800" font-size="28" fill="#14233F">Appel entrant</text><text x="415" y="236" text-anchor="middle" font-family="Inter" font-weight="600" font-size="26" fill="#14233F">0400 12 34 56</text><g id="keys" fill="#4A525F"></g><path id="fil" fill="none" stroke="#111419" stroke-width="16" stroke-linecap="round"/></g>
+ <g id="comb"><rect x="140" y="130" width="112" height="390" rx="50" fill="#12151A" stroke="#454D59" stroke-width="5"/><rect x="128" y="120" width="136" height="110" rx="34" fill="#1B2027" stroke="#454D59" stroke-width="5"/><rect x="128" y="420" width="136" height="110" rx="34" fill="#1B2027" stroke="#454D59" stroke-width="5"/></g></svg>`,
+ etat(t,a){
+  const k=$('keys');if(!k.childNodes.length)k.innerHTML=[...Array(12)].map((_,i)=>`<rect x="${300+(i%3)*80}" y="${290+Math.floor(i/3)*56}" width="66" height="42" rx="8"/>`).join('');
+  a.show('phone',eOut(pr(t,2.8,3.3))*(1-pr(t,8.1,8.4)));
+  const s=t<4.9&&t%1<.7?1:0,l=eBack(pr(t,4.9,5.5));$('onde').style.opacity=t<4.9?.35+.65*s:0;
+  $('phone').style.transform=`translateX(${s*Math.sin(t*70)*5}px)`;
+  const dx=-90*l,dy=-70*l;$('comb').setAttribute('transform',`translate(${dx} ${dy}) rotate(${-16*l} 196 325)`);
+  $('fil').setAttribute('d',`M${196+dx+60*l} ${510+dy} C ${180} ${600}, ${330} ${600}, 300 525`);$('fil').style.opacity=pr(t,4.9,5.1);
+  a.txt('chrono','00:'+String(Math.max(2,Math.floor(t-3))).padStart(2,'0'));
+  a.on('bPick',t>=17.05);
+ 
+  /* La pizza */
+  const act=t>=25.95&&t<36.3;
+  a.on('ta1',act);a.on('cr1',t>=28.05&&t<36.3);a.on('sp6',t>=31.65&&t<36.3);a.on('sp5',t>=25.95&&t<31.65);
+  ['bAjout','bM','bP','bSup'].forEach(i=>a.off(i,!act));
+  a.show('lp',eOut(pr(t,31.7,32.1)));a.txt('totP',t>=31.7?'€18,50':'€0,00');['totQ','totR'].forEach(i=>a.txt(i,'€18,50'));
+  /* Paiement et validation */
+  const e=t>=53.05,q=t>=54.55;a.on('me0',e);a.on('bLater',q);
+  a.show('cash',e?1:0);a.show('nol',e&&!q?1:0);a.show('cashP',q?1:0);a.txt('cashT',q?'Cash-Plus tard':'Cash');a.show('soumis',e?1:0);a.txt('later',q?'€18,50':'€0,00');
+  a.off('bNow',!e);a.off('bLater',!e);
+  const p=eOut(pr(t,64.7,65))*(1-pr(t,66.65,66.9));a.show('pop',p);$('pop').style.transform=`scale(${lerp(.88,1,p)})`;
+ }};
+</script>
+<script src="../comptoir-pickup-commun/moteur.js"></script>
+</body></html>

@@ -42,7 +42,7 @@ recap:()=>ticket()+lignePizza('lr')+totalG('totR')+tete(310,'Terminer')+T(700,74
  +`<div id="pop" style="left:400px;top:330px;width:800px;height:520px;background:linear-gradient(#7FB0F0 0,#5E7BE4 110px,#2A35A8 112px);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 4px #10173F">${T(40,30,'Commande Terminée ?','','color:#fff;font-size:44px;font-weight:800')}${T(40,150,'Numéro de commande : 14\nBalance : '+PX,'','color:#fff;font-size:38px;font-weight:800')}${B(180,330,200,140,'Oui','bOui','green')}${B(420,330,200,140,'Non','','red')}</div>`
 };
 const ACT={appels:-1,offres:1,pizza:2,client:0,paiement:5,recap:6};
-const names=[...new Set(V.ecrans.map(e=>e[1]))],N=V.pas.length,SW=(882-14*(N-1))/N;
+const names=[...new Set(V.ecrans.map(e=>e[1]))],N=V.pas.length,G=N>6?8:14,SW=(882-G*(N-1))/N,RES=V.resume||V.pas.map(p=>p.resume||p.titre),NR=RES.length,CH=V.chap||V.pas.map((p,i)=>[p.lib,i,i]);
 $('stage').innerHTML=`<div class="ilbl" id="iL">${V.intro[0]}</div><div class="ittl" id="iT">${V.intro[1]}</div><div class="isub" id="iS">${V.intro[2]}</div>`
 +V.pas.map((p,i)=>`<div class="hdr" id="h${i}"><div class="pill">ÉTAPE ${i+1} / ${N}</div><div class="ttl">${p.titre}</div></div><div class="ftr" id="f${i}">${p.texte}</div>`).join('')
 +`<div id="win">${V.scene||''}<div id="device"><div id="screen">${names.map(n=>`<div class="scr" id="s_${n}">${E[n]()}</div>`).join('')}<div id="navbar" class="scr">${nav()}</div>
@@ -50,15 +50,16 @@ $('stage').innerHTML=`<div class="ilbl" id="iL">${V.intro[0]}</div><div class="i
 ${(V.rings||[]).map((r,i)=>`<div class="ring" id="rg${i}" style="left:${r[2]}px;top:${r[3]}px;width:${r[4]}px;height:${r[5]}px"></div>`).join('')}${V.taps.map((_,i)=>`<div class="tap" id="tp${i}"><i class="rp"></i><i class="c"></i></div>`).join('')}</div></div>
 ${(V.bulles||[]).map((b,i)=>`<div class="bub ${b[2]}" id="bu${i}" style="top:${b[3]}px"><small>${b[2]=='me'?'TOI':'CLIENT'}</small>${b[4]}</div>`).join('')}
 <div id="check"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></div></div>`
-+`<div id="prog">${V.pas.map((p,i)=>`<div class="seg" style="left:${i*(SW+14)}px;width:${SW}px"><i></i></div><div class="seglbl" style="left:${i*(SW+14)-7}px;width:${SW+14}px">${p.lib}</div>`).join('')}</div>`
-+`<div class="ilbl" id="oL" style="top:400px">EN RÉSUMÉ</div>`+V.pas.map((p,i)=>`<div class="orow" id="o${i}" style="top:${480+i*128}px"><div class="n">${i+1}</div>${p.resume||p.titre}</div>`).join('')+`<div class="obye" id="oB" style="top:${560+N*128}px">${V.fin.texte}</div>`;
++`<div id="prog">${V.pas.map((p,i)=>`<div class="seg" style="left:${i*(SW+G)}px;width:${SW}px"><i></i></div>`).join('')}${CH.map(c=>`<div class="seglbl" style="left:${c[1]*(SW+G)-G/2}px;width:${(c[2]-c[1]+1)*(SW+G)}px">${c[0]}</div>`).join('')}</div>`
++`<div class="ilbl" id="oL" style="top:400px">EN RÉSUMÉ</div>`+RES.map((p,i)=>`<div class="orow" id="o${i}" style="top:${480+i*128}px"><div class="n">${i+1}</div>${p}</div>`).join('')+`<div class="obye" id="oB" style="top:${560+NR*128}px">${V.fin.texte}</div>`;
 const api={on:(id,v)=>$(id).classList.toggle('on',v),off:(id,v)=>$(id).classList.toggle('off',v),txt:(id,s)=>{$(id).textContent=s},show:(id,o)=>{$(id).style.opacity=o;$(id).style.visibility=o>.001?'inherit':'hidden'}};
 function bloc(el,t,s,e,dy=44){const i=eOut(pr(t,s,s+.5)),o=eIn(pr(t,e-.32,e)),op=i*(1-o);el.style.opacity=op;el.style.transform=`translateY(${(1-i)*dy-o*28}px)`;el.style.visibility=op>.001?'visible':'hidden'}
 function tapA(el,t,q,x,y){const c=el.children[1],p=el.children[0];el.style.left=x+'px';el.style.top=y+'px';const a=pr(t,q-.4,q-.12),o=pr(t,q+.3,q+.6);const sc=t<q-.12?lerp(1.35,1,eOut(a)):t<q?lerp(1,.78,pr(t,q-.12,q)):lerp(.78,1,eOut(pr(t,q,q+.18)));c.style.opacity=eOut(a)*(1-o);c.style.transform=`scale(${sc})`;const r=pr(t,q,q+.55);p.style.opacity=t>=q&&r<1?.9*(1-r):0;p.style.transform=`scale(${lerp(.7,2.6,eOut(r))})`}
 function render(t){
   const F=V.fin.t;
   [['iL',.15],['iT',.3],['iS',.55]].forEach(([id,s])=>bloc($(id),t,s,2.85+(s-.15)*.3,60));
-  V.pas.forEach((p,i)=>{bloc($('h'+i),t,p.s+.05,p.e);bloc($('f'+i),t,p.s+.18,p.e,30);const a=t>=p.s&&t<p.e,l=document.querySelectorAll('.seglbl')[i];document.querySelectorAll('.seg i')[i].style.width=pr(t,p.s,p.e)*100+'%';l.style.color=a?'#FFA24D':t>=p.e?'rgba(255,255,255,.7)':'rgba(255,255,255,.38)'});
+  V.pas.forEach((p,i)=>{bloc($('h'+i),t,p.s+.05,p.e);bloc($('f'+i),t,p.s+.18,p.e,30);document.querySelectorAll('.seg i')[i].style.width=pr(t,p.s,p.e)*100+'%'});
+  CH.forEach((c,i)=>{const s=V.pas[c[1]].s,e=V.pas[c[2]].e;document.querySelectorAll('.seglbl')[i].style.color=t>=s&&t<e?'#FFA24D':t>=e?'rgba(255,255,255,.7)':'rgba(255,255,255,.38)'});
   $('prog').style.opacity=eOut(pr(t,2.9,3.4))*(1-pr(t,F-.1,F+.3));
   let c=V.cams[0].slice(1);for(const m of V.cams.slice(1)){if(t>=m[0]+.75){c=m.slice(1);continue}if(t>m[0]){const x=eIO(pr(t,m[0],m[0]+.75));c=[lerp(c[0],m[1],x),lerp(c[1],m[2],x),Math.exp(lerp(Math.log(c[2]),Math.log(m[3]),x))]}break}
   const d0=V.device||2.75,op=eOut(pr(t,d0,d0+.6))*(1-pr(t,F-.1,F+.3)),z=c[2];
@@ -72,7 +73,7 @@ function render(t){
   (V.bulles||[]).forEach((b,i)=>{const e=$('bu'+i),k=pr(t,b[0],b[0]+.4),o=pr(t,b[1]-.25,b[1]);e.style.opacity=Math.min(1,k*2.5)*(1-o);e.style.transform=`scale(${lerp(.7,1,eBack(k))})`;e.style.transformOrigin=b[2]=='me'?'0 100%':'100% 100%'});
   let ck=0,co=0;(V.coches||[]).forEach(q=>{if(t>=q&&t<q+1.1){ck=eBack(pr(t,q,q+.4));co=Math.min(1,(t-q)*8)*(1-pr(t,q+.8,q+1.1))}});$('check').style.opacity=co;$('check').style.transform=`scale(${Math.max(0,ck)})`;
   V.etat(t,api);
-  bloc($('oL'),t,F+.25,999);V.pas.forEach((_,i)=>{const s=F+.4+i*.15,e=$('o'+i),k=eOut(pr(t,s,s+.5));e.style.opacity=k;e.style.transform=`translateX(${(1-k)*-70}px)`;e.firstElementChild.style.transform=`scale(${Math.max(0,eBack(pr(t,s+.1,s+.5)))})`});
-  const b=pr(t,F+1.5,F+2);$('oB').style.opacity=Math.min(1,b*2.5);$('oB').style.transform=`scale(${lerp(.7,1,eBack(b))})`;
+  bloc($('oL'),t,F+.25,999);RES.forEach((_,i)=>{const s=F+.4+i*.15,e=$('o'+i),k=eOut(pr(t,s,s+.5));e.style.opacity=k;e.style.transform=`translateX(${(1-k)*-70}px)`;e.firstElementChild.style.transform=`scale(${Math.max(0,eBack(pr(t,s+.1,s+.5)))})`});
+  const b=pr(t,F+.9+NR*.15,F+1.4+NR*.15);$('oB').style.opacity=Math.min(1,b*2.5);$('oB').style.transform=`scale(${lerp(.7,1,eBack(b))})`;
 }
 window.render=render;render(0);

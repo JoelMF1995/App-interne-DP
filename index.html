@@ -730,7 +730,7 @@ a.choice:not(.choice-main):active{transform:translateY(3px);box-shadow:0 1px 0 v
    video.url : chemin d'un fichier vidéo vertical .mp4 déposé avec l'app (ex. "videos/four.mp4") → lecture plein écran.
    MODÈLE DE MODULE EN PARTIES (le gabarit à suivre pour tous les modules) :
      objectif : une phrase, affichée sur l'écran d'ouverture.
-     parties  : 2 à 4 parties. Chaque partie = { titre, video:{film, duree, url, poster}, points:[…], photo }.
+     parties  : 1 à 4 parties (une seule = une seule vidéo). Chaque partie = { titre, video:{film, duree, url, poster}, points:[…], photo }.
        points : 3 à 5 par partie. {t:"texte", ic:"pictogramme", a:[début, fin] en secondes dans la vidéo, crit:true}
                 t   = une action, commence par un verbe, 60 caractères maximum.
                 ic  = un nom d'icône de la liste I (screen, person, route, exit, doc, pin, box, chili, flyer, card, bag, ticket, can, megaphone…).
@@ -1105,34 +1105,18 @@ const DATA = [
     },
     { titre:"Commande pick-up",
       objectif:"Encoder une commande à emporter au téléphone, sans erreur.",
-      video:{film:"3 vidéos courtes : prendre l'appel, encoder la pizza, vérifier et terminer.", duree:"1 min 27", url:"videos/comptoir-pickup-1-appel.mp4"},
+      video:{film:"Une commande à emporter au téléphone, de l'appel à la validation.", duree:"1 min 14", url:"videos/comptoir-pickup.mp4"},
       parties:[
-        { titre:"Prendre l'appel",
-          video:{film:"Décrocher, toucher la ligne de l'appel, choisir « Pick-Up ».", duree:"24 s", url:"videos/comptoir-pickup-1-appel.mp4", poster:"videos/posters/comptoir-pickup-1.jpg"},
+        { titre:"De l'appel à la validation",
+          video:{film:"Une commande à emporter au téléphone, de l'appel à la validation.", duree:"1 min 14", url:"videos/comptoir-pickup.mp4", poster:"videos/posters/comptoir-pickup.jpg"},
           points:[
-            {t:"Décroche : dis bonjour, Domino's et ton prénom", ic:"comptoir", a:[2.9, 8.3]},
-            {t:"Touche la ligne de l'appel (Ligne# 1)", ic:"screen", a:[8.4, 12.7]},
-            {t:"Demande : à emporter ou en livraison ?", ic:"megaphone", a:[13.4, 16.6]},
-            {t:"À emporter : touche « Pick-Up »", ic:"bag", a:[15.2, 19.6], crit:true}
-          ]
-        },
-        { titre:"Encoder la pizza",
-          video:{film:"« Pizza », taille, pâte, recette, « Ajout Pizza », puis proposer un extra.", duree:"32 s", url:"videos/comptoir-pickup-2-pizza.mp4", poster:"videos/posters/comptoir-pickup-2.jpg"},
-          points:[
-            {t:"Touche « Pizza » dans la colonne de droite", ic:"preparation", a:[2.9, 6.8]},
-            {t:"Choisis la taille, puis la pâte (Crust)", ic:"route", a:[6.9, 12.5]},
-            {t:"Choisis la recette et regarde le ticket à gauche", ic:"ticket", a:[12.6, 17.5]},
-            {t:"Touche « Ajout Pizza » pour valider la pizza", ic:"plus", a:[17.6, 21.9], crit:true},
-            {t:"Propose une boisson, une entrée ou un dessert", ic:"can", a:[22, 27.2]}
-          ]
-        },
-        { titre:"Vérifier et terminer",
-          video:{film:"Client, paiement, relire la commande, « Accepter » puis « Oui ».", duree:"31 s", url:"videos/comptoir-pickup-3-terminer.mp4", poster:"videos/posters/comptoir-pickup-3.jpg"},
-          points:[
-            {t:"Touche « Client » : vérifie le nom et le téléphone", ic:"person", a:[2.9, 8.3]},
-            {t:"« Paiements » : « Espèces », puis « Plus tard »", ic:"card", a:[8.4, 15.3]},
-            {t:"« Terminer » : relis la commande et le total", ic:"doc", a:[15.4, 21.7], crit:true},
-            {t:"Touche « Accepter », puis « Oui »", ic:"badge", a:[21.8, 26.8]}
+            {t:"Décroche, touche la ligne", ic:"comptoir", a:[2.9, 12.7]},
+            {t:"Touche « Pick-Up »", ic:"bag", a:[13.4, 19.6], crit:true},
+            {t:"Taille, pâte, recette, « Ajout Pizza »", ic:"preparation", a:[19.8, 38.8]},
+            {t:"Propose un extra", ic:"can", a:[38.9, 44.1]},
+            {t:"Vérifie nom et téléphone", ic:"person", a:[44.3, 49.7]},
+            {t:"« Espèces », « Plus tard »", ic:"card", a:[49.8, 56.7]},
+            {t:"« Terminer », relis, « Accepter », « Oui »", ic:"doc", a:[56.8, 68.2]}
           ]
         }
       ],
@@ -1465,7 +1449,7 @@ function stepList(p){
   const st = [];
   p.modules.forEach((m, i) => {
     const done = !!S.m[p.id + "." + i];
-    st.push({kind:"mod", i, title:m.titre, done, href:`#${p.id}-m${i+1}`, sub: done ? "Validé" : `${m.videos ? m.videos.length + " vidéos ·" : "Vidéo"} ${m.video.duree} · ${m.quiz.length} questions`});
+    st.push({kind:"mod", i, title:m.titre, done, href:`#${p.id}-m${i+1}`, sub: done ? "Validé" : `${m.videos && m.videos.length > 1 ? m.videos.length + " vidéos ·" : "Vidéo"} ${m.video.duree} · ${m.quiz.length} questions`});
   });
   st.push({kind:"ok", title:"J'ai compris", done:!!S.ok[p.id], sub: S.ok[p.id] ? "Confirmé" : "Tu confirmes que le poste est clair"});
   const cur = st.findIndex(x => !x.done);
@@ -1848,7 +1832,7 @@ function ficheBody(p, i, m, key, withHead){
   let off = 0;
   const lists = m.parties
     ? m.parties.map((pt, n) => { const s0 = off; off += pt.points.length;
-        return `<div class="part-h"><b>${n + 1}. ${esc(pt.titre)}</b><button class="vmini" data-act="story" data-keys="${key}" data-part="${n}">${I.play}${pt.video.duree}</button></div><ul class="tasks">${pt.points.map((x, k) => li(x.t, s0 + k, x, n, pt.video.url)).join("")}</ul>`; }).join("")
+        return `<div class="part-h"><b>${m.parties.length > 1 ? `${n + 1}. ` : ""}${esc(pt.titre)}</b><button class="vmini" data-act="story" data-keys="${key}" data-part="${n}">${I.play}${pt.video.duree}</button></div><ul class="tasks">${pt.points.map((x, k) => li(x.t, s0 + k, x, n, pt.video.url)).join("")}</ul>`; }).join("")
     : `<ul class="tasks">${m.retenir.map((t, k) => li(t, k)).join("")}</ul>`;
   return `${m.parties ? "" : videoBtn(m.video, key, 1)}
     <section class="fsec" data-live="${key}">
@@ -1905,14 +1889,14 @@ function cardBody(p, i, m, card, key){
     return `<span class="cv-k">À retenir · ${card.k + 1}/${nPts}</span>${photo}<p class="cv-big">${md(m.retenir[card.k])}</p>`;
   }
   if(card.t === "intro") return `
-    <span class="cv-k">Module · ${m.parties.length} parties · ${v.duree} de vidéo</span>
+    <span class="cv-k">Module · ${m.parties.length > 1 ? m.parties.length + " parties · " : ""}${v.duree} de vidéo</span>
     <p class="cv-big">${esc(m.titre)}</p>
     ${m.objectif ? `<p class="cv-obj">${md(m.objectif)}</p>` : ""}
-    <ol class="cv-parts">${m.parties.map((pt, n) => `<li><span class="n">${n + 1}</span><b>${esc(pt.titre)}</b><small>${pt.video.duree}</small></li>`).join("")}</ol>`;
+    ${m.parties.length > 1 ? `<ol class="cv-parts">${m.parties.map((pt, n) => `<li><span class="n">${n + 1}</span><b>${esc(pt.titre)}</b><small>${pt.video.duree}</small></li>`).join("")}</ol>` : ""}`;
   if(card.t === "pvid"){
     const pt = m.parties[card.n], pv = pt.video;
     const bg = pv.poster ? ` poster" style="background-image:url('${esc(pv.poster)}')` : "";
-    return `<span class="cv-k">Partie ${card.n + 1}/${m.parties.length} · Vidéo</span>
+    return `<span class="cv-k">${m.parties.length > 1 ? `Partie ${card.n + 1}/${m.parties.length} · ` : ""}Vidéo</span>
     <button class="cv-vid${bg}" data-act="story" data-keys="${key}" data-part="${card.n}" aria-label="Regarder la vidéo : ${esc(pt.titre)}"><span>${I.play}</span><span class="dur">${pv.duree}</span></button>
     <p class="cv-film"><b>${esc(pt.titre)}</b>${pv.url ? " · touche la vidéo pour la regarder." : ` · vidéo à filmer : ${md(pv.film)}`}</p>`;
   }
@@ -1920,7 +1904,7 @@ function cardBody(p, i, m, card, key){
     const pt = m.parties[card.n], ph = pt.photo;
     const photo = !ph ? "" : `<button class="cv-photo sm${ph.src ? "" : " empty"}" data-act="photo" data-src="${esc(ph.src || "")}" data-a="${esc(ph.a)}">${ph.src ? `<img src="${esc(ph.src)}" alt="${esc(ph.a)}">` : `${I.camera}<span>Photo à prendre : ${esc(ph.a)}</span>`}</button>`;
     const clips = pt.video.url && pt.points.some(x => x.a);
-    return `<span class="cv-k">Partie ${card.n + 1}/${m.parties.length} · À retenir</span><p class="cv-part">${esc(pt.titre)}</p>${photo}
+    return `<span class="cv-k">${m.parties.length > 1 ? `Partie ${card.n + 1}/${m.parties.length} · ` : ""}À retenir</span><p class="cv-part">${esc(pt.titre)}</p>${photo}
     <ul class="pts2">${pt.points.map(x => `<li><button class="pt-btn${x.crit ? " crit" : ""}"${x.a && pt.video.url ? ` data-act="clip" data-keys="${key}" data-part="${card.n}" data-t0="${x.a[0]}" data-t1="${x.a[1]}"` : ""}><span class="pt-ic">${I[x.ic] || I.tick}</span><span class="pt-tx">${x.crit ? "<small>Important</small>" : ""}${md(x.t)}</span><span class="pt-play">${x.a && pt.video.url ? I.play : ""}</span></button></li>`).join("")}</ul>
     ${clips ? `<p class="pt-hint">Touche un point pour revoir ce passage de la vidéo.</p>` : ""}`;
   }
@@ -1928,8 +1912,8 @@ function cardBody(p, i, m, card, key){
     const done = !!S.m[key];
     return `<span class="cv-k">Fin du module</span>
     <p class="cv-big">${done ? "Module validé" : "Presque fini"}</p>
-    <p class="cv-obj">L'essentiel, partie par partie :</p>
-    <ul class="cv-recap">${m.parties.map((pt, n) => { const c = pt.points.find(x => x.crit); return `<li><b>${n + 1}. ${esc(pt.titre)}</b>${c ? `<span>${md(c.t)}</span>` : ""}</li>`; }).join("")}</ul>
+    <p class="cv-obj">${m.parties.length > 1 ? "L'essentiel, partie par partie :" : "À ne pas oublier :"}</p>
+    <ul class="cv-recap">${m.parties.map((pt, n) => { const c = pt.points.find(x => x.crit); return `<li><b>${m.parties.length > 1 ? `${n + 1}. ` : ""}${esc(pt.titre)}</b>${c ? `<span>${md(c.t)}</span>` : ""}</li>`; }).join("")}</ul>
     <button class="pill pill-out" data-act="to-fiche">${I.badge}Revoir la check-list</button>`;
   }
   if(card.t === "ev") return `<span class="cv-k cv-k-red">À éviter</span><ul class="cv-list ev">${m.eviter.map(t => `<li>${md(t)}</li>`).join("")}</ul>`;
@@ -1961,7 +1945,7 @@ function renderModule(p, i, consult, st, startAt){
     const groups = [];
     cards.forEach((x, k) => { const g = gid(x); if(!groups.length || groups[groups.length - 1].g !== g) groups.push({g, ks:[]}); groups[groups.length - 1].ks.push(k); });
     segs = groups.map(G => `<span class="sg" style="flex:${G.ks.length}">${G.ks.map(seg).join("")}</span>`).join("");
-    label = card.t === "intro" ? "Intro" : (card.t === "pvid" || card.t === "pret") ? `Partie ${card.n + 1}/${m.parties.length}` : card.t === "q" ? `Question ${card.n + 1}/${m.quiz.length}` : card.t === "fin" ? "Fin" : "Et si…";
+    label = card.t === "intro" ? "Intro" : (card.t === "pvid" || card.t === "pret") ? (m.parties.length > 1 ? `Partie ${card.n + 1}/${m.parties.length}` : card.t === "pvid" ? "Vidéo" : "À retenir") : card.t === "q" ? `Question ${card.n + 1}/${m.quiz.length}` : card.t === "fin" ? "Fin" : "Et si…";
   } else segs = cards.map((_, k) => seg(k)).join("");
   const back = `<button class="cv-back" data-act="card-prev" aria-label="Carte précédente"${c === 0 ? " disabled" : ""}>${I.back}</button>`;
   let foot;
@@ -2181,7 +2165,7 @@ function playCurrent(){
   stopMedia();
   const e = ST.list[ST.idx], {p, m} = e, v = e.v || m.video;
   storyEl.querySelector(".story-t").textContent = m.titre;
-  storyEl.querySelector(".story-s").textContent = e.parts ? `${e.part + 1}/${e.parts} · ${v.titre}` : `${pnom(p)}${ST.list.length > 1 ? ` · ${ST.idx + 1}/${ST.list.length}` : ""}`;
+  storyEl.querySelector(".story-s").textContent = e.parts ? `${e.parts > 1 ? `${e.part + 1}/${e.parts} · ` : ""}${v.titre}` : `${pnom(p)}${ST.list.length > 1 ? ` · ${ST.idx + 1}/${ST.list.length}` : ""}`;
   const media = storyEl.querySelector(".story-media"), snd = storyEl.querySelector(".story-snd");
   ST.paused = false; ST.acc = 0; ST.timed = false; setBars(0);
   if(isFile(v.url)){
